@@ -1,1 +1,4 @@
-:cyclone: Insightful pages will appear right here!
+## [Home](https://github.com/itxchy/notes-wiki/wiki)
+
+#### Linux
+[Ubuntu](https://github.com/itxchy/notes-wiki/wiki/Ubuntu)
