@@ -1,6 +1,6 @@
 # Notes about Ubuntu Linux
 
-[www.askubuntu.com](www.askubuntu.com)
+[www.askubuntu.com](http://www.askubuntu.com)
 
 ## Commands
 
