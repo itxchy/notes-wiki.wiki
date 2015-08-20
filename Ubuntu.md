@@ -4,10 +4,22 @@
 
 ## Commands
 
-### Installing/Removing `.deb` Packages
+### Search for a Package
 
-- Install a package
+- apt-cache search PACKAGE
+
+### Installing & Removing software
+
+- To install: 
+`sudo apt-get install PACKAGE`
+
+- To uninstall: 
+`sudo apt-get remove PACKAGE`
+
+### Installing & Removing `.deb` Packages
+
+- Install a package:
     `sudo dpkg -i DEB_PACKAGE`
 
-- Remove package
-    `sudo dpkg -i DEB_PACKAGE`
+- Remove a package: 
+    `dpkg --remove DEB_PACKAGE` OR `sudo apt-get remove PACKAGE`
