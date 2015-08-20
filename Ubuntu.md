@@ -6,7 +6,7 @@
 
 #### Search for a Package
 
-- apt-cache search PACKAGE
+- `apt-cache search PACKAGE`
 
 #### Installing & Removing Packages
 
