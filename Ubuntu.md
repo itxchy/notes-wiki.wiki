@@ -22,4 +22,4 @@
     `sudo dpkg -i DEB_PACKAGE`
 
 - Remove a package: 
-    `dpkg --remove DEB_PACKAGE` OR `sudo apt-get remove PACKAGE`
+    `sudo dpkg --remove DEB_PACKAGE` OR `sudo apt-get remove PACKAGE`
