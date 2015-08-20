@@ -1,6 +1,6 @@
 ## [Home](https://github.com/itxchy/notes-wiki/wiki)
 
 #### JavaScript & Libraries
-jQuery
+[jQuery](https://github.com/itxchy/notes-wiki/wiki/jQuery)
 #### Linux
 [Ubuntu](https://github.com/itxchy/notes-wiki/wiki/Ubuntu)
