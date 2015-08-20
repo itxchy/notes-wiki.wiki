@@ -2,7 +2,7 @@
 
 [www.askubuntu.com](http://www.askubuntu.com)
 
-## Commands
+## Package Management
 
 #### Search for a Package
 
