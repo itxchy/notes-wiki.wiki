@@ -1,6 +1,7 @@
 ## [Home](https://github.com/itxchy/notes-wiki/wiki)
 #### HTML5  
-#### CSS3 & Pre-Processors 
+#### CSS3 & Pre-Processors
+[SCSS](https://github.com/itxchy/notes-wiki/wiki/SCSS) 
 #### JavaScript & Libraries  
 [jQuery](https://github.com/itxchy/notes-wiki/wiki/jQuery)
 #### Testing
