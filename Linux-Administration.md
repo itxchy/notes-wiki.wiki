@@ -8,7 +8,7 @@
   
 `chmod` = **ch**ange **mod**e  
 
-**Symbolic** (e.g. `chmod +x`)  
+####Symbolic (e.g. `chmod +x`)  
   
 `chmod <people><+/-><permissions>` 
    
@@ -30,7 +30,7 @@ Key:
 `+` - Add permissions  
 `-` - Remove permissions  
   
-**Numeric** (e.g. `chmod 700`):  
+####Numeric (e.g. `chmod 700`):  
 
 [Numeric Converter](http://catcode.com/teachmod/numeric2.html)  
 
