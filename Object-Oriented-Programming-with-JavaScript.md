@@ -50,7 +50,7 @@ MYAPP.event.addListener("yourel", "type", callback);
 
 `this` refers to the current object. Inside of a class, the syntax `this.[Property]` is used to get or set a property value.  
 
-```
+```javascript
 var Person = function (firstName) {
   this.firstName = firstName;
   console.log('Person instantiated');
