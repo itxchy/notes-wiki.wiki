@@ -1,7 +1,7 @@
 * [MDN: Introduction to Object-Oriented JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Introduction_to_Object-Oriented_JavaScript)  
 * [MDN: Object.Create()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/create)  
 
-### Syntax for creating a namespace, and adding variables, functions, and a method  
+## Syntax for creating a namespace, and adding variables, functions, and a method  
 [MDN: Namespace](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Introduction_to_Object-Oriented_JavaScript#Namespace)
 
 ```javascript
@@ -43,7 +43,7 @@ MYAPP.event = {
 MYAPP.event.addListener("yourel", "type", callback);
 ```
 
-### Keyword `this`
+## Keyword `this`
 [MDN: The Property (object attribute)](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Introduction_to_Object-Oriented_JavaScript#The_property_(object_attribute))  
 
 `this` refers to the current object. Inside of a class, the syntax `this.[Property]` is used to get or set a property value.  
