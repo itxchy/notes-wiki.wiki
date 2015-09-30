@@ -8,6 +8,7 @@
 [Object-Oriented JavaScript](https://github.com/itxchy/notes-wiki/wiki/Object-Oriented-Programming-with-JavaScript)  
 [jQuery](https://github.com/itxchy/notes-wiki/wiki/jQuery)
 #### Testing
+#### Git
 #### Linux
 [Ubuntu](https://github.com/itxchy/notes-wiki/wiki/Ubuntu)  
 [Systems Administration in Brief](https://github.com/itxchy/notes-wiki/wiki/Linux-Administration)
