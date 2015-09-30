@@ -2,3 +2,11 @@
 
 * [Mozilla Developer Network CSS Reference](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference) 
 * [CSS Tricks Almanac](https://css-tricks.com/almanac/)
+
+## `rem`, `em`, and `px`
+  
+* [CSS Tricks: Font Size Idea: px at the Root, rem for Components, em for Text Elements](https://css-tricks.com/rems-ems/)  
+  
+## `position`
+  
+* [A List Apart: Positioning 101](http://alistapart.com/article/css-positioning-101)
