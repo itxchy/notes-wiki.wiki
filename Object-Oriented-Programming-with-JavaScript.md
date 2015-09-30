@@ -6,8 +6,12 @@
 ### Syntax for creating a namespace, and adding variables, functions, and a method  
 [MDN: Namespace](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Introduction_to_Object-Oriented_JavaScript#Namespace)
 
-
-```
+```javascript
+// global namespace
+var MYAPP = MYAPP || {};
+```  
+  
+```javascript
 // Create container called MYAPP.commonMethod for common method and properties
 MYAPP.commonMethod = {
   regExForName: "", // define regex for name validation
@@ -59,5 +63,4 @@ var person2 = new Person('Bob');
 console.log('person1 is ' + person1.firstName); // logs "person1 is Alice"
 console.log('person2 is ' + person2.firstName); // logs "person2 is Bob"
 ```
-
 
