@@ -1,5 +1,3 @@
-# jQuery
-
 [jQuery API Documentation](http://api.jquery.com/)  
 
 ## Document Ready
