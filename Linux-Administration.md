@@ -2,7 +2,8 @@
 * [Digital Ocean: An Introduction to Linux Permissions](https://www.digitalocean.com/community/tutorials/an-introduction-to-linux-permissions)  
 * [Arch Wiki: File Permissions and Attributes](https://wiki.archlinux.org/index.php/File_permissions_and_attributes)  
 * [linux.com: Understanding Linux File Permissions](https://www.linux.com/learn/tutorials/309527-understanding-linux-file-permissions)  
-#### chmod
+
+### chmod
 [http://ubuntuforums.org/showthread.php?t=1252905](http://ubuntuforums.org/showthread.php?t=1252905)  
   
 `chmod` = **ch**ange **mod**e  
