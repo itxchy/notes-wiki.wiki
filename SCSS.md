@@ -1,4 +1,4 @@
-### Importing Fonts
+## Importing Fonts
 
 Google Fonts can be imported into SCSS style sheets as a mixin. For example:  
   
