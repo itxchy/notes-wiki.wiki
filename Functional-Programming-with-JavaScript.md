@@ -15,5 +15,24 @@ newArray = array.map(function(number) {
   });
 ```
 > newArray = [4,5,6,7,8]
+  
+### `.reduce`  
+
+Reduce is useful for reducing an array into one value.
+
+```javascript
+var array = [4,5,6,7,8];
+var singleVal = 0;
+// Only change code below this line.
+
+  singleVal = array.reduce(function(previousVal, currentVal) {
+    
+    return previousVal + currentVal;
+    
+  });
+```
+> singleVal = 30
+
+
 
 
