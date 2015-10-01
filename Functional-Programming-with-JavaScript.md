@@ -1,5 +1,6 @@
 # Functional Functions
 
+These examples are from [Free Code Camp](http://www.freecodecamp.com/map)'s Object Oriented and Functional Programming Waypoints.
 ### `.map`  
   
 The `.map` method iterates through an array or an object, and returns the result to a new array or object.  
