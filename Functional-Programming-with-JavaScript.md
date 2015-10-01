@@ -44,13 +44,13 @@ Filter checks each item in an array against a "truth test". The items that pass 
 var array = [1,2,3,4,5,6,7,8,9,10];
   // Only change code below this line.
 
-  array = array.filter(function(val) {
+  newArray = array.filter(function(val) {
     
     return val <= 5;
     
   });
 ```
-> [1,2,3,4,5]
+> newArray = [1,2,3,4,5]
 
 
 
