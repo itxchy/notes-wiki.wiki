@@ -2,4 +2,4 @@
   
 ### Styleguide  
   
-* [@john_papa's opinionated style guide for teams](https://github.com/johnpapa/angular-styleguide)
+* [@john_papa's opinionated Angular style guide for teams](https://github.com/johnpapa/angular-styleguide)
