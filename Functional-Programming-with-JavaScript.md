@@ -1,0 +1,19 @@
+# Functional Functions
+
+### `.map`  
+  
+The `.map` method iterates through an array or an object, and returns the result to a new array or object.  
+
+```javascript
+// Waypoint from Free Code Camp
+// Add 3 to each number in the array
+
+var array = [1,2,3,4,5];
+  
+newArray = array.map(function(number) {
+    return number + 3;
+  });
+```
+> newArray = [4,5,6,7,8]
+
+
