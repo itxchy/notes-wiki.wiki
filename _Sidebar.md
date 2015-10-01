@@ -6,6 +6,7 @@
 [SCSS](https://github.com/itxchy/notes-wiki/wiki/SCSS) 
 #### JavaScript & Libraries  
 [Object-Oriented JavaScript](https://github.com/itxchy/notes-wiki/wiki/Object-Oriented-Programming-with-JavaScript)  
+[Functional Javascript](https://github.com/itxchy/notes-wiki/wiki/Functional-Programming-with-JavaScript)  
 [jQuery](https://github.com/itxchy/notes-wiki/wiki/jQuery)
 #### Testing
 #### [Git](https://github.com/itxchy/notes-wiki/wiki/Git)  
