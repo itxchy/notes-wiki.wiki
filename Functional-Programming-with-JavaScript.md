@@ -34,7 +34,7 @@ var singleVal = 0;
 ```
 > singleVal = 30
   
-### `.filter  
+### `.filter`  
   
 Filter checks each item in an array against a "truth test". The items that pass get returned to the new array.
 
