@@ -9,7 +9,8 @@
 [Functional Javascript](https://github.com/itxchy/notes-wiki/wiki/Functional-Programming-with-JavaScript)  
 [jQuery](https://github.com/itxchy/notes-wiki/wiki/jQuery)
 #### Testing
-#### [Git](https://github.com/itxchy/notes-wiki/wiki/Git)  
+#### Tools 
+[Git](https://github.com/itxchy/notes-wiki/wiki/Git)
 #### Linux
 [Ubuntu](https://github.com/itxchy/notes-wiki/wiki/Ubuntu)  
 [Systems Administration in Brief](https://github.com/itxchy/notes-wiki/wiki/Linux-Administration)
