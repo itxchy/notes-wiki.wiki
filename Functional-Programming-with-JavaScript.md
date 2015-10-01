@@ -24,7 +24,6 @@ Reduce is useful for reducing an array into one value.
 
 var array = [4,5,6,7,8];
 var singleVal = 0;
-// Only change code below this line.
 
   singleVal = array.reduce(function(previousVal, currentVal) {
     
@@ -39,7 +38,6 @@ var singleVal = 0;
 Filter checks each item in an array against a "truth test". The items that pass get returned to the new array.
 
 ```javascript
-// Only return values that are 5 or less.
 
 var array = [1,2,3,4,5,6,7,8,9,10];
   // Only change code below this line.
