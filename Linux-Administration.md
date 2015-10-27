@@ -1,6 +1,10 @@
-## GParted
+### fdisk
+
+* [How to Use Fdisk to Manage Partitions on Linux](http://www.howtogeek.com/106873/how-to-use-fdisk-to-manage-partitions-on-linux/)
+
+### GParted
   
-A great partition manager.
+A GUI partition manager.
 
 [Bootable disk images.](http://gparted.org/download.php)
 
