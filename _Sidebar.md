@@ -12,7 +12,8 @@
 [jQuery](https://github.com/itxchy/notes-wiki/wiki/jQuery)
 #### Testing
 #### Tools 
-[Git](https://github.com/itxchy/notes-wiki/wiki/Git)
+[Git](https://github.com/itxchy/notes-wiki/wiki/Git)  
+[Yeoman](https://github.com/itxchy/notes-wiki/wiki/Yeoman)
 #### Linux
 [Ubuntu](https://github.com/itxchy/notes-wiki/wiki/Ubuntu)  
 [Systems Administration in Brief](https://github.com/itxchy/notes-wiki/wiki/Linux-Administration)
