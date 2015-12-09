@@ -13,8 +13,9 @@
 #### Testing
 #### Tools 
 [Git](https://github.com/itxchy/notes-wiki/wiki/Git)  
-[Yeoman](https://github.com/itxchy/notes-wiki/wiki/Yeoman)
-[nvm](https://github.com/itxchy/notes-wiki/wiki/nvm)
+[Yeoman](https://github.com/itxchy/notes-wiki/wiki/Yeoman)  
+[nvm](https://github.com/itxchy/notes-wiki/wiki/nvm)  
+[node](https://github.com/itxchy/notes-wiki/wiki/node)  
 #### Linux
 [Ubuntu](https://github.com/itxchy/notes-wiki/wiki/Ubuntu)  
 [Systems Administration in Brief](https://github.com/itxchy/notes-wiki/wiki/Linux-Administration)
