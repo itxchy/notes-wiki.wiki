@@ -1,1 +1,43 @@
 * [Caching your Password in Git](https://help.github.com/articles/caching-your-github-password-in-git/)
+
+# Git Commands
+
+##### List Branches
+
+`$ git branch`
+
+##### Create a New Branch
+
+`$ git checkout -b [name_of_your_new_branch]`
+
+##### Push a New Branch
+
+`$ git push origin [name_of_your_new_branch]`
+
+##### Add a New Remote for your Branch
+
+`$ git remote add [name_of_your_remote] `
+
+##### Push Changes from your Commit into your Branch
+
+`$ git push origin [name_of_your_remote]`
+
+##### Update your branch when the original branch from official repository has been updated
+
+`$ git fetch [name_of_your_remote]`
+
+##### Then you need to apply to merge changes, if your branch is derivated from develop you need to do
+
+`$ git merge [name_of_your_remote]/develop`
+
+##### Delete a branch on your local filesystem
+
+`$ git branch -d [name_of_your_new_branch]`
+
+##### To force the deletion of local branch on your filesystem
+
+`$ git branch -D [name_of_your_new_branch]`
+
+##### Delete the branch on github
+
+`$ git push origin :[name_of_your_new_branch]`
