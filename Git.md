@@ -1,8 +1,12 @@
+# Git and GitHub
+
+## [Pro Git book](https://git-scm.com/book/en/v2)  
+
 * [Caching your Password in Git](https://help.github.com/articles/caching-your-github-password-in-git/)
 
-# Git Commands
+## Git Commands
 
-## Branches
+### Branches
 
 * https://git-scm.com/book/en/v2/Git-Branching-Remote-Branches
 * https://github.com/Kunena/Kunena-Forum/wiki/Create-a-new-branch-with-git-and-manage-branches  
@@ -47,3 +51,7 @@
 ##### Delete the branch on github
 
 `$ git push origin :[name_of_your_new_branch]`
+
+### Merging
+
+* https://git-scm.com/book/ch3-2.html
