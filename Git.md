@@ -4,6 +4,7 @@
 
 ## Branches
 
+* https://git-scm.com/book/en/v2/Git-Branching-Remote-Branches
 * https://github.com/Kunena/Kunena-Forum/wiki/Create-a-new-branch-with-git-and-manage-branches  
 
 
