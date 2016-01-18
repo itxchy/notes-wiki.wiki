@@ -9,6 +9,9 @@
   
 * [A List Apart: Positioning 101](http://alistapart.com/article/css-positioning-101)
 
+### Properties  
+
+[transition](https://css-tricks.com/almanac/properties/t/transition/)  
 
 ### Common bug fixes  
 
