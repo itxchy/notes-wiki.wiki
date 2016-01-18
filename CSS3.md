@@ -10,6 +10,6 @@
 * [A List Apart: Positioning 101](http://alistapart.com/article/css-positioning-101)
 
 
-
+### Common bug fixes  
 
 [Center a div within a div.](http://stackoverflow.com/questions/6490252/vertically-centering-a-div-inside-another-div)
