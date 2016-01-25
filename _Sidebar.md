@@ -14,6 +14,7 @@
 #### Tools 
 [node](https://github.com/itxchy/notes-wiki/wiki/node)  
 [Git](https://github.com/itxchy/notes-wiki/wiki/Git)  
+[Webpack](https://github.com/itxchy/notes-wiki/wiki/Webpack)  
 [Yeoman](https://github.com/itxchy/notes-wiki/wiki/Yeoman)  
 [nvm](https://github.com/itxchy/notes-wiki/wiki/nvm)  
 #### Linux
