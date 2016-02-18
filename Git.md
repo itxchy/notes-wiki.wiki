@@ -63,3 +63,13 @@ This is shorthand for:
 
 `$ git branch iss53`  
 `$ git checkout iss53`
+
+`$ git checkout master`  
+Switched to branch 'master'
+
+`$ git checkout master`  
+`$ git merge hotfix`  
+Updating f42c576..3a0874c  
+Fast-forward  
+ index.html | 2 ++  
+ 1 file changed, 2 insertions(+)  
