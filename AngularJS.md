@@ -8,6 +8,19 @@
 
 ### The Basics
 ---
+##### Modules
+[Angular Developer Guide: Module](https://docs.angularjs.org/guide/module)
+
+"Modules declaratively specify how an application should be bootstrapped."
+
+When you have an app that looks like: 
+```html
+<div ng-app="myApp">
+</div>
+```
+ng-app is bootstrapping your "myApp" module within that `div`.
+
+
 ##### Controllers
 [stackoverflow: Controller vs. Service](http://stackoverflow.com/questions/27398741/angularjs-controller-vs-service)
   
