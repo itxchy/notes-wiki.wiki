@@ -1,5 +1,21 @@
+#### HTML enhanced for web apps!
+
 * [AngularJS.org API Reference](https://docs.angularjs.org/api)  
   
 ### Style Guide  
   
 * [@john_papa's opinionated Angular style guide for teams](https://github.com/johnpapa/angular-styleguide)
+
+### The Basics
+---
+##### Controllers
+[stackoverflow: Controller vs. Service](http://stackoverflow.com/questions/27398741/angularjs-controller-vs-service)
+  
+Controllers in AngularJS can be thought of as view controllers. They are bound to each view that uses them, and controller the view's life cycle. Each time a new instance of a view is created, a new instance of its controller is created along with it. 
+  
+In other words, when a controller is added to an element, that controller will manage the behavior of the content within that specific element. 
+
+##### Services
+Services are the business logic of the application. They are created once when the application starts, and persist through the entire lifecycle of the application. If a logical function is required by multiple views or components throughout the application, a service will be effective for offering that shared function across the app.
+
+[When to use directives, controllers, or services in Angular JS](http://kirkbushell.me/when-to-use-directives-controllers-or-services-in-angular/)
