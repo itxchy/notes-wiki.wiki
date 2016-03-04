@@ -70,4 +70,4 @@ Entering any name like "Jon Snow" will print out "Hello Jon Snow!" on the page i
 ##### Directives
 [Angular Developer Guide: Directives](https://docs.angularjs.org/guide/directive)
 
->At a high level, directives are markers on a DOM element (such as an attribute, element name, comment or CSS class) that tell AngularJS's HTML compiler ($compile) to attach a specified behavior to that DOM element (e.g. via event listeners), >or even to transform the DOM element and its children.
+>At a high level, directives are markers on a DOM element (such as an attribute, element name, comment or CSS class) that tell AngularJS's HTML compiler ($compile) to attach a specified behavior to that DOM element (e.g. via event listeners), or even to transform the DOM element and its children.
