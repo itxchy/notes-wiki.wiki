@@ -35,3 +35,18 @@ baz(); // 2 -- Whoa, closure was just observed, man.
 > bar() is executed, for sure. But in this case, it's executed outside of its declared lexical scope.
 
 Because of *where* `bar()` is declared (within the scope of `foo()`), `bar()` has a lexical scope closure over `foo()`'s inner scope. Because of this, `foo()`'s contents are not garbage collected after it already executed. `foo()`'s scope is kept around for `bar()` to reference whenever it needs it. 
+
+> bar() still has a reference to that scope, and that reference is called closure.
+
+### `this`
+[You Don't Know JS: *this* & Object Prototypes](https://github.com/getify/You-Dont-Know-JS/blob/master/this%20&%20object%20prototypes/ch1.md)
+Keyword `this` is a runtime binding, based on the conditions of its invocation. The binding of `this` has nothing to do with where a function is declared, but is completely dependent on the manner in which the function is called.
+
+When a function is called, an execution context is created. This is a record with information about where the function was called from, how it was invoked, what parameters were passed, and also, the `this` reference that will be used for the duration the function's execution.
+
+`this` is entirely dependent on the call-site.
+
+[YDKJS: `this` All Makes Sense Now!](https://github.com/getify/You-Dont-Know-JS/blob/master/this%20&%20object%20prototypes/ch2.md)
+
+> The call-site we care about is in the invocation before the currently executing function.
+
