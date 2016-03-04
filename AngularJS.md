@@ -41,7 +41,7 @@ Services are the business logic of the application. They are created once when t
 
 Controllers are isolated from directives, as well as from the DOM. This allows controllers to be view agnostic, making testing much more expressive. `$scope` makes this possible by allowing controllers and directives to reference the same `$scope`.
 
-From the Official Angular Developer Guide:
+From the Official Angular Developer Guide:  
 `script.js`
 ```JavaScript
 angular.module('scopeExample', [])
