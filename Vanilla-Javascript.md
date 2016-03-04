@@ -57,3 +57,5 @@ When a function is called, an execution context is created. This is a record wit
 3. Called with a context object owning the call? Use that context object.
 
 4. Default: undefined in strict mode, global object otherwise.
+
+> Instead of the four standard binding rules, ES6 arrow-functions use lexical scoping for this binding, which means they adopt the this binding (whatever it is) from its enclosing function call. They are essentially a syntactic replacement of self = this in pre-ES6 coding.
