@@ -33,3 +33,5 @@ baz(); // 2 -- Whoa, closure was just observed, man.
 > After we execute foo(), we assign the value it returned (our inner bar() function) to a variable called baz, and then we actually invoke baz(), which of course is invoking our inner function bar(), just by a different identifier reference.
 
 > bar() is executed, for sure. But in this case, it's executed outside of its declared lexical scope.
+
+Because of *where* `bar()` is declared (within the scope of `foo()`), `bar()` has a lexical scope closure over `foo()`'s inner scope. Because of this, `foo()`'s contents are not garbage collected after it already executed. `foo()`'s scope is kept around for `bar()` to reference whenever it needs it. 
