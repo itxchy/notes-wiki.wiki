@@ -71,3 +71,13 @@ Entering any name like "Jon Snow" will print out "Hello Jon Snow!" on the page i
 [Angular Developer Guide: Directives](https://docs.angularjs.org/guide/directive)
 
 >At a high level, directives are markers on a DOM element (such as an attribute, element name, comment or CSS class) that tell AngularJS's HTML compiler ($compile) to attach a specified behavior to that DOM element (e.g. via event listeners), or even to transform the DOM element and its children.
+
+Angular provides many useful directives out-of-the-box like `ng-bind`, `ng-model`, and `ng-class`. You can create custom directives as well.
+
+Directives are registered on modules using the `module.directive` API.
+
+One use case is reusing a piece of a template that is used many times in your application. Using a custom directive will allow you to store the common pieces of the template in the custom directive's logic to be used as many times as you need without repeating the same template code every time. See the Developer Guide for many more detailed use cases.
+
+
+
+
