@@ -32,3 +32,11 @@ In other words, when a controller is added to an element, that controller will m
 Services are the business logic of the application. They are created once when the application starts, and persist through the entire lifecycle of the application. If a logical function is required by multiple views or components throughout the application, a service will be effective for offering that shared function across the app.
 
 [When to use directives, controllers, or services in Angular JS](http://kirkbushell.me/when-to-use-directives-controllers-or-services-in-angular/)
+
+##### Scope
+[Angular Developer Guide: Scopes](https://docs.angularjs.org/guide/scope)
+"Scope is an object that refers to the application model."
+
+"Scope is the glue between application controller and the view."
+
+Controllers are isolated from directives, as well as from the DOM. This allows controllers to be view agnostic, making testing much more expressive. `$scope` makes this possible by allowing controllers and directives to reference the same `$scope`.
