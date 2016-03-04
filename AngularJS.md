@@ -34,9 +34,35 @@ Services are the business logic of the application. They are created once when t
 [When to use directives, controllers, or services in Angular JS](http://kirkbushell.me/when-to-use-directives-controllers-or-services-in-angular/)
 
 ##### Scope
-[Angular Developer Guide: Scopes](https://docs.angularjs.org/guide/scope)
+[Angular Developer Guide: Scopes](https://docs.angularjs.org/guide/scope)  
 "Scope is an object that refers to the application model."
 
 "Scope is the glue between application controller and the view."
 
 Controllers are isolated from directives, as well as from the DOM. This allows controllers to be view agnostic, making testing much more expressive. `$scope` makes this possible by allowing controllers and directives to reference the same `$scope`.
+
+From the Official Angular Developer Guide:
+`script.js`
+```JavaScript
+angular.module('scopeExample', [])
+.controller('MyController', ['$scope', function($scope) {
+  $scope.username = 'World';
+
+  $scope.sayHello = function() {
+    $scope.greeting = 'Hello ' + $scope.username + '!';
+  };
+}]);
+```
+
+`index.html`
+```HTML
+<div ng-controller="MyController">
+  Your name:
+    <input type="text" ng-model="username">
+    <button ng-click='sayHello()'>greet</button>
+  <hr>
+  {{greeting}}
+</div>
+```
+
+Entering any name like "Jon Snow" will print out "Hello Jon Snow!" on the page in this example.
