@@ -4,9 +4,10 @@
   
 ### Style Guide  
   
-* [@john_papa's opinionated Angular style guide for teams](https://github.com/johnpapa/angular-styleguide)
-[John Papa's talk at ngConf. Great background and advice about the style guide.](https://www.youtube.com/watch?v=hG-ARy0oqjI)  
-### The Basics
+* [@john_papa's opinionated Angular style guide for teams](https://github.com/johnpapa/angular-styleguide)  
+* [John Papa's talk at ngConf. Great background and advice about the style guide.](https://www.youtube.com/watch?v=hG-ARy0oqjI)  
+
+### The Basics  
 ---
 ##### Modules
 [Angular Developer Guide: Module](https://docs.angularjs.org/guide/module)
