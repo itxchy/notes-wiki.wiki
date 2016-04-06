@@ -5,7 +5,7 @@
 [CSS3](https://github.com/itxchy/notes-wiki/wiki/CSS3)  
 [SCSS](https://github.com/itxchy/notes-wiki/wiki/SCSS) 
 #### JavaScript & Libraries  
-[JavaScript](https://github.com/itxchy/notes-wiki/wiki/Vanilla-Javascript)  
+[JavaScript Fundamentals](https://github.com/itxchy/notes-wiki/wiki/Vanilla-Javascript)  
 [Object-Oriented JavaScript](https://github.com/itxchy/notes-wiki/wiki/Object-Oriented-Programming-with-JavaScript)  
 [Functional Javascript](https://github.com/itxchy/notes-wiki/wiki/Functional-Programming-with-JavaScript)  
 [Fetch API](https://github.com/itxchy/notes-wiki/wiki/Fetch-API/)  
