@@ -5,7 +5,8 @@
 [CSS3](https://github.com/itxchy/notes-wiki/wiki/CSS3)  
 [SCSS](https://github.com/itxchy/notes-wiki/wiki/SCSS) 
 #### JavaScript & Libraries  
-[Vanilla JavaScript](https://github.com/itxchy/notes-wiki/wiki/Vanilla-Javascript)  
+[JavaScript](https://github.com/itxchy/notes-wiki/wiki/Vanilla-Javascript)  
+[ES2015]()  
 [Object-Oriented JavaScript](https://github.com/itxchy/notes-wiki/wiki/Object-Oriented-Programming-with-JavaScript)  
 [Functional Javascript](https://github.com/itxchy/notes-wiki/wiki/Functional-Programming-with-JavaScript)  
 [AngularJS](https://github.com/itxchy/notes-wiki/wiki/AngularJS)  
