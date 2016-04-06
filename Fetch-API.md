@@ -5,7 +5,7 @@ The Fetch API provides an interface for fetching resources (including across the
 > [**Fetch Polyfill from GitHub**](https://github.com/github/fetch)  
 A polyfill for cross-browser support of the experimental Fetch API
 
-> [**Fetch API used in production at Code School](https://www.codeschool.com/blog/2015/12/02/how-we-built-code-schools-video-player-with-es2015/)  
+> [**Fetch API used in production at Code School**](https://www.codeschool.com/blog/2015/12/02/how-we-built-code-schools-video-player-with-es2015/)  
 Some examples of using the Fetch API from Code School's blog.
 
 
