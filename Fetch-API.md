@@ -1,8 +1,11 @@
 ### Fetch API
-> ##### [MDN: Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API#Browser_compatibility)
+> [**MDN: Fetch API**](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API#Browser_compatibility)  
 The Fetch API provides an interface for fetching resources (including across the network).
-
-**CAUTION**: Fetch is NOT supported by any version of Internet Explorer. 
+  
+> [**Fetch Polyfill from GitHub**](https://github.com/github/fetch)  
+A polyfill for cross-browser support of the experimental Fetch API
+  
+**CAUTION**: Fetch is NOT supported by any version of Internet Explorer.  
 
 
 Fetch takes one mandatory argument which is the path to the resource you want, and then returns a promise that resolves to response. That response could be the data you were requesting, or an error. 
