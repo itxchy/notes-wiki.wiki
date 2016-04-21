@@ -1,6 +1,7 @@
 ## [Home](https://github.com/itxchy/notes-wiki/wiki)
 [Markdown Cheatsheet (adam-p)](https://github.com/adam-p/markdown-here/wiki/Markdown-Here-Cheatsheet)
 #### HTML5  
+[The Head Element](https://github.com/itxchy/notes-wiki/wiki/HEAD)  
 #### CSS3 & Pre-Processors
 [CSS3](https://github.com/itxchy/notes-wiki/wiki/CSS3)  
 [SCSS](https://github.com/itxchy/notes-wiki/wiki/SCSS) 
