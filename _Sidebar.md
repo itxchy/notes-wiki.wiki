@@ -2,7 +2,7 @@
 [Markdown Cheatsheet (adam-p)](https://github.com/adam-p/markdown-here/wiki/Markdown-Here-Cheatsheet)
 #### HTML5  
 [The Head Element](https://github.com/itxchy/notes-wiki/wiki/HEAD)  
-[Best Practices]()  
+[Best Practices](https://github.com/itxchy/notes-wiki/wiki/HTML5-Best-Practices)  
 #### CSS3 & Pre-Processors
 [CSS3](https://github.com/itxchy/notes-wiki/wiki/CSS3)  
 [SCSS](https://github.com/itxchy/notes-wiki/wiki/SCSS) 
