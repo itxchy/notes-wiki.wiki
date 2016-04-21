@@ -6,7 +6,7 @@
 [SCSS](https://github.com/itxchy/notes-wiki/wiki/SCSS) 
 #### JavaScript & Libraries  
 [JavaScript Fundamentals](https://github.com/itxchy/notes-wiki/wiki/Javascript-Fundamentals)  
-[Organizing JavaScript Functionally: Notes](https://github.com/itxchy/notes-wiki/wiki/Organizing-JavaScript-Functionally)  
+[Organizing JavaScript Functionally](https://github.com/itxchy/notes-wiki/wiki/Organizing-JavaScript-Functionally)  
 [Object-Oriented JavaScript](https://github.com/itxchy/notes-wiki/wiki/Object-Oriented-Programming-with-JavaScript)  
 [Higher-Order Functions](https://github.com/itxchy/notes-wiki/wiki/Functional-Programming-with-JavaScript)  
 [Fetch API](https://github.com/itxchy/notes-wiki/wiki/Fetch-API/)  
