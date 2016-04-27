@@ -25,3 +25,5 @@
 [Ubuntu](https://github.com/itxchy/notes-wiki/wiki/Ubuntu)  
 [Systems Administration in Brief](https://github.com/itxchy/notes-wiki/wiki/Linux-Administration)
 #### Talks
+#### Best Practices
+[Code Readability]()  
