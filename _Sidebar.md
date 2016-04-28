@@ -12,6 +12,7 @@
 [Object-Oriented JavaScript](https://github.com/itxchy/notes-wiki/wiki/Object-Oriented-Programming-with-JavaScript)  
 [Higher-Order Functions](https://github.com/itxchy/notes-wiki/wiki/Functional-Programming-with-JavaScript)  
 [Fetch API](https://github.com/itxchy/notes-wiki/wiki/Fetch-API/)  
+
 [AngularJS](https://github.com/itxchy/notes-wiki/wiki/AngularJS)  
 [jQuery](https://github.com/itxchy/notes-wiki/wiki/jQuery)
 #### Testing
