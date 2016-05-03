@@ -14,10 +14,11 @@
 [Fetch API](https://github.com/itxchy/notes-wiki/wiki/Fetch-API/)  
 [React JS](https://github.com/itxchy/notes-wiki/wiki/React-JS)  
 [AngularJS](https://github.com/itxchy/notes-wiki/wiki/AngularJS)  
-[jQuery](https://github.com/itxchy/notes-wiki/wiki/jQuery)
+[jQuery](https://github.com/itxchy/notes-wiki/wiki/jQuery)  
+[NodeJS](https://github.com/itxchy/notes-wiki/wiki/node)  
+[NPM](https://github.com/itxchy/notes-wiki/wiki/NPM)  
 #### Testing
 #### Tools 
-[node](https://github.com/itxchy/notes-wiki/wiki/node)  
 [Git](https://github.com/itxchy/notes-wiki/wiki/Git)  
 [Webpack](https://github.com/itxchy/notes-wiki/wiki/Webpack)  
 [Yeoman](https://github.com/itxchy/notes-wiki/wiki/Yeoman)  
