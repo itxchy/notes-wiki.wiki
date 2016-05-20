@@ -17,7 +17,8 @@
 [jQuery](https://github.com/itxchy/notes-wiki/wiki/jQuery)  
 [NodeJS](https://github.com/itxchy/notes-wiki/wiki/node)  
 [NPM](https://github.com/itxchy/notes-wiki/wiki/NPM)  
-#### Testing
+#### Testing  
+[Jasmine](https://github.com/itxchy/notes-wiki/wiki/jasmine)  
 #### Tools 
 [Git](https://github.com/itxchy/notes-wiki/wiki/Git)  
 [Webpack](https://github.com/itxchy/notes-wiki/wiki/Webpack)  
