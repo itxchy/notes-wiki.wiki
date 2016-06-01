@@ -54,4 +54,6 @@ The above example grants the owner and group read, write, and execute permission
 `w` = 2  
 `x` = 1  
 
+## SSH
 
+> **[ssh-keygen](http://askubuntu.com/questions/46930/how-can-i-set-up-password-less-ssh-login)**
