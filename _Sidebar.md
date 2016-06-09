@@ -16,6 +16,7 @@
 [AngularJS](https://github.com/itxchy/notes-wiki/wiki/AngularJS)  
 [jQuery](https://github.com/itxchy/notes-wiki/wiki/jQuery)  
 [NodeJS](https://github.com/itxchy/notes-wiki/wiki/node)  
+[Express](https://github.com/itxchy/notes-wiki/wiki/Express)  
 [NPM](https://github.com/itxchy/notes-wiki/wiki/NPM)  
 #### Testing  
 [Jasmine](https://github.com/itxchy/notes-wiki/wiki/jasmine)  
