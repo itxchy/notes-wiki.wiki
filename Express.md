@@ -20,6 +20,6 @@ app.listen(3000);
 
 ## Middleware
 
-Middleware are functions that get passed to `app.use`. 
+Middleware are functions that handle requests. These functions get passed to `app.use`. 
 
 `app` is an  express function that runs through all middleware to the end. It handles requests just like Node. 
