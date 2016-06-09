@@ -18,6 +18,15 @@ https://docs.npmjs.com/getting-started/fixing-npm-permissions
 
 # Usage
 
+## Process Object
+
+The global `process` object lets you access command-line arguments using the `argv` property.
+
+`process.argv` is an array containing the entire command entered.
+
+`node app.js 42` would be `['node', '/app.js', 42]` in `process.argv`.
+
+
 ## HTTP module
 > [**Understanding Express**](http://evanhahn.com/understanding-express/)  
 Intro to Node.js and Express
