@@ -4,8 +4,8 @@ A great introduction to Express.
 Express is a framework on top of Node.js's web server, abstracting away from common lower-level Node tasks. 
 
 ```javascript
-const express = require("express");
-const http = require("http");
+const express = require('express');
+const http = require('http');
 
 const app = express();
 
