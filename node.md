@@ -15,3 +15,33 @@ A Sitepoint guide to streams.
 ## Fixing NPM Permissions
 
 https://docs.npmjs.com/getting-started/fixing-npm-permissions
+
+# Usage
+
+## HTTP module
+> [**Understanding Express**](http://evanhahn.com/understanding-express/)  
+Intro to Node.js and Express
+
+The HTTP module is Node's low-level interface with the HTTP protocol.
+
+> It parses a message into headers and body but it does not parse the actual headers or the body.  
+
+
+
+```javascript
+var http = require('http');
+
+var server = http.createServer(function(req, res) {
+
+  if (req.url === '/') {
+    res.writeHead(200, { 'Content-Type': 'text/html' });
+    res.end('<h1>Home Page!</h1>');
+  } 
+  
+  else {
+    res.writeHead(404, { 'Content-Type': 'text/plain' });
+    res.end('<h1>404! Go home.</h1>')
+  }
+
+}
+```
