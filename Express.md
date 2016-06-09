@@ -50,3 +50,33 @@ app.use(function(request, response) {
 http.createServer(app).listen(1337);
 ```
 
+## Routing
+
+Routing allows specific requests to go to specific handlers.
+
+Here's an example from Evan Hahn's [Understanding Express](http://evanhahn.com/understanding-express/):  
+
+```javascript
+var express = require("express");
+var http = require("http");
+var app = express();
+
+app.all("*", function(request, response, next) {
+  response.writeHead(200, { "Content-Type": "text/plain" });
+  next();
+});
+
+app.get("/", function(request, response) {
+  response.end("Welcome to the homepage!");
+});
+
+app.get("/about", function(request, response) {
+  response.end("Welcome to the about page!");
+});
+
+app.get("*", function(request, response) {
+  response.end("404!");
+});
+
+http.createServer(app).listen(1337);
+```
