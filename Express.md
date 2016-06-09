@@ -1,0 +1,1 @@
+Express is a framework on top of Node.js's web server, abstracting away from common lower-level Node tasks. 
