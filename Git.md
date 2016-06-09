@@ -5,6 +5,11 @@
 * [Caching your Password in Git](https://help.github.com/articles/caching-your-github-password-in-git/)
 
 ## Git Commands
+### diff  
+
+`git diff`
+
+This command will show the differences between the current files and previous commit.
 
 ### Branches
 
