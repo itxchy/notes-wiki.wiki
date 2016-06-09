@@ -15,5 +15,11 @@ app.use(function(request, response) {
   response.end('The world is yours!');
 });
 
-http.createServer(app).listen(3000);
+app.listen(3000);
 ```
+
+## Middleware
+
+Middleware are functions that get passed to `app.use`. 
+
+`app` is an  express function that runs through all middleware to the end. It handles requests just like Node. 
