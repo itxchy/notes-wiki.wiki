@@ -31,7 +31,7 @@ This command will show the differences between the current files and previous co
 
 ##### Add a New Remote for your Branch
 
-`$ git remote add [name_of_your_remote] `
+`$ git remote add [name_of_your_new_branch] [remote_url] `
 
 ##### Push Changes from your Commit into your Branch
 
