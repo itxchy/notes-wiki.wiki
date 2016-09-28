@@ -1,5 +1,26 @@
 My notes from Kyle Simpson's Organizing JavaScript Functionally course on Front End Masters. Errors and omissions are my own. All insights are from Kyle Simpson.
 
+<!-- MarkdownTOC depth="4" -->
+
+- [Organizing JavaScript Functionally](#organizing-javascript-functionally)
+    - [Closure](#closure)
+    - [Module Design](#module-design)
+  - [Returning Objects FTW](#returning-objects-ftw)
+  - [Public Vs. Private](#public-vs-private)
+  - [Callbacks](#callbacks)
+    - [Task 1](#task-1)
+  - [Task 2](#task-2)
+  - [Task 3](#task-3)
+    - ["Does it make sense for this piece of code to go here?"](#does-it-make-sense-for-this-piece-of-code-to-go-here)
+    - [app.js](#appjs)
+- [Task 4 -- Event Emmiters](#task-4----event-emmiters)
+  - [Initializing Modules](#initializing-modules)
+    - [Another example with event emitters](#another-example-with-event-emitters)
+  - [Q&A](#qa)
+
+<!-- /MarkdownTOC -->
+
+
 # Organizing JavaScript Functionally
 
 > No amount of learning the theory of JavaScript will substitute for actually practicing the implementation of it. Even before you adopt a framework, learning how to organize the different bits of JavaScript (modularizing, decoupling, etc) will make a huge positive impact on the quality of your code.
@@ -301,7 +322,7 @@ Here, instead of calling `str.toUpperCase()`, we'll call `name.toUpperCase()`. T
 
 ```javascript
 function bar() {
-	console.log("Hello World");
+    console.log("Hello World");
 }
 
 setTimeout( bar , 1000); // calls bar after 1000ms
@@ -313,7 +334,7 @@ We're passing in a function that at some point in the future, will be called.
 
 ```javascript
 function resp(content) {
-	console.log( content )
+    console.log( content )
 }
 
 ajax( "http://www.url.foo", resp );
@@ -335,8 +356,8 @@ So first, we need a click handler for the login/register links in the header.
 
 ```javascript
 <div class="controls" rel="js-controls">
-	<a href="register.html" rel="nofollow js-register">register</a> |
-	<a href="login.html" rel="nofollow js-login">login</a>
+    <a href="register.html" rel="nofollow js-register">register</a> |
+    <a href="login.html" rel="nofollow js-login">login</a>
 </div>
 ```
 
@@ -369,8 +390,8 @@ Kyle's use of `rel` is meant to push the envelope a bit furthur to define the re
 ```javascript
 // index.html
 <div class="controls" rel="js-controls">
-	<a href="register.html" rel="nofollow js-register">register</a> |
-	<a href="login.html" rel="nofollow js-login">login</a>
+    <a href="register.html" rel="nofollow js-register">register</a> |
+    <a href="login.html" rel="nofollow js-login">login</a>
 </div>
 ```
 
@@ -410,7 +431,7 @@ Kyle's prefered method for this task involves "event bubbling"
 $(document).ready(function(){
 
   $("[rel='js-controls']").on("click","[rel*='js-']", function(evt){
-  	evt.preventDefault();
+    evt.preventDefault();
     evt.stopPropagation();
     evt.stopImmediatePropagation();
   })
@@ -425,7 +446,7 @@ Finally, will add a click handler function. If this function fires, then we know
 Now, we want to manage this event so that we handle it and it does not bubble anywhere or do anything else.
 
 ```javascript
-  	evt.preventDefault();
+    evt.preventDefault();
     evt.stopPropagation();
     evt.stopImmediatePropagation();
 ```
@@ -437,18 +458,18 @@ The element that was clicked on was a `a` tag with an `href` in it. That `href` 
 ```javascript
 $(document).ready(function(){
 
-	var $modal = $("[rel='js-modal']")
+    var $modal = $("[rel='js-modal']")
 
   $("[rel='js-controls']").on("click","[rel*='js-']", function(evt){
-  	evt.preventDefault();
+    evt.preventDefault();
     evt.stopPropagation();
     evt.stopImmediatePropagation();
 
     var url = $(evt.target).attr("href"); // gets the target element's href link.
 
     $.ajax(url, { dataType: "text" })
-    	.then(function(contents) {
-      	$modal.html(contents).show();
+        .then(function(contents) {
+        $modal.html(contents).show();
       });
 
   })
@@ -470,7 +491,7 @@ Here's how we do an AJAX call:
 $.ajax(url, { dataType: "text" }) // we're giving .ajax the url, and telling it that we're expecting to get back text so it doesn't do any parsing.
 
 .then(function(contents) { // .then is how we specify our callback
-      	$modal.html(contents).show();
+        $modal.html(contents).show();
       });
 
 
@@ -484,7 +505,7 @@ Once `contents` has loaded from the AJAX request, we need to add that to our mod
 ```
 
 ```javascript
-	var $modal = $([rel='js-modal']")
+    var $modal = $([rel='js-modal']")
 ```
 
 We reference the modal in `index.html` the same way as earlier with `rel`. One stylistic convention that Kyle uses with jQuery is that any variable declared referencing a jQuery object is prefixed with a `$` to make it clear that the variable contains a jQuery object.
@@ -510,7 +531,7 @@ Believe it or not, this is about as complex as jQuery gets. This snippet represe
 ```javascript
 $(document).ready(function(){
 
-	var $modal = $("[rel='js-modal']")
+    var $modal = $("[rel='js-modal']")
 
   $("[rel='js-controls']").on("click","[rel*='js-']", function(evt){
     evt.preventDefault();
@@ -520,8 +541,8 @@ $(document).ready(function(){
     var url = $(evt.target).attr("href"); // gets the target element's href link.
 
     $.ajax(url, { dataType: "text" })
-    	.then(function(contents) {
-      	$modal.html(contents).show();
+        .then(function(contents) {
+        $modal.html(contents).show();
       });
 
   })
@@ -548,19 +569,19 @@ A lot of the work was done for `carousel.js`. We just need to attach event handl
 To do that, we attack a `on("click", ...)` and give it a callback.
 
 ```javascript
-	$left.on("click", scrollLeft);
+    $left.on("click", scrollLeft);
     $right.on("click", scrollRight);
 ```
 
 For `detail.js`, we're going to create an event handler to listen for clicks on the items in the carousel. Whenever a carousel item is clicked, we'll need to pull out the item number in its `rel`. 
 
 ```javascript
-				<div class="item person1" rel="js-item-0"></div>
-				<div class="item person2" rel="js-item-1"></div>
-				<div class="item person3" rel="js-item-2"></div>
-				<div class="item person4" rel="js-item-3"></div>
-				<div class="item person5" rel="js-item-4"></div>
-				<div class="item person6" rel="js-item-5"></div>
+                <div class="item person1" rel="js-item-0"></div>
+                <div class="item person2" rel="js-item-1"></div>
+                <div class="item person3" rel="js-item-2"></div>
+                <div class="item person4" rel="js-item-3"></div>
+                <div class="item person5" rel="js-item-4"></div>
+                <div class="item person6" rel="js-item-5"></div>
 ```
 
 Each item number will point to an `.html` file in the details folder that we will AJAX the contents to the details area of the page. So when we click on the div with the `rel="js-item-0`, we will AJAX the contents of `0.html`. `item-1` will load `1.html`, `item-2` loads `2.html` and etc.
@@ -569,7 +590,7 @@ Each item number will point to an `.html` file in the details folder that we wil
 $(document).ready(function(){
 
     function personClicked(evt) {
-    	evt.preventDefault();
+        evt.preventDefault();
         evt.preventPropagation();
         evt.stopImmediatePropagation();
 
@@ -577,23 +598,23 @@ $(document).ready(function(){
 
         $.ajax("details/" + ID + ".html", {dataType: "text"})
         .then(function(contents){
-        	$content.html(contents);
+            $content.html(contents);
         });
     }
 
-	var $items = $("[rel=js-carousel] > [rel=js-content] > [rel=js-items]");
-	var $content = $("[rel=js-details]");
+    var $items = $("[rel=js-carousel] > [rel=js-content] > [rel=js-items]");
+    var $content = $("[rel=js-details]");
 
     $items.on("click","[rel*=js-item-", personClicked);
 
-	// on click of a carousel item, do an Ajax request for
-	// the "details/2.html" (or whatever) file for the person
-	// clicked, and load those contents into the `$content` div.
+    // on click of a carousel item, do an Ajax request for
+    // the "details/2.html" (or whatever) file for the person
+    // clicked, and load those contents into the `$content` div.
 
-	// hint: you will probably want to use "event propagation"
-	// (aka "event delegation"), by attaching a single event
-	// handler the `$content` element rather than individual
-	// event handlers to each item in the carousel.
+    // hint: you will probably want to use "event propagation"
+    // (aka "event delegation"), by attaching a single event
+    // handler the `$content` element rather than individual
+    // event handlers to each item in the carousel.
 
 });
 ```
@@ -666,7 +687,7 @@ After building our URL for finding the right `#.html` file in the details folder
 ```javascript
 $.ajax("details/" + ID + ".html", {dataType: "text"})
 .then(function(contents){
-        	
+            
 });
 ```
 
@@ -677,7 +698,7 @@ Now, we'll insert the contents into the details pane on the page.
 ```javascript
 $.ajax("details/" + ID + ".html", {dataType: "text"})
 .then(function(contents){
-	$content.html(contents);
+    $content.html(contents);
 });
 ```
 
@@ -698,7 +719,7 @@ Here is the original version we completed earlier:
 ```javascript
 $(document).ready(function(){
 
-	var $modal = $("[rel='js-modal']")
+    var $modal = $("[rel='js-modal']")
 
   $("[rel='js-controls']").on("click","[rel*='js-']", function(evt){
     evt.preventDefault();
@@ -708,8 +729,8 @@ $(document).ready(function(){
     var url = $(evt.target).attr("href"); // gets the target element's href link.
 
     $.ajax(url, { dataType: "text" })
-    	.then(function(contents) {
-      	$modal.html(contents).show();
+        .then(function(contents) {
+        $modal.html(contents).show();
       });
 
   })
@@ -730,7 +751,7 @@ var header = (function() {
 
   $(document).ready(function(){
 
-	var $modal = $("[rel='js-modal']")
+    var $modal = $("[rel='js-modal']")
 
       $("[rel='js-controls']").on("click","[rel*='js-']", function(evt){
         evt.preventDefault();
@@ -744,7 +765,7 @@ var header = (function() {
             $modal.html(contents).show();
         });
 
-  	})
+    })
   });
 
 })();
@@ -893,7 +914,7 @@ var Details = (function() {
     var $items, $content;
  
     function init() {
-    	$items = $("[rel=js-carousel] > [rel=js-content] > [rel=js-items]");
+        $items = $("[rel=js-carousel] > [rel=js-content] > [rel=js-items]");
         $content = $("[rel=js-details]");
         
         $items.on("click", "[rel*=js-item-]", personClicked);
@@ -949,7 +970,7 @@ You can pass objects into functions and reference them:
 
 ```javascript
 function foo(o) {
-	console.log(o.name) // "Kyle"
+    console.log(o.name) // "Kyle"
 }
 
 foo({ name: "Kyle" });
@@ -962,7 +983,7 @@ Our code is now functional and modular, but it isn't organized very well. The de
 ```javascript
 // details.js
     function init() {
-    	//$items = $("[rel=js-carousel] > [rel=js-content] > [rel=js-items]");
+        //$items = $("[rel=js-carousel] > [rel=js-content] > [rel=js-items]");
         $content = $("[rel=js-details]");
         
         //$items.on("click", "[rel*=js-item-]", personClicked);
@@ -1017,7 +1038,7 @@ The `ID` initialization has everything to do with the carousel. It's getting the
 // carousel.js
 
 function clickPerson(evt) {
-	var ID = $(evt.target).attr("rel").replace(/^.*(\d+)$/, "$1");
+    var ID = $(evt.target).attr("rel").replace(/^.*(\d+)$/, "$1");
 }
 
 function init() {
@@ -1189,7 +1210,7 @@ Then, we just remove the rest of the superflous `document.ready` calls in the ot
 ```javascript
 // app.js
 $(document).ready(function(){
-	Header.init();
+    Header.init();
     Carousel.init();
     Details.init();
 });
@@ -1283,11 +1304,11 @@ First, in app.js, we'll make an event object.
 ```javascript
 $(document).ready(function(){
 
-	window.EVT = new EventEmitter2(); // global
+    window.EVT = new EventEmitter2(); // global
 
-	Header.init();
-	Carousel.init();
-	Details.init();
+    Header.init();
+    Carousel.init();
+    Details.init();
 });
 ```
 
@@ -1315,13 +1336,13 @@ We just want to let the event emitter API know that a person was clicked on.
 ```javascript
 // carousel.js
 
-	function clickPerson(evt) {
-		var ID = $(evt.target).attr("rel").replace(/^.*(\d+)$/, "$1");
+    function clickPerson(evt) {
+        var ID = $(evt.target).attr("rel").replace(/^.*(\d+)$/, "$1");
 
-		EVT.emit("person-selected", ID); // takes an event name we'll make up, and some data
+        EVT.emit("person-selected", ID); // takes an event name we'll make up, and some data
 
-		// Details.loadPerson(ID); Not needed anymore
-	}
+        // Details.loadPerson(ID); Not needed anymore
+    }
 ```
 
 `emit()` takes two arguments: an event name, and some data. 
@@ -1341,26 +1362,26 @@ Now, what do we do on the `details.js` side?
 
 var Details = (function() {
 
-	function loadPerson(ID) {
-		
-		$.ajax("details/" + ID + ".html", { dataType: "text" })
-		.then(function(contents) {
-			$content.html(contents);
-		});
-	}
+    function loadPerson(ID) {
+        
+        $.ajax("details/" + ID + ".html", { dataType: "text" })
+        .then(function(contents) {
+            $content.html(contents);
+        });
+    }
 
-	var $items, $content;
+    var $items, $content;
 
-	function init() {
-		$content = $("[rel=js-details]");	]\
+    function init() {
+        $content = $("[rel=js-details]");   ]\
 
-		EVT.on("person-selected", loadPerson); // takes loadPerson as a callback
-	}
+        EVT.on("person-selected", loadPerson); // takes loadPerson as a callback
+    }
 
-	return {
-		init: init,
-		loadPerson: loadPerson
-	}
+    return {
+        init: init,
+        loadPerson: loadPerson
+    }
 
 })();
 
@@ -1398,9 +1419,9 @@ window.EVT = new EventEmitter2();
 
 $(document).ready(function(){
 
-	Header.init();
-	Carousel.init();
-	Details.init();
+    Header.init();
+    Carousel.init();
+    Details.init();
 });
 ```
 
@@ -1415,7 +1436,7 @@ window.EVT = new EventEmitter2();
 
 $(document).ready(function(){
 
-	EVT.emit("init")
+    EVT.emit("init")
 
 });
 ```
@@ -1429,17 +1450,17 @@ Inside of each module along side each `init()` function, we just need to listen 
 ```javascript
 // header.js 
 
-	function init() {
-		$modal = $("[rel='js-modal']");
+    function init() {
+        $modal = $("[rel='js-modal']");
 
-		$("[rel='js-controls']").on("click", "[rel*='js-']", headerLinkClicks);
-	}
+        $("[rel='js-controls']").on("click", "[rel*='js-']", headerLinkClicks);
+    }
 
-	EVT.on("init", init)
+    EVT.on("init", init)
     
     return {
-		init: init // no longer needed
-	};
+        init: init // no longer needed
+    };
 ```
 
 The same is done with the rest of the modules. Each one simply listens to the "init" event not caring where it came from. When it hears an "init" event, it will fire the `init` function.
@@ -1458,7 +1479,7 @@ Let's make a link in one of our details pages. `2.html`.
 
 ```javascript
 <p>
-	<a href="#" rel="js-select-person" data-person="4">Select Another Person</a>
+    <a href="#" rel="js-select-person" data-person="4">Select Another Person</a>
 </p>
 ```
 
@@ -1469,37 +1490,37 @@ Inside `details.js`'s init function, we're going to listen to any click from the
 ```javascript
 var Details = (function() {
 
-	function loadPerson(ID) {
-		
-		$.ajax("details/" + ID + ".html", { dataType: "text" })
-		.then(function(contents) {
-			$content.html(contents);
-		});
-	}
+    function loadPerson(ID) {
+        
+        $.ajax("details/" + ID + ".html", { dataType: "text" })
+        .then(function(contents) {
+            $content.html(contents);
+        });
+    }
 
-	var $items, $content;
+    var $items, $content;
 
-	function selectPerson(evt) { // new callback
-		evt.preventDefault();
-		var ID = $(evt.target).attr("data-person");
+    function selectPerson(evt) { // new callback
+        evt.preventDefault();
+        var ID = $(evt.target).attr("data-person");
 
-		EVT.emit("person-selected",ID);
-	}
+        EVT.emit("person-selected",ID);
+    }
 
-	function init() {
-		$content = $("[rel=js-details]");
+    function init() {
+        $content = $("[rel=js-details]");
 
-		$content.on("click", "[rel=js-select-person}", selectPerson);
+        $content.on("click", "[rel=js-select-person}", selectPerson);
 
-		EVT.on("person-selected", loadPerson); // we'll emit an event instead of calling loadPerson here.
-	}
+        EVT.on("person-selected", loadPerson); // we'll emit an event instead of calling loadPerson here.
+    }
 
-	EVT.on("init", init)
+    EVT.on("init", init)
 
-	return {
-		init: init, // not needed anymore; call EVT.emit("init");
-		loadPerson: loadPerson // not needed either; EVT.emit("person-selected", ID);
-	}
+    return {
+        init: init, // not needed anymore; call EVT.emit("init");
+        loadPerson: loadPerson // not needed either; EVT.emit("person-selected", ID);
+    }
 
 })();
 
@@ -1530,7 +1551,7 @@ var EVT = new EventEmitter2();
 
 $(document).ready(function(){
 
-	EVT.emit("init")
+    EVT.emit("init")
 
 });
 ```
@@ -1540,9 +1561,3 @@ $(document).ready(function(){
 This material up to this point is essentailly the knowlege that a JavaScript programmer should have after one to two years experience. Kyle would expect a candidate he was hiring to be comfortable with these concepts. It takes time. Go over the exercises again fresh in a few months and see how close you can get to the final solutions folder.
 
 Go back over your notes and exercises. That will solidify this stuff.
-
-
-
-
-
-
