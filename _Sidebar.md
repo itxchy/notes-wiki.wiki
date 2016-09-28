@@ -13,7 +13,7 @@
 [Higher-Order Functions](https://github.com/itxchy/notes-wiki/wiki/Functional-Programming-with-JavaScript) 
 #### JavaScript Libraries & Frameworks     
 [Fetch API](https://github.com/itxchy/notes-wiki/wiki/Fetch-API/)  
-[FEML Complete Intro to React Notes](https://github.com/itxchy/notes-wiki/wiki/FEM-Complete-Intro-to-React)  
+[FEM: Complete Intro to React Notes](https://github.com/itxchy/notes-wiki/wiki/FEM-Complete-Intro-to-React)  
 [React JS](https://github.com/itxchy/notes-wiki/wiki/React-JS)  
 [AngularJS](https://github.com/itxchy/notes-wiki/wiki/AngularJS)  
 [jQuery](https://github.com/itxchy/notes-wiki/wiki/jQuery)  
