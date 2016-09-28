@@ -1,0 +1,3439 @@
+
+<!-- MarkdownTOC depth="3" -->
+
+- [Complete Intro to React](#complete-intro-to-react)
+  - [Composing Components without JSX](#composing-components-without-jsx)
+  - [Props](#props)
+  - [The Render method](#the-render-method)
+    - [Anatomy of a component](#anatomy-of-a-component)
+  - [Props in action](#props-in-action)
+  - [Standard](#standard)
+  - [NPM scripts](#npm-scripts)
+  - [Webpack](#webpack)
+  - [Going Modular With Webpack](#going-modular-with-webpack)
+  - [Require Node Modules](#require-node-modules)
+  - [Babel](#babel)
+    - [caveat alert](#caveat-alert)
+  - [Babel & Webpack](#babel--webpack)
+  - [Webpack config](#webpack-config)
+  - [Config that!](#config-that)
+    - [loaders](#loaders)
+    - [Done!](#done)
+  - [JSX](#jsx)
+  - [`const` vs `let`](#const-vs-let)
+  - [Stateless Components](#stateless-components)
+    - [Self Closing Tags](#self-closing-tags)
+  - [Capitalization Convention](#capitalization-convention)
+  - [Arrow Functions](#arrow-functions)
+  - [Refactoring](#refactoring)
+    - [Webpack Watch](#webpack-watch)
+  - [Linting With Webpack](#linting-with-webpack)
+  - [preLoaders vs Loaders vs PostLoaders](#preloaders-vs-loaders-vs-postloaders)
+  - [React Router](#react-router)
+    - [Destructuring](#destructuring)
+    - [Setting up our Routes](#setting-up-our-routes)
+    - [hashHistory](#hashhistory)
+  - [Importing JSON](#importing-json)
+    - [JSON.stringify\(\)](#jsonstringify)
+  - [Router Links](#router-links)
+  - [Parsing JSON data in `Search` with `.map\(\)`](#parsing-json-data-in-search-with-map)
+  - [More Markup to Dress up Our JSON](#more-markup-to-dress-up-our-json)
+  - [Code Smell](#code-smell)
+  - [Passing Props From Parent to Child](#passing-props-from-parent-to-child)
+  - [Props Down, Actions Up](#props-down-actions-up)
+  - [Adding Keys \(deprecated\)](#adding-keys-deprecated)
+  - [Adding `propTypes`](#adding-proptypes)
+    - [Watch the capitalization!](#watch-the-capitalization)
+    - [Make a `propType` Required](#make-a-proptype-required)
+  - [JSX Spread Operator `...`](#jsx-spread-operator-)
+  - [Destructuring PropTypes](#destructuring-proptypes)
+  - [Component Children with {props.children}](#component-children-with-propschildren)
+  - [Nested Routes](#nested-routes)
+  - [Introducing State](#introducing-state)
+    - [`React.createClass`](#reactcreateclass)
+    - [An ES6 Class based approach](#an-es6-class-based-approach)
+  - [Adding State](#adding-state)
+    - [First, some fun](#first-some-fun)
+    - [No Black Magic](#no-black-magic)
+  - [Auto Binding in `createClass` vs manual binding in `class` syntax](#auto-binding-in-createclass-vs-manual-binding-in-class-syntax)
+  - [Filtering our Search Results](#filtering-our-search-results)
+  - [On `getInitialState \(\)`, Just Use It](#on-getinitialstate--just-use-it)
+  - [Testing React](#testing-react)
+    - [Our Testing Toolchain](#our-testing-toolchain)
+    - [Configuring Mocha](#configuring-mocha)
+  - [Writing Our First Test](#writing-our-first-test)
+  - [Running Tests](#running-tests)
+    - [Git digression](#git-digression)
+    - [Updating NPM scripts](#updating-npm-scripts)
+  - [Writing React Tests](#writing-react-tests)
+    - [Using enzyme's `shallow` feature](#using-enzymes-shallow-feature)
+    - [`.contains\(\)`](#contains)
+    - [debugging `.wrapper\(\)`](#debugging-wrapper)
+    - [A Second Test, Checking if All ShowCards Rendered](#a-second-test-checking-if-all-showcards-rendered)
+    - [testing static methods](#testing-static-methods)
+  - [Testing With Events](#testing-with-events)
+  - [Test Coverage](#test-coverage)
+  - [Brian Holt's Thoughts on Unit Testing React](#brian-holts-thoughts-on-unit-testing-react)
+    - [Testing In General \(Op-Ed\)](#testing-in-general-op-ed)
+    - [Hot Module Reload](#hot-module-reload)
+  - [Marshalling Data in React; Route Parameters](#marshalling-data-in-react-route-parameters)
+    - [Ryan Florence debug trick](#ryan-florence-debug-trick)
+  - [Sharing Data Between Components & the Data Tunneling Problem](#sharing-data-between-components--the-data-tunneling-problem)
+  - [Adding `propTypes` Within a `createClass` Component](#adding-proptypes-within-a-createclass-component)
+    - [this.props.route.shows](#thispropsrouteshows)
+    - [Adding the `shows` object to `Details`](#adding-the-shows-object-to-details)
+  - [Creating a method in parent component `App` to share data with children](#creating-a-method-in-parent-component-app-to-share-data-with-children)
+    - [Organizing a stateful component](#organizing-a-stateful-component)
+  - [Recieving params in `Details`](#recieving-params-in-details)
+  - [Finshing `Details`](#finshing-details)
+  - [Creating a Header component](#creating-a-header-component)
+  - [Adding a back button](#adding-a-back-button)
+  - [Making a reusable component "flexible"](#making-a-reusable-component-flexible)
+  - [Conditional JSX in React](#conditional-jsx-in-react)
+    - [UI over time, vs UI as snapshots](#ui-over-time-vs-ui-as-snapshots)
+    - [Adding propTypes to `Header`](#adding-proptypes-to-header)
+  - [Adding `Header` to `Search`](#adding-header-to-search)
+  - [Passing data to a parent](#passing-data-to-a-parent)
+    - [A little ES6 magic](#a-little-es6-magic)
+  - [React Tools and Debugging](#react-tools-and-debugging)
+  - [From Flux](#from-flux)
+    - [On Flux](#on-flux)
+  - [To Redux](#to-redux)
+    - [Reducers](#reducers)
+  - [Redux Explored](#redux-explored)
+    - [Actions](#actions)
+    - [Our First Reducer](#our-first-reducer)
+    - [default case](#default-case)
+  - [Initializing Redux State](#initializing-redux-state)
+    - [ES6 default parameters](#es6-default-parameters)
+  - [Connecting Redux to React with `react-redux`](#connecting-redux-to-react-with-react-redux)
+    - [State to Props](#state-to-props)
+    - [Dispatch to Props](#dispatch-to-props)
+  - [`reactRedux.connect\(\)`](#reactreduxconnect)
+  - [How we'll use Redux](#how-well-use-redux)
+
+<!-- /MarkdownTOC -->
+
+# Complete Intro to React
+
+## Composing Components without JSX
+
+```jsx
+// React DOM elements. Declaring variables here will clean up the render function /
+var div = React.DOM.div 
+var h1 = React.DOM.h1
+
+// A new component /
+
+var MyTitle = React.createClass({
+    // no "function" verboseness needed!
+    render () {
+        return (
+            div(null,
+                h1(null,
+                    'Check out this other thing.'
+                )
+            )
+        )
+    }
+})
+
+// turns the component into a function. When the factory (just a function), is called, the component is returned /
+var MyTitleFact = React.createFactory(MyTitle)
+var ce = React.createElement
+
+var MyFirstComponent = (
+    div(null, 
+        MyTitleFact(null),
+        ce(MyTitle, null),
+        React.createElement(MyTitle, null),
+        React.createElement(MyTitle, null),
+        React.createElement(MyTitle, null)
+    )
+)
+
+ReactDOM.render(MyFirstComponent, document.getElementById('app'))
+```
+
+Notice the three ways to express components in the render function.
+
+Also, look at the ES6 magic in expressing an object literal without the word function!
+
+## Props
+
+```javascript
+
+var MyTitle = React.createClass({
+    render () {
+        return (
+            div(null,
+                // this.props.title will be whatever title is passed to the component             
+                h1(null, this.props.title)
+            )
+        )
+    }
+})
+
+var MyTitleFact = React.createFactory(MyTitle)
+var ce = React.createElement
+
+var MyFirstComponent = (
+    div(null, 
+        // here, we are passing different title props into each instance of MyTitle
+        MyTitleFact({title: 'Props are great!'}),
+        ce(MyTitle, {title: 'Props are the best!'}),
+        React.createElement(MyTitle, {title: 'Use props everywhere!'}),
+        React.createElement(MyTitle, {title: 'Use props everywhere!'}),
+        React.createElement(MyTitle, {title: 'Use props everywhere!'})
+    )
+)
+```
+
+Now, we are *passing* the title attribute to our MyTitle component.
+
+By passing the `title` prop, now `MyTitle` has access to `title`'s value.
+
+Every instance of the of the MyTitle component will use the value of title that it was given. It doesn't need to know where that value came from.
+
+You can use props to make reusable components that are also flexible.
+
+You can pass in anything as a property to a component. You can pass in functions, objects, booleans, numbers, and on and on. Anything that works in JavaScript can be passed in as a property.
+
+## The Render method
+
+First of all, its best practice for components to remain *pure* functions.
+
+When give the same input, a component function should work the same way.
+
+Here's an example of an *impure* function.
+
+```javascript
+var div = React.DOM.div
+var h1 = React.DOM.h1
+
+// x is going to change unpredictably /
+
+var x = 1
+
+var MyTitle = React.createClass({
+    render () {
+        // modifying x which in out of scope makes this component impure. BAD!
+        x++
+        return (
+            div(null,
+                h1(null, x)
+            )
+        )
+    }
+})
+```
+
+
+### Anatomy of a component
+
+```javascript
+var MyTitle = React.createClass({
+    render () {
+        return (
+            div(null,
+                h1(null, this.props.title)
+            )
+        )
+    }
+})
+```
+
+A component must have the following properties:
+
+1. It MUST have a `render()` method
+2. That render method MUST *return* a component
+3. The component returned MUST be a single element. One `div` containing a bunch of children, one `img`, etc.
+
+Let's look at an element itself:
+
+```javascript
+h1({ style: { color:red } }, this.props.title)
+```
+
+The first argument to the function is any attributes like `style`, and the second argument will be the element's children. It's children can be more elements, components, props, or plain text.
+
+```javascript
+h1(*attributes*, *children*)
+```
+
+
+## Props in action
+
+```javascript
+var MyTitle = React.createClass({
+    render () {
+        return (
+            div(null,
+                // the color prop is used inside an attribute!
+                h1({style: {color: this.props.color }}, this.props.title)
+            )
+        )
+    }
+})
+
+var MyTitleFact = React.createFactory(MyTitle)
+var ce = React.createElement
+
+var MyFirstComponent = (
+    div(null, 
+        MyTitleFact({title: 'Props are great!', color: 'burlywood'}),
+        ce(MyTitle, {title: 'Props are the best!', color: 'peachpuff'}),
+        React.createElement(MyTitle, {title: 'Use props everywhere!', color: 'rebeccapurple'}),
+        React.createElement(MyTitle, {title: 'Use props everywhere!', color: 'mediumaquamarine'}),
+        React.createElement(MyTitle, {title: 'Use props everywhere!', color: 'peru'})
+    )
+)
+```
+
+Each instance of the MyTitle component (the children) being used inside MyFirstComponent (the parent) is passing a different CSS named color as the color prop.
+
+Notice that when we use the color prop in the MyTitle component, it is changing the color of the `h1` element. The prop is being used *inside* an element attribute. Rememeber, it's all just JavaScript!
+
+## Standard
+
+`npm install standard`
+
+An preconfigured way to lint with ESlint. Simple, estabalished rules to follow, similar to Golang.
+
+One point of controversy is that Standard does not allow semi-colons. It's fine, but if your really, really need semi-colons, `semistandard` exists.
+
+## NPM scripts
+
+To keep the build system simple, we'll use NPM scripts.
+
+`npm test` for now will be just `standard`
+
+```javascript
+  "scripts": {
+    "test": "standard"
+  },
+```
+
+
+## Webpack
+
+Allows modular code on the client-side.
+
+You can import all sorts of different files seperately without polluting the global namespace.
+
+Up to this point in this course, we've been using React from an HTML script tag, which put React into the global namespace. This isn't good. React can be unwittingly overwritten, blowing up our whole app!
+
+Its better to have everything bundled up into local scopes instead of one big global mess.
+
+rollup.js is similar, but it also includes tree shaking! We'll stick to webpack for now.
+
+## Going Modular With Webpack
+
+We'll make a new file for MyTitle called MyTitle.js:
+
+```javascript
+var div = React.DOM.div
+var h1 = React.DOM.h1
+
+var MyTitle = React.createClass({
+  render () {
+    return (
+      div(null,
+        h1({style: { color: this.props.color }}, this.props.title)
+      )
+    )
+  }
+})
+// Don't forget to export the component! /
+module.exports = MyTitle
+```
+
+Now, here's how our ClientApp.js looks:
+
+```javascript
+/* global React ReactDOM */
+var div = React.DOM.div
+var MyTitle = require('./MyTitle')
+
+var MyTitleFact = React.createFactory(MyTitle)
+var ce = React.createElement
+
+var MyFirstComponent = (
+  div(null,
+    MyTitleFact({title: 'Props are great!', color: 'burlywood'}),
+    ce(MyTitle, {title: 'Props are the best!', color: 'peachpuff'}),
+    React.createElement(MyTitle, {title: 'Use props everywhere!', color: 'rebeccapurple'}),
+    React.createElement(MyTitle, {title: 'Use props everywhere!', color: 'mediumaquamarine'}),
+    React.createElement(MyTitle, {title: 'Use props everywhere!', color: 'peru'})
+  )
+)
+
+ReactDOM.render(MyFirstComponent, document.getElementById('app'))
+```
+
+Sadly for the browser, it doesn't know about `require`, so we'll need to bundle up these two files.
+
+This is where Webpack steps in.
+
+After changing the script tag in the index.html file to `bundle.js`
+
+```html
+  <script src="public/bundle.js"></script>
+```
+
+We can bundle our files from the commandline config-free:
+
+```BASH
+$ webpack js/ClientApp.js public/bundle.js 
+```
+
+Entry: js/ClientApp.js
+Output: public/bundle.js
+
+Now, everything works!
+
+## Require Node Modules
+
+Now, let's locallize our use of React.
+
+In MyTitle.js:
+
+```javascript
+// requiring React! Notice the lack of "./"
+var React = require('react')
+var div = React.DOM.div
+var h1 = React.DOM.h1
+
+var MyTitle = React.createClass({
+  render () {
+    return (
+      div(null,
+        h1({style: { color: this.props.color }}, this.props.title)
+      )
+    )
+  }
+})
+
+module.exports = MyTitle
+```
+
+Since we're importing a node module, we don't need the "./" before "react". Require is smart enough to infer that the string is referencing a node module.
+
+However we `npm install`ed a node module is how we'll refer to it when importing it.
+
+Whenever we require our own file, we need the "./"
+
+Example:
+
+```javascript
+var React = require('react')
+var MyCoolJs = require('./path/to/MyCoolJs')
+```
+
+Now, we'll update ClientApp.js to require React and React DOM:
+
+```javascript
+// No more global comment for Standard! /
+var React = require('react')
+var ReactDOM = require('react-dom')
+var MyTitle = require('./MyTitle')
+
+var div = React.DOM.div
+
+var MyTitleFact = React.createFactory(MyTitle)
+var ce = React.createElement
+
+var MyFirstComponent = (
+  div(null,
+    MyTitleFact({title: 'Props are great!', color: 'burlywood'}),
+    ce(MyTitle, {title: 'Props are the best!', color: 'peachpuff'}),
+    React.createElement(MyTitle, {title: 'Use props everywhere!', color: 'rebeccapurple'}),
+    React.createElement(MyTitle, {title: 'Use props everywhere!', color: 'mediumaquamarine'}),
+    React.createElement(MyTitle, {title: 'Use props everywhere!', color: 'peru'})
+  )
+)
+
+ReactDOM.render(MyFirstComponent, document.getElementById('app'))
+
+```
+
+Now, we can also delete our HTML script tags where we included React and React DOM earlier. They're no longer needed since they are both now in the bundle.
+
+## Babel
+
+Transpiles JavaScript ES2015/16/17 to ES5 so you can use the latest features of JavaScript without leaving users with older browsers out to dry.
+
+It used to work out of the box, but as of Babel 6, you need to install babel-core, along with whichever plugins you need for your code.
+
+First we'll do some config by making a `.babelrc` file.
+
+`.babelrc` files are just JSON.
+
+```javascript
+{
+  "presets": ["react", "es2015"]
+}
+```
+
+The presets were installed earlier. Here's how the preset names align with the plugin package names in our package.json file:
+
+```json
+  "devDependencies": {
+    "babel-core": "^6.5.2",
+    "babel-loader": "^6.2.2",
+    "babel-preset-es2015": "^6.5.0",
+    "babel-preset-react": "^6.5.0",
+    "babel-register": "^6.5.2",
+    ...
+  }
+```
+
+Notice that the preset names are simply the name after "babel-preset-". 
+### caveat alert
+
+the "es2015" plugin is not recommended for production. It includes a LOT of polyfills, most of which you'll never use. The generators library alone is large and you don't want to send that to all of your clients if it won't be used.
+
+The plugin is great for messing around in development, however.
+
+#### JSON syntax
+
+Use only double quotes, single quotes don't work.
+
+## Babel & Webpack
+
+Babel can work using the command line, but since we're using Webpack, we'll allow webpack to perform the Babel transformation as an intermediary step as it bundles our JavaScript.
+
+To do this, we'll use a Webpack `loader`
+
+A loader is basically just an intermediary step that you want Webpack to do for you as it bundles.
+
+By default, all Webpack want to do is just bundle up all of your files.
+
+It can run lintings, test, etc.
+
+To use Babel as a loader with Webpack, we'll need `babel-loader`
+
+```json
+  "devDependencies": {
+    "babel-core": "^6.5.2",
+    "babel-loader": "^6.2.2", // Webpack ready!
+    "babel-preset-es2015": "^6.5.0",
+    "babel-preset-react": "^6.5.0",
+    "babel-register": "^6.5.2",
+    ...
+  }
+```
+
+*packageName*-`loader` seems to be the standard naming convention for Webpack loaders.
+
+Now, we can update our webpack script:
+
+```json
+  "scripts": {
+    "test": "standard",
+    "build": "webpack --module-bind 'js=babel' js/ClientApp.js public/bundle.js"
+  },
+```
+
+adding `--module-bind 'js=babel` tells Webpack that anytime it runs into a `.js` file, it should run that file through Babel.
+
+## Webpack config
+
+[Webpack Config Docs](https://webpack.github.io/docs/configuration.html)
+
+As our project grows, we'll need Webpack to perform a lot more tasks and transformations, which will make our one-liner script become unweildy very quick.
+
+We'll abstract our Webpack tasks into a config.
+
+`webpack.config.js`
+
+The name of the config file is important because webpack will look for this file by default to get instructions from our config.
+
+This config file must be in the root directory.
+
+## Config that!
+
+first we'll require `path`, a node module which allows specifying relative paths and absolute paths to be a bit easier.
+
+Then we'll use `module.exports` to export an object, our config, to webpack when it calls on the file.
+
+```javascript
+const path = require('path')
+
+module.exports = {
+  
+}
+
+```
+
+
+Then we'll add config properties:
+
+```javascript
+const path = require('path')
+
+module.exports = {
+  context: __dirname,
+  entry: './js/ClientApp.js',
+  output: {
+    path: path.join(__dirname, '/public')
+    filename: 'bundle.js'
+  },
+  resolve: {
+    extentions: ['', '.js', '.jsx', '.json']
+  },
+  stats: {
+    colors: true,
+    reasons: true,
+    chunks: false
+  },
+  module: {
+    loaders: [
+      test: /\.jsx?$/,
+      loader: 'babel-loader'
+    ]
+  }
+}
+```
+
+`__dirname` This is a keyword that `node` exposes to us, that lets you know which directory this file is running from.
+
+`context` The base directory for resolving the `entry` option
+
+`entry` tells Webpack which file is the entry point.
+
+`output` an object with a propterty, `path`, which will tell Webpack where to put our finished bundle(s). For this project, we'll use node's `path` module here: `path.join(__dirname, '/public`), which will make sure that the bundle always ends up in the "/public" directory of this project, wherever the project is.
+
+`resolve.extentions` An array of the extentions which you want Webpack to work on. 
+
+`stats.colors`: makes Webpack's CLI output easier to read.
+`stats.reasons`: enables verbose error messages so Webpack will tell you why something broke.
+`stats.chunks`: We'll get back to this. 
+
+`module.loaders`: essentially our build pipeline. These are all of the external loader modules that we want Webpack to pull in. `loaders` accepts an array of all the loaders you want.
+
+### loaders
+[loaders docs](https://webpack.github.io/docs/loaders.html)
+The loader property takes in an array of objects, each object being a loader. Each loader-object will have a `test` property which will be a regular expression.
+
+`test`: if the filename passes this regular expression, then run this file through this loader.
+
+#### regex 
+
+`/\.jsx?$/`
+
+Regular expressions are declared between two slashes: `/stuff/`
+
+`\.` esacpes the dot
+
+`js` will always match
+
+`x?` will match .jsx files, but it's optional
+
+`$` means the end of the string
+
+### Done!
+
+Now we just add `loader: 'babel-loader` to `module.loaders` and we're done. Anytime Webpack finds a .js or .jsx file, it will pass it through the babel loader to transform it. 
+
+We can now change our NPM build script to just run "webpack"
+
+```json
+  "scripts": {
+    "test": "standard",
+    "build": "webpack"
+  },
+```
+
+## JSX
+
+Just do it. It's great, and used very well in React.
+
+Since we configured Webpack to find and transform .jsx files, let's go ahead and use that extention. 
+
+This ensures that any future developer that sees this file knows that it must be transformed with Babel, or else it will not work. It is NOT valid JavaScript.
+
+```javascript
+var MyTitle = React.createClass({
+  render () {
+    return (
+      <div>
+        <h1 style={{ color: this.props.color }}> // The inner braces mean JavasScript object. The outer braces just signify a JavaScript expression
+          {this.props.title}
+        </h1>
+      </div>
+    )
+  }
+})
+```
+
+A few things to note:
+
+The h1 attribute, `style`, gets fed an *object* inside of expression curly braces, and `this.props.title` is expressed as an expression using {}, otherwise it would be displayed as the literal text "this.props.title", instead of the actual title from props.
+
+The curly braces in JSX mean that we're giving a JavaScript expression. It evaluates that expression and gives the returned value.
+
+In the style attribute, we're passing a JavaScript object, so that requires a *second* set of curly braces. The outer braces to signify a JavaScript expression, the inner braces are there because what's being passed in a JavaScript object. 
+
+In these expressions, you can also pass functions. You can even tack on a method to props, like `this.props.title.toUpperCase()` if you want. It's all just JavaScript.
+
+For comments, you can just use a multi-line JavaScript comment inside of an expression: `{/* My Comment */}`
+
+## `const` vs `let`
+
+Beyond const being a constant, and let being mutable, it's good to use const by default if you don't plan on that variable ever changing, and using let if you know that variable will be mutated at some point. 
+
+This serves as a footnote for other developers looking at this code too, since they'll know upon seeing a `const` that it wasn't meant to change when it was written, and that a `let` was intended to change.
+
+Kyle Simpson: 
+> "Code is more for a future developer than it is for a computer."
+
+## Stateless Components
+
+`React.createClass` brings some bagage with it that we may not need if we know the componet will be stateless. 
+
+By just using a function to build a component does essentially the same thing as the `render()` method in `createClass`, but without the cruft we don't need in a stateless component.
+
+It's all just functions.
+
+### Self Closing Tags
+
+Closing tags are required in JSX like this:
+
+`<MyComponent />`
+
+This lets React know that their will be no `</MyComponent>` later on.
+
+Same goes for HTML elements like `<input />` or `<img />`.
+
+## Capitalization Convention
+
+Using a lowercase element means that a React DOM element is being used like `<input />`. Using an uppercase element means that it is a custom component that we created, like `<MyTitle />`.
+
+Capitalization is important. It used to be optional, but as of a few React versions prior, capitalization of custom components is now mandatory. This is good because there are a LOT of HTML5 elements that shouldn't be clashed with. Capitalizing your own components ensures that naming clashes with DOM element names won't happen.
+
+So now, here's how `MyFirstComponent` looks after refactoring:
+
+```jsx
+var React = require('react')
+var ReactDOM = require('react-dom')
+var MyTitle = require('./MyTitle')
+
+var MyFirstComponent = function () {
+  return (
+    <div>
+      <MyTitle title='Whatevs' color='rebeccapurple' />
+      <MyTitle title='LOL' color='papayawhip' />
+      <MyTitle title='OMGLOLWTFBBQ' color='#f06d06' />
+    </div>
+  )
+}
+
+ReactDOM.render(<MyFirstComponent />, document.getElementById('app'))
+```
+
+## Arrow Functions
+
+from: 
+
+```jsx
+var MyFirstComponent = function () {
+  return (
+    <div>
+      <MyTitle title='Whatevs' color='rebeccapurple' />
+      <MyTitle title='LOL' color='papayawhip' />
+      <MyTitle title='OMGLOLWTFBBQ' color='#f06d06' />
+    </div>
+  )
+}
+
+```
+
+to:
+
+```jsx
+var MyFirstComponent = () => (
+    <div>
+      <MyTitle title='Whatevs' color='rebeccapurple' />
+      <MyTitle title='LOL' color='papayawhip' />
+      <MyTitle title='OMGLOLWTFBBQ' color='#f06d06' />
+    </div>
+)
+
+```
+
+No more return statement! Using the "implicit return" feature of JavaScript, omitting the function's curly braces signals that whatever is after the arrow is what will be returned.
+
+
+Be careful with "clever code" though. Another issue here is that you can't declare any variables outside of the return statement, since everything after the arrow is implicitly returned. If you want to do anything outside of the return statement, keep the curly braces and return statement.
+
+## Refactoring
+
+In JSX land, `class` doesn't work. It's a reserved word in JavaScript so we need to use `className` instead.
+
+Here's how the svideo app looks so far:
+
+```jsx
+const React = require('react')
+const ReactDOM = require('react-dom')
+
+const App = () => (
+    <div className='app-container'>
+      <div className='home-info'>
+        <h1 className='title'>svideo</h1>
+        <input className='search' type='text' placeholder='Search' />
+        <button className='browse-all'> or Browse All </button>
+      </div>
+    </div>
+)
+
+ReactDOM.render(<App />, document.getElementById('app'))
+
+```
+
+At the moment, Webpack is running verrry slow. That's because Babel takes a long time to perform its transformations.
+
+### Webpack Watch
+
+We can make our development a bit easier by running `webpack --watch`. This will build our bundle much faster, and automatically on each save.
+
+We'll make an NPM script for that as well: 
+
+```json
+  "scripts": {
+    "test": "standard",
+    "build": "webpack",
+    "watch": "webpack --watch"
+  }
+```
+
+## Linting With Webpack
+
+Now, to allow Webpack to lint our code before it gets transformed, lets set up eslint for that task.
+
+`.eslint.json`
+```json
+{
+  "extends": ["standard", "standard-react"]
+}
+
+```
+
+`webpack.config.js`
+```js
+  module: {
+    preLoaders: [
+      {
+        test: /\.jsx?$/,
+        loader: 'eslint-loader',
+        exclude: /node_modules/
+      }
+    ],
+    loaders: [
+      {
+        test: /\.jsx?$/,
+        loader: 'babel-loader'
+      }
+    ]
+  }
+```
+
+## preLoaders vs Loaders vs PostLoaders
+We added `preLoaders` to our Webpack config. This will run the specified loaders before the normal loaders. In this case, we'll test for the same .js(x) files as the normal loaders, but we'll run `eslint-loader` on the files before `babel-loader`.
+
+preLoaders get run first. They're meant to run before the trasformations and bundling take place. preLoaders are good for linting, style-checking, etc. which don't alter the code.
+
+postLoaders might be useful for uglification and such, after the bundling and transformations took place.
+
+## React Router
+
+First of all, we'll move the Landing UI out of App, and into it's own component called `Landing`
+
+```jsx
+const React = require('react')
+
+const Landing = () => (
+  <div className='app-container'>
+    <div className='home-info'>
+      <h1 className='title'>svideo</h1>
+      <input className='search' type='text' placeholder='Search' />
+      <button className='browse-all'> or Browse All </button>
+    </div>
+  </div>
+)
+
+module.exports = Landing
+
+```
+
+Notice we still required React even though it is not used. This is because React is using `createElement` under the hood here.
+
+Let's bring in the Router
+
+```jsx
+const React = require('react')
+const ReactDOM = require('react-dom')
+const Landing = require('./Landing')
+const ReactRouter = require('react-router')
+
+const { Router, Route, hashHistory } = ReactRouter
+
+/* // The following variables are equivilant to the destructuring above
+   // Router, Route, and hashHistory are properties of the ReactRouter object,
+   // so this ES6 feature lets us pull out those properties as their own names in one step.
+const Router = ReactRouter.Router
+const Route = ReactRouter.Route
+const hashHistory = ReactRouter.hashHistory 
+*/
+
+
+const App = () => (
+  <div className='app-container'>
+    <div className='home-info'>
+      <h1 className='title'>svideo</h1>
+      <input className='search' type='text' placeholder='Search' />
+      <button className='browse-all'> or Browse All </button>
+    </div>
+  </div>
+)
+
+ReactDOM.render(<App />, document.getElementById('app'))
+
+```
+
+### Destructuring
+
+Destructuring allows us to pull properties out of objects and use them as their default names:
+
+```js
+const ReactRouter = require('react-router')
+const { Router, Route, hashHistory: hh} = ReactRouter
+```
+
+In that line, we now have declared `Router`, `Route`, and `hh` to use in our project. We just renamed `hashHistory` to `hh` in this example, so we're still pulling out hashHistory, but calling it hh.
+
+Now, we'll take this a step furthur and take out all of the properties we need right in the require line:
+
+```js
+const { Router, Route, hashHistory } = require('react-router')
+```
+
+### Setting up our Routes
+
+```js
+const App = () => (
+  <Router history={hashHistory}>
+    <Route path='/' component={Landing} />
+  </Router>
+)
+```
+
+`App` recieves the `Router` component, which contains `Routes` as its children. The Router component has a history props which can take a number of types of history to ensure the back and forward buttons work in your browser. `hashHistory` is the easiest to use for client-side code, but later, we'll use `browserHistory`, and hopefully get rid of the hashes in our URL. Clean URL's are desirable.
+
+Each `Route` receives a `path` prop as a string, and a `component` prop of the actual component you want that path to display.
+
+In this current example, when a user goes to the home page, `/` , the Landing component will be displayed.
+
+### hashHistory
+
+When you open the home page route, you'll get a URL that looks like this:
+
+`http://localhost:3000/#/?_k=lmavzj`
+
+The `#/` is our actual route. If we set our path as `/landing`, we could navigate to `http://localhost:3000/#/landing` and get back something like:
+
+`http://localhost:3000/#/landing?_k=lmavzj`
+
+The hash is basically our anchor, and the gross charactors after the path name are for the Router's internal state, so if you pass that link with those charactors to anyone else, they'll get the same state.
+
+Later, we'll use `browserHistory`, and that will go away.
+
+## Importing JSON
+
+React Router does not speak JSON natively, but we can bring in a JSON loader that does speak JSON.
+
+First, we'll add a json loader to Webpack:
+
+```js
+    loaders: [
+      {
+        test: /\.jsx?$/,
+        loader: 'babel-loader'
+      },
+      {
+        test: /\.json$/,
+        loader: 'json-loader'
+      }
+    ]
+```
+
+NOTE: After modifying `webpack.config.js`, make sure you restart `webpack --watch` or the NPM script for it in the terminal. It loads its loader from its config when it's first started up.
+
+
+Next, we'll build our Search component.
+
+Notice that it is a stateless component.
+
+Just for fun:
+
+```js
+const React = require('react')
+const shows = require('../public/data.json')
+
+const Search = () => (
+  <pre><code>
+    {JSON.stringify(shows, null, 4)}
+  </code></pre>
+)
+
+module.exports = Search
+
+```
+
+`shows` is a large data object in JSON with a bunch of Netflix shows.
+
+`pre` means pre-formatted
+
+`code` means code will be displayed
+
+### JSON.stringify()
+
+`JSON.stringify(object, null, 4)` turns an object into a string, null can take a replacer function for find and replace, and 4 is for indentations in spaces.
+
+Then we just add our new `Search` component to `ClientApp`, as well as a new route for the `Search` component:
+
+```jsx
+const React = require('react')
+const ReactDOM = require('react-dom')
+const Landing = require('./Landing.jsx')
+const Search = require('./Search.jsx')
+const { Router, Route, hashHistory } = require('react-router')
+
+const App = () => (
+  <Router history={hashHistory}>
+    <Route path='/' component={Landing} />
+    <Route path='/search' component={Search} />
+  </Router>
+)
+
+ReactDOM.render(<App />, document.getElementById('app'))
+
+```
+
+Now, while there isn't a link to the `/search` path in our displayed components yet, we can navigate to the `/search` page through the URL:
+
+`http://localhost:3000/#/search`
+
+And you'll see some nice formatted JSON:
+
+```
+{
+    "shows": [
+        {
+            "title": "House of Cards",
+            "year": "2013–",
+            "description": "A Congressman works with his equally conniving wife to exact revenge on the people who betrayed him.",
+            "poster": "hoc.jpg",
+            "imdbID": "tt1856010",
+            "trailer": "NTzycsqxYJ0"
+        },
+        {
+            "title": "Daredevil",
+            "year": "2015–",
+            "description": "A blind lawyer with his other senses superhumanly enhanced fights crime as a costumed superhero.",
+            "poster": "dd.jpg",
+            "imdbID": "tt3322312",
+            "trailer": "m5_A0Wx0jU4"
+        },
+        {
+            "title": "Orange Is the New Black",
+            "year": "2013–",
+            "description": "The story of Piper Chapman, a woman in her thirties who is sentenced to fifteen months in prison after being convicted of a decade-old crime of transporting money for her drug-dealing girlfriend.",
+            "poster": "oitnb.jpg",
+            "imdbID": "tt2372162",
+            "trailer": "th8WT_pxGqg"
+        }
+}
+```
+
+## Router Links
+
+Now, we'll set up a link to `/search` in our `Landing` component.
+
+before:
+
+```jsx
+const React = require('react')
+
+const Landing = () => (
+  <div className='app-container'>
+    <div className='home-info'>
+      <h1 className='title'>svideo</h1>
+      <input className='search' type='text' placeholder='Search' />
+      <button className='browse-all'> or Browse All </button>
+    </div>
+  </div>
+)
+
+module.exports = Landing
+
+```
+
+after:
+
+```jsx
+const React = require('react')
+const { Link } = require('react-router') // require Link from react-router /
+
+const Landing = () => (
+  <div className='app-container'>
+    <div className='home-info'>
+      <h1 className='title'>svideo</h1>
+      <input className='search' type='text' placeholder='Search' />
+      <Link to='/search' className='browse-all'> or Browse All </Link> // use Link here instead of a button
+    </div>
+  </div>
+)
+
+module.exports = Landing
+
+```
+
+React router lets us link to things! After importing the `Link` property from `react-router`, we'll change the button element to a `Link` component. It takes a prop:
+
+`to` is the route that the link will point to. This route should be declared in the main `Router` component in `ClientApp`. 
+
+Now, when we click on the "or Browse All" button on the landing page, it will link to our `Search` component, which is a formatted JSON object for now. 
+
+## Parsing JSON data in `Search` with `.map()`
+
+Now, we'll update our `Search` component to show something more useful than formatted JSON. 
+
+Angular has ng-repeat, and other frameworks and template engines have ways of repeating elements for data. React takes a more functional approach with `.map()`, a very useful ES5 function that works on arrays.
+
+Here's how we'll use it in our stateless component:
+
+```jsx
+const React = require('react')
+const data = require('../public/data.json')
+
+const Search = () => (
+  <div className='container'>
+    {data.shows.map(show => {
+      return <h3>{show.title}</h3>
+    })}
+  </div>
+)
+
+module.exports = Search
+
+```
+
+if you want to be extra clever, remember implicit returns from arrow functions?
+
+Let's see it:
+
+```js
+const React = require('react')
+const data = require('../public/data.json')
+
+const Search = () => (
+  <div className='container'>
+    {data.shows.map(show => (
+      <h3>{show.title}</h3> // No more return statement
+    ))}
+  </div>
+)
+
+module.exports = Search
+```
+
+Since we're putting normal braces around the JSX, and not curly-braces, the arrow function will just return whatever is in the braces automatically. no `return` required. This is "clever" so use with caution.
+
+## More Markup to Dress up Our JSON
+
+```jsx
+const React = require('react')
+const data = require('../public/data.json')
+
+const Search = () => (
+  <div className='container'>
+    <div className='shows'>
+      {data.shows.map(show => (
+        <div className='show-card'>
+          <img src={`public/img/posters/${show.poster}`} className='show-card-img' />
+          <div className='show-card-text'>
+            <h3 className='show-card-title'>{show.title}</h3>
+            <h4 className='show-card-year'>({show.year})</h4>
+            <p className='show-card-description'>{show.description}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+)
+
+module.exports = Search
+```
+
+Here, we used an ES6 template string for the image source.
+
+The rest of the elements simply display the title, year, and description for each show inside of a "show-card"
+
+## Code Smell
+
+Looking at the `Search` component now, there is some code smells going on. Multiple concerns are being handled here all at once.
+
+We're searching through all of the shows, AND handling the display of each show card all in one Component. We can do better.
+
+## Passing Props From Parent to Child
+
+`ShowCard.jsx`
+```js
+const React = require('react')
+
+const ShowCard = (props) => (
+  <div className='show-card'>
+    <img src={`public/img/posters/${props.show.poster}`} className='show-card-img' />
+    <div className='show-card-text'>
+      <h3 className='show-card-title'>{props.show.title}</h3> // notice how props are used here
+      <h4 className='show-card-year'>({props.show.year})</h4>
+      <p className='show-card-description'>{props.show.description}</p>
+    </div>
+  </div>
+)
+
+module.exports = ShowCard
+
+```
+
+First, we cut and pasted the "show-card" div into our new `ShowCard` stateless component with `props` passed into the arrow function. We can now access the props being passed in like `props.show.poster` and `props.show.title`. In `Search`, the `show` props is being passed the current `show` object from the JSON file. Each iteration from map will be a different show.
+
+`Search.jsx`
+```js
+const React = require('react')
+const ShowCard = require('./ShowCard.jsx')
+const data = require('../public/data.json')
+
+const Search = () => (
+  <div className='container'>
+    <div className='shows'>
+      {data.shows.map(show => (
+        <ShowCard show={show} />
+      ))}
+    </div>
+  </div>
+)
+
+module.exports = Search
+```
+
+Now, we can put a `ShowCard` component into the `Search` component, and `.map` will put the current show for each iteration into the `show` prop, which will be passed into the `ShowCard` component. That way, `show.title`, `show.description` will match the current show being mapped over.
+
+## Props Down, Actions Up
+
+Best practice is for props to be passed down from parents to children. Children shouldn't pass any data to the parents. A child prop should just tell the parent "Hey, something happened." and allow the parent to deal with it. That reduces the surface area for bugs since the child didn't change anything or pass any data, it just informed the parent of what happened so the bug must be in the parent in a lot of situations.
+
+Bottom line, one way data flow is a key practice in React. 
+
+Redux handles actions which the parent can handle, and pass down changes to the children.
+
+We'll dive in to that later with Redux.
+
+## Adding Keys (deprecated)
+
+We've been getting warnings in the dev tools console that we're missing keys. Let's fix that.
+
+in our `Search` component, we need to add a key to our `ShowCard` component element:
+
+`Search.jsx`
+```js
+<ShowCard show={show} key={show.imdbID} />
+```
+
+This allows the virtual DOM's diffing algorithm to reuse elements that haven't changed if we want to rearrange them. They'll just get swapped efficiently without destroying, remaking them completely.
+
+Now that we've added the `key` prop, the keys warning in the console is now gone.
+
+## Adding `propTypes`
+
+"Type-hinting" for React.
+
+`propTypes` help you debug issues with components not recieving the correct type of prop.
+
+If you try to pass a `bool` when the propType calls for an `object`, you'll get a warning in the console that prop that was passed was the wrong propType.
+
+Lets declare a propType for the `show` prop in `ShowCard`:
+
+`ShowCard.jsx`
+```js
+const React = require('react')
+
+const ShowCard = (props) => (
+  <div className='show-card'>
+    <img src={`public/img/posters/${props.show.poster}`} className='show-card-img' />
+    <div className='show-card-text'>
+      <h3 className='show-card-title'>{props.show.title}</h3>
+      <h4 className='show-card-year'>({props.show.year})</h4>
+      <p className='show-card-description'>{props.show.description}</p>
+    </div>
+  </div>
+)
+
+ShowCard.propTypes = {           // lowercase 'propTypes'
+  show: React.PropTypes.object   // UPPERCASE 'PropTypes'
+}
+
+module.exports = ShowCard
+```
+
+Now, if `show` is not an object, you'll get a warning in the console. This is usefull for debugging and documentation as well. 
+
+### Watch the capitalization!
+
+`Component.propTypes` has a camelCase "propTypes"
+
+`React.PropTypes.type` has an UpperCase "PropTypes"
+
+\#dealwithit
+
+### Make a `propType` Required
+
+In our example with `ShowCard`, it seems that our component simply would not function at all without a `show` prop, which needs to be an object of shows, so we're going make that prop **mandatory**:
+
+`ShowCard.jsx`
+```js
+ShowCard.propTypes = {
+  show: React.PropTypes.object.isRequired
+}
+```
+
+Adding `isRequired` to the propType will allow React to throw an error if the propType is wrong, since without that object, the component cannot function.
+
+## JSX Spread Operator `...`
+
+If we wanted to pass each part of show like `title`, `poster`, and `description` individually, we can use the spread operator to make that more concise.
+
+This is what we started with:
+```js
+const Search = () => (
+  <div className='container'>
+    <div className='shows'>
+      {data.shows.map(show => (
+        <ShowCard show={show} key={show.imdbID} />
+      ))}
+    </div>
+  </div>
+)
+```
+
+The `show` prop is revieving an object called `show` with properties like `poster` and `title`.
+
+```jsx
+const Search = () => (
+  <div className='container'>
+    <div className='shows'>
+      {data.shows.map(show => (
+        <ShowCard {...show} key={show.imdbID} />
+      ))}
+    </div>
+  </div>
+)
+```
+
+Now, instead of having `description={show.description}` and `poster={show.poster}` and on and on, just adding `{...show}` will *spread* out the `show` object for us to save us some typing. 
+
+Now, our `ShowCard` component can go from:
+
+```jsx
+const ShowCard = (props) => (
+  <div className='show-card'>
+    <img src={`public/img/posters/${props.show.poster}`} className='show-card-img' />
+    <div className='show-card-text'>
+      <h3 className='show-card-title'>{props.show.title}</h3>
+      <h4 className='show-card-year'>({props.show.year})</h4>
+      <p className='show-card-description'>{props.show.description}</p>
+    </div>
+  </div>
+)
+```
+
+to:
+
+```jsx
+const ShowCard = (props) => (
+  <div className='show-card'>
+    <img src={`public/img/posters/${props.poster}`} className='show-card-img' />
+    <div className='show-card-text'>
+      <h3 className='show-card-title'>{props.title}</h3>
+      <h4 className='show-card-year'>({props.year})</h4>
+      <p className='show-card-description'>{props.description}</p>
+    </div>
+  </div>
+)
+```
+
+Instead of `props.show.title` and `props.show.poster`, we can shorten that to `props.title` and `props.poster`.
+
+Now, we just have to update our `propTypes`:
+
+## Destructuring PropTypes
+
+```js
+const { string } = React.PropTypes
+// or 'const string = React.PropTypes.string' /
+// same thing /
+
+ShowCard.propTypes = {
+  title: string.isRequired,
+  description: string.isRequired,
+  year: string.isRequired,
+  poster: string.isRequired
+
+}
+```
+
+To save even more typing, we destructured the `string` property from `React.PropTypes` so we can just type `string` instead of `React.PropTypes.string` over and over again. 
+
+Finally, we'll add the `isRequired` property to each propType to throw an error if any propType is missing or not a string.
+
+## Component Children with {props.children}
+
+It would be nice to have a layout for our app that is shared accross pages. We'll build a Layout component:
+
+Layout.jsx
+
+```jsx
+const React = require('react')
+
+const Layout = (props) => (
+  <div className='app-container'>
+    {props.children}
+  </div>
+)
+
+const { element } = React.PropTypes
+
+Layout.propTypes = {
+  children: element.isRequired
+}
+
+module.exports = Layout
+
+```
+
+Notice the use of propTypes here for the children.
+
+Now anytime we have on the page
+
+```js
+<Layout>
+  <ChildComponentOne />
+  <ChildComponentTwo />
+</Layout>
+```
+
+The ChildComponents are in fact the children.
+
+This allows you to set up your navbar, a footer, widget, or what-have-you so that the children can change while the layout stays constant.
+
+## Nested Routes
+
+In our `ClientApp` component, our routes were set up like this:
+
+```js
+const App = () => (
+  <Router history={hashHistory}>
+    <Route path='/' component={Landing} />
+    <Route path='/search' component={Search} />
+  </Router>
+)
+```
+
+Now, our `Layout` component will have a `/` path with children like this:
+
+```js
+const App = () => (
+  <Router history={hashHistory}>
+    <Route path='/' component={Layout}>
+      <Route path='/' component={Landing} />
+      <Route path='/search' component={Search} />
+    </Route>
+  </Router>
+)
+```
+
+But now, the `Landing` component's path conflicts with the `Layout` path, which is its parent.
+
+We can make `Landing` the `IndexRoute` to fix that. 
+
+`ClientApp.jsx`
+```js
+const React = require('react')
+const ReactDOM = require('react-dom')
+const Landing = require('./Landing.jsx')
+const Search = require('./Search.jsx')
+const Layout = require('./Layout.jsx')
+const { Router, Route, hashHistory, IndexRoute } = require('react-router')
+
+const App = () => (
+  <Router history={hashHistory}>
+    <Route path='/' component={Layout}>
+      <IndexRoute component={Landing} />
+      <Route path='/search' component={Search} />
+    </Route>
+  </Router>
+)
+
+ReactDOM.render(<App />, document.getElementById('app'))
+```
+
+Notice that we added `IndexRoute` to the require statement for `react-router`, and we've changed the `Landing` component route from a `Route` to an `IndexRoute`.
+
+You can even have *multiple* nested routes.
+
+`Layout` here is the top level Route, so navigating to the root of the site `/`, `Layout` will be hit first since its path will match `/` no matter what.
+
+After that, the Router will match the child routes to what it's given. Continuing with the `/` example, the parent route will match `/`, followed by the child `IndexRoute`, which is `/`
+
+You can only have one `IndexRoute` per nesting.
+
+No matter what path you navigate to right now, the parent route will always match because it's just `/`.
+
+Everything is nested underneath `/`.
+
+If you navigate to `/search`, that path's parent (`Layout`) will get hit first, followed by `Search`.
+
+Last step is to remove the now duplicate `app-container` div from `Landing`
+
+```js
+const React = require('react')
+const { Link } = require('react-router')
+
+const Landing = () => (
+  // gone
+  <div className='home-info'>
+    <h1 className='title'>svideo</h1>
+    <input className='search' type='text' placeholder='Search' />
+    <Link to='/search' className='browse-all'> or Browse All </Link>
+  </div>
+  // /gone (go back to the React Router section to see the removed div)
+)
+
+module.exports = Landing
+```
+
+## Introducing State 
+
+`React.createClass` is usually one of the first concepts that people are exposed to with React, and it is very powerful. It gives you the tools to manage state, and mess with the life cycle of the components you're building.
+
+On the other hand, stateless components are also very powerful and can accomplish a whole lot while reducing the surface area for bugs, and leaving out the baggage that may not be necessary for a lot of situation.
+
+Bottom line: "State causes bugs."
+
+State is needed for most UI, so let's do it responsibly.
+
+First, lets make a nav-style header for our search page:
+
+`Search.jsx`
+```js
+const Search = () => (
+  <div className='container'>
+    <header className='header'>
+      <h1 className='brand'>svideo</h1>
+      <input className='search-input' type='text' placeholder='Search' />
+    </header>
+    <div className='shows'>
+      {data.shows.map(show => (
+        <ShowCard {...show} key={show.imdbID} />
+      ))}
+    </div>
+  </div>
+)
+```
+
+We just added a `header` element which has a brand, and a search bar. They don't do anything yet, but the stick to the top of the page nicely. Very WWW.
+
+So far, we've only been using **stateless function components** in this workshop.
+
+Now, since we're about to use state, we can't use stateless components, so we'll have to change a few things.
+
+To make **stateful** components, their are two ways to do it. The first way is using `React.createClass`
+
+### `React.createClass`
+
+Here is our new `Search` component after refactoring to use `React.createClass`
+
+`Search.jsx`
+
+```js
+const Search = React.createClass({
+  render () {
+    return (
+      <div className='container'>
+        <header className='header'>
+          <h1 className='brand'>svideo</h1>
+          <input className='search-input' type='text' placeholder='Search' />
+        </header>
+        <div className='shows'>
+          {data.shows.map(show => (
+            <ShowCard {...show} key={show.imdbID} />
+          ))}
+        </div>
+      </div>
+    )
+  }
+})
+```
+
+We now have a render method that returns a component.
+
+The second way uses ES6 classes:
+
+`Search.jsx`
+
+### An ES6 Class based approach
+
+```js
+class Search extends React.Component {
+  render () {
+    return (
+      <div className='container'>
+        <header className='header'>
+          <h1 className='brand'>svideo</h1>
+          <input className='search-input' type='text' placeholder='Search' />
+        </header>
+        <div className='shows'>
+          {data.shows.map(show => (
+            <ShowCard {...show} key={show.imdbID} />
+          ))}
+        </div>
+      </div>
+    )
+  }
+}
+
+```
+
+This has familiar syntax for people coming from OOP languages like Java, but this is all a lie. It's still prototypal inheritance in OOP clothing.
+
+One drawback to JS classes is that they do not have autobinding. (we'll get back to that later)
+
+We'll stick to `React.createClass` for now.
+
+## Adding State
+
+To start we'll add a new method to our component: `getInitialState ()`.
+
+getInitialState returns an objects that will initialize our initial state for this component.
+
+### First, some fun
+
+```js
+const Search = React.createClass({
+  getInitialState () {
+    return {
+      searchTerm: 'this is my search term'
+    }
+  },
+  render () {
+    return (
+      <div className='container'>
+        <header className='header'>
+          <h1 className='brand'>svideo</h1>
+          <input value={this.state.searchTerm} className='search-input' type='text' placeholder='Search' />
+        </header>
+        <div className='shows'>
+          {data.shows.map(show => (
+            <ShowCard {...show} key={show.imdbID} />
+          ))}
+        </div>
+      </div>
+    )
+  }
+})
+```
+
+In this example, we actually **broke** our input form. anything you try to change something, React sees the change and re-renders that element back to its initial state, which right now is 'this is my search term' as quick as you can type in a new character, React changes it right back to the state it is supposed to be in which is its inital state. Pretty wild. 
+
+This is one-way data-binding in action. The component is rendering the UI, so in this case, you *cannot* change the value of input box because the state of the input's value in React is hard-coded to be that initial string in this example. 
+
+You try to change it, React will change it right back before you can even see your change.
+
+React is saying essentially "this is *your* UI, you need to handle your own events"
+
+Let's handle our own events.
+
+```js
+const Search = React.createClass({
+  getInitialState () {
+    return {
+      searchTerm: 'this is my search term'
+    }
+  },
+  handleSearchTermEvent (event) {
+    this.setState({ searchTerm: event.target.value })
+  },
+  render () {
+    return (
+      <div className='container'>
+        <header className='header'>
+          <h1 className='brand'>svideo</h1>
+          <input
+            value={this.state.searchTerm} 
+            className='search-input'
+            type='text'
+            placeholder='Search'
+            onChange={this.handleSearchTermEvent} />
+        </header>
+        <div className='shows'>
+          {data.shows.map(show => (
+            <ShowCard {...show} key={show.imdbID} />
+          ))}
+        </div>
+      </div>
+    )
+  }
+})
+```
+
+We just added a new method `handleSearchTermEvent ()` which will change the state of `searchTerm` from its initial state to `event.target.value`. This event is not an actual DOM event, just a synthetic event that React perfectly emulates.
+
+In the input element, we added an `onChange` attribute to call the `handleSearchTermEvent` method anytime their is a change in the input. The current changing event is fired into `handleSearchTermEvent (event)` which changes the state of `searchTerm` using React's `setState` method.
+
+If you change the `h1` brand element from "svideo" to `{this.state.searchTerm}` you'd be able to see it change to match whatever you type into the input in real time as the state changes.
+
+### No Black Magic
+
+This is powerful because their isn't much black magic that can de-rail you if their is a bug in the black box. 
+
+You're handling your own events so if there is a bug in `handleSearchTermEvent`, where is it? Its only a few lines up and you wrote it yourself. You don't have to rely on calling methods from a magical API which just does everything for you out of the box, while leaving you at a loss if the API doesn't work the way you expect, or worse, if the API method has a bug. 
+
+All of our concerns are right here in this component.
+
+## Auto Binding in `createClass` vs manual binding in `class` syntax
+
+We are able to use keyword `this` easily in `React.createClass` because it is auto-binding it for you.
+
+`Search` is our context in this case.
+
+The `class` syntax does not do this for you. You need to explicitly bind it.
+
+
+## Filtering our Search Results
+
+We added a `.filter()` function to filter the videos based on the state of `searchTerm`.
+
+```js
+const Search = React.createClass({
+  getInitialState () {
+    return {
+      searchTerm: '' // searchTerm should still be initiated even though it's blank to start, otherwise it would be 'undefined' which is not what we want.
+    }
+  },
+  handleSearchTermEvent (event) {
+    this.setState({ searchTerm: event.target.value })
+  },
+  render () {
+    return (
+      <div className='container'>
+        <header className='header'>
+          <h1 className='brand'>svideo</h1>
+          <input
+            value={this.state.searchTerm}
+            className='search-input'
+            type='text'
+            placeholder='Search'
+            onChange={this.handleSearchTermEvent} />
+        </header>
+        <div className='shows'>
+          {data.shows
+            .filter(show => `${show.title} ${show.description}`
+              .toUpperCase()
+              .indexOf(this.state.searchTerm.toUpperCase()) >= 0) // true? return the show! false? ignore the show.
+            .map(show => (
+              <ShowCard {...show} key={show.imdbID} />
+          ))}
+        </div>
+      </div>
+    )
+  }
+})
+```
+
+In the div where the shows are populated, we've added a `filter` function to compare the show title, along with the show description words, to the search term currently in the component's state at `searchTerm`. `show.title`, `show.description`, and our `searchTerm` state were made upper case to normalize the strings for comparison. `filter` in this case is simply seeing if `indexOf` returns -1 or something higher. If `indexOf` returns a number greater than or equal to zero, that's a match, so `filter` will return the current show since it's current comparison turned out to be true. If the `searchTerm` is not found in either the `title` or `description`, `indexOf` will produce `-1` which means that `filter`'s current comparison is false, so the current show will not be returned.
+
+A bit of "clever" code here, but it's not very complex.
+
+Even more simply, if the searchTerm is found in either the show.title or show.description, the current show will be returned. If the searchTerm isn't found in either, the show won't be returned.
+
+Every time you type a character into the input on the page, the filter function will run as you type.
+
+`render` will be running A LOT.
+
+If you had a much larger library of shows to search through, you'd want to debounce that filter so it would only run once every 500ms or similar.
+
+React's encouragement of functional programming allowed us to create a performant dynamic search feature without much effort.
+
+## On `getInitialState ()`, Just Use It
+
+It's not a hard requirement to use `getInitialState` rather than initializing state variables later in the component, but it is highly recommended. Initializing all of the state that you plan on tracking within your component using `getInitialState` is great documentation for your future self or other developers who will be touching the code in the future. 
+
+## Testing React
+
+### Our Testing Toolchain
+
+Mocha is the test-runner, 
+
+Chai is the assertion library, 
+
+Enzyme is a collection of extra testing utilities for React.
+
+### Configuring Mocha
+
+Right now, we have our code set up to run through Babel in order to run, so we need our code to run through Babel on the Node side of our project as well, or else it won't work for our tests.  NodeJS still doesn't support all of the ES6 features that we're using.
+
+We'll perform a "hack" to get this to work.
+
+First, we'll need to create a `test` folder in the root directory.
+
+**That folder MUST be called exactly `test`.** That folder is what Mocha is going to look for to find the tests.
+
+Inside `test`, we'll create a directory called `helpers`. The name `helpers` isn't mandatory for Mocha, it can be called whatever you'd like.
+
+Inside helpers, we'll create `setup.js` for this "hack":
+```js
+require('babel-register')
+require('babel-polyfill')
+
+global.document = require('jsdom').jsdom('<body><div id="app"></div></body>')
+global.window = document.defaultView
+global.navigator = window.navigator
+
+```
+(Code by Kent Dodd)
+
+`global` is Node's global variable. Use with caution. In fact, just don't use it unless absolutely necessary.
+
+In this case, we're using these globals to "spoof" the browser's globals using `jsdom`. Now, when React reaches for `document` or `window` as it would in a browser, React will find those global variables it's expecting.
+
+This will allow us to run React as if it was in a browser, even though it's in Node land. The ole' switcheroo.
+
+## Writing Our First Test
+
+In the `test` folder, we'll create `app.spec.js`.
+
+The reason we're using the `.js` extention instead of the `.jsx` extention here, is because with `.js`, we won't have to configure Mocha to use `.jsx`.
+
+`spec` is not important as a word to Mocha, but its a nice convention for searching for all tests in your projects.
+
+`App.spec.js` 
+```js
+/* eslint-env mocha */
+
+const { expect } = require('chai')
+
+describe('<Search />', () => {
+  it('should pass', () => {
+    expect(1 + 1 === 2).to.be.true
+  })
+})
+
+```
+
+The comment `/* eslint-env mocha */` at the top tells eslint that we're using Mocha in this file, so ignore all of Mocha's variables that are not declared here. 
+
+We then deconstruct the `expect` property from `chai` since that's all we need from `chai` for the moment.
+
+The actual tests will be in BDD style, using describe/it syntax.
+
+Chai's expect assertions read like english. In this example, we "expect 1 + 1 === 2 to be true". In code, that statement is `expect(1 + 1 === 2).to.be.true` Easy.
+
+## Running Tests
+
+Since we have a `test` directory, Mocha knows to just check that folder, find all `.js` files, and run them. No config needed. All you need to do is run `mocha` in the command line. 
+
+Since we have a setup file for `jsdom`, we'll need to tell `mocha` to run that file first, before running our tests:
+
+```bash
+$ mocha --require test/helpers/setup.js
+```
+
+Nyan cat mode!
+```bash
+$ mocha -R nyan --require test/helpers/setup.js
+```
+
+Sadly, Nyan mode won't list the names of passing tests, so its not as useful.
+
+A failing test:
+
+```js
+describe('<Search />', () => {
+  it('should pass', () => {
+    expect(1 + 1).to.equal(5)
+  })
+})
+```
+
+will output:
+
+```bash
+  1) <Search /> should pass:
+
+      AssertionError: expected 2 to equal 5
+      + expected - actual
+
+      -2
+      +5
+      
+      at Context.<anonymous> (test/App.spec.js:7:22)
+```
+
+It will tell you the expected output versus the actual output.
+
+Adding an `x` to tests or blocks like `xit()` or `xdescribe()` will tell mocha to skip that test or block. The skipped tests or blocks will still show up in the output as "pending".
+
+### Git digression
+
+`git add -A` adds everything that changed in the repo to the staged commit, including deletions and changes higher up in the directory structure.
+
+`git add .` won't add deletions or changes in parent directories, even if they're in the same repo.
+
+`git commit --amend` lets you edit a commit.
+
+`git log` shows most recent commits.
+
+### Updating NPM scripts
+
+Now that we have mocha set up for testing, we need to move `standard` to a `lint` script since it's currently the test script. We'll make our `mocha` one-liner the `test` script:
+
+```js
+  "scripts": {
+    "test": "mocha --require test/helpers/setup.js",
+    "lint": "standard",
+    "build": "webpack",
+    "watch": "webpack --watch"
+  },
+```
+
+## Writing React Tests
+
+Let's write a real test for a React component. We'll start with `Search`.
+
+```js
+const { expect } = require('chai')
+const React = require('react')
+const Search = require('../js/Search.jsx')
+const { shallow } = require('enzyme')
+
+describe('<Search />', () => {
+  it('should render the brand', () => {
+    const wrapper = shallow(<Search />)
+  })
+})
+
+```
+
+We brought in `React`, `Search`, and `shallow` out of enzyme.
+
+### Using enzyme's `shallow` feature
+
+`shallow` is going to render the `<Search />` component, but *not* its children.
+
+If you look at `Search.jsx`, Search has a number of `ShowCard` components as children, so we don't want enzyme to reach beyond the `Search` component for our test. 
+
+We can test `ShowCard` seperately.
+
+In other words, `shallow` is *only* going to render what is inside of `Search` itself. It won't render other components inside of it.
+
+`shallow` will give us "stubs" for each `ShowCard` instance instead of actually rendering them.
+
+> There are different "depths" of rendering that enzyme can perform depending on what we're testing. Here, we're just testing this specific, individual component, so shallow is all we need. It's faster than rendering all children, and we don't need to worry about a test failing because of a child. The children can be tested seperately.  Later, we'll try out the other depths of rendering to test other functionalities of components interacting with their children.
+
+So now that `shallow` rendered `Search` for us, lets write a test:
+
+```js
+describe('<Search />', () => {
+  it('should render the brand', () => {
+    const wrapper = shallow(<Search />)
+    expect(wrapper.contains(<h1 className='brand'>svideo</h1>)).to.be.true
+  })
+})
+
+```
+
+Here, `wrapper` is essentially a rendered version of `Search`.
+
+### `.contains()`
+
+Using `.contains()` we can say that we expect rendered `Search` to *contain* `<h1 className='brand'>svideo</h1>`, which is our brand. 
+
+It doesn't matter where in the component that brand markup is, it just needs to have been rendered within this component for `.contains()` to return `true`.
+
+### debugging `.wrapper()`
+
+`console.log(wrapper.debug())` will show the html which it rendered. One interesting note is that if you're using shallow, you can see the props that are passed to child components, but those child components are still stubs, and not rendered HTML. Could be useful.
+
+### A Second Test, Checking if All ShowCards Rendered
+
+```js
+describe('<Search />', () => {
+  it('should render the brand', () => {
+    const wrapper = shallow(<Search />)
+    expect(wrapper.contains(<h1 className='brand'>svideo</h1>)).to.be.true
+  })
+
+  it('should render as many shows as there are data for', () => {
+    const wrapper = shallow(<Search />)
+    expect(wrapper.find(ShowCard).length).to.equal(shows.length)
+  })
+})
+```
+
+For this second test, we're testing to see if all of the shows in our data end up being rendered as `ShowCard`s. 
+
+`wrapper.find(ShowCard)` will return an array of all the ShowCards rendered. We can use `.length` to count them. 
+
+We expect that the length of that array of ShowCards `.to.equal` the length of the array of shows. 
+
+
+### testing static methods
+
+If you wanted to test the `.filter` method in `Search`, you could separate that function into a separate module that you could require in anywhere. That way, you wouldn't need to mess with React at all for testing.
+
+You could use a component's `static` method too, which essentailly adds a static method to the component's prototype so that method is shared across every instance of that component, unlike normal component methods which get their own instance of each method instead of sharing.
+
+```js
+const Search = React.createClass({
+  getInitialState () {
+    return {
+      searchTerm: ''
+    }
+  },
+  static: {
+    myFilter: function () {
+      // filter function shared with all Search components
+    }
+  }
+  handleSearchTermEvent (event) {
+    this.setState({ searchTerm: event.target.value })
+    // This Search instance's handleSearchTermEvent function. Not shared.
+  },
+  ...
+})
+```
+
+Static isn't very useful in components, it just adds complexity. You might be better off just using modules for static functions instead.
+
+## Testing With Events
+
+`shallow` is useful for checking that our components are rendering to HTML markup correctly, but it basically just returns a string of markup that we can call methods on to look around. 
+
+If you want to actually interact with the component during testing, you need to do more than use `shallow`. `shallow` doesn't have events.
+
+`enzyme` has some nice jQuery-like syntax to make it easy to work with.
+
+First off, will bring in `mount` from enzyme. You can do essentially the same things with mount that you can with `shallow`, but mount is quite a bit slower, so it's better to use `shallow` for simple markup checking.
+
+```js
+  it('should filter correctly given new state', () => {
+    const wrapper = mount(<Search />)
+    const input = wrapper.find('.search-input')
+    input.node.value = 'house'
+    input.simulate('change')
+    expect(wrapper.state('searchTerm')).to.equal('house')
+    expect(wrapper.find('.show-card').length).to.equal(2)
+  })
+```
+
+We can wrap the rendered `<Search />` with mount just like shallow, and look how `.find` is used.
+
+`.find` is grabbing the `search-input` class just like jQuery! Now we can programmically interact with it.
+
+So in the next line, we're changing the `value` node from `{this.state.searchTerm}` to `'house'` for our test.
+
+React won't sense this change automatically here, so we'll simulate a DOM 'change' event in the input with `input.simulate('change')`.
+
+For the `expect`s, we want the state of `searchTerm` to have been changed to equal 'house', and that only 2 `.show-cards` will be rendered with a search term of 'house.'
+
+## Test Coverage
+
+NYC is a tool that will show us how much of our code is covered by unit testing. 
+
+It's an interesting metric to look at, but it is silly to actively push for 100% coverage all the time. 
+
+to run: 
+
+```bash
+ $ nyc --reporter=lcov --reporter=text --reporter=html --require babel-register --extension .jsx npm test
+```
+
+This will generate a coverage report in the terminal as well as a nice visual report in HTML in a coverage folder in the root of the project.
+
+## Brian Holt's Thoughts on Unit Testing React
+
+At netflix, he never unit tests React, just because the UI evolves and changes so rapidly that by the time they take the time writing unit tests, they're already out of date.
+
+Any business type logic that deals with data, like "if a user is not logged in, show them this data", they take that logic out of react, put it in a module, and test the hell out of it.
+
+Netflix just doesn't test React logic that generates markup.
+
+They test the things that generate data, that are then put into React.
+
+They try to keep their React components free of any of that type of logic.
+
+Those modules can be able to be used everywhere then.
+
+So in short, he pulls out the logic and tests it. He doesn't test React UI code generating markup.
+
+### Testing In General (Op-Ed)
+
+>Brians controversial opinion is to first, test the "happy path". Make sure everything is working they way it *should* work. 
+
+>Test edge cases you expect to be frequent, or very possible. Like if you expect errors to occur in some situations, test them.
+
+>After that, wait until it breaks. Then, fix it and then add a unit test so that it doesn't happen again, and move on.
+
+>That lets him write the least amount of unit tests possible. It will regress at some point, but regression is prevented from happening again.
+
+### Hot Module Reload
+
+Not fully working at the time of this workshop, it wasn't working with stateless functional components, so it's worth avoiding since only stateful components will work out of the box.
+
+## Marshalling Data in React; Route Parameters
+
+Now, we're going to make a new route as a component called `Details`.
+
+We'll try the ES6 `class` syntax this time.
+
+`Details.jsx`
+```js
+const React = require('react')
+
+class Details extends React.Component {
+  render () {
+    return (
+      <div className='container'>
+        <h1>lololhi</h1>
+      </div>
+    )
+  }
+}
+
+module.exports = Details
+
+```
+
+Adding the new route:
+
+`ClientApp.jsx`
+```js
+const React = require('react')
+const ReactDOM = require('react-dom')
+const Landing = require('./Landing.jsx')
+const Search = require('./Search.jsx')
+const Layout = require('./Layout.jsx')
+const Details = require('./Details.jsx') // added Details.jsx /
+const { Router, Route, hashHistory, IndexRoute } = require('react-router')
+
+const App = () => (
+  <Router history={hashHistory}>
+    <Route path='/' component={Layout}>
+      <IndexRoute component={Landing} />
+      <Route path='/search' component={Search} />
+      <Route path='/details/:id' component={Details} /> // new route with a param
+    </Route>
+  </Router>
+)
+
+ReactDOM.render(<App />, document.getElementById('app'))
+```
+
+This is similar to how Express uses params. The `/:id` shows that the `/details` route is expecting an `id` as a param, which it can use to look up the correct details.
+
+The `:id` is going to be passed into the route, and the route can deal with it.
+
+Each TV show will be getting its own details page, and we want the details page to be flexible enough to handle any one of the shows so we don't have to make an individual route for each show.
+
+This adds some flexibility to the router.
+
+If we navigate to `http://localhost:3000/#/details/2343` right now, we'd get the details page reading `lololhi`, since any `:id` will link to this page. We haven't done anything with the id yet in the `Details` component, so it will just deliver that same message no matter what we pass as an id.
+
+### Ryan Florence debug trick
+
+The `<pre><code>JSON.stringify(this.props, null, 4)</pre></code>`
+trick is very useful for debugging react, since it will update with state changes in real time.
+
+Adding Ryan Florence's debugging trick to `Details`:
+```js
+const React = require('react')
+
+class Details extends React.Component {
+  render () {
+    return (
+      <div className='container'>
+        <pre><code>
+          {JSON.stringify(this.props, null, 4)}
+        </code></pre>
+      </div>
+    )
+  }
+}
+
+module.exports = Details
+```
+
+This is now what we get back when we navigate to the `/details/alsdf`?_k=uk89rm in the browser:
+```json
+{
+   "history":{
+
+   },
+   "location":{
+      "pathname":"/details/alsdf",
+      "search":"",
+      "hash":"",
+      "state":null,
+      "action":"POP",
+      "key":"uk89rm",
+      "query":{
+
+      },
+      "$searchBase":{
+         "search":"",
+         "searchBase":""
+      }
+   },
+   "params":{
+      "id":"alsdf"
+   },
+   "route":{
+      "path":"/details/:id"
+   },
+   "routeParams":{
+      "id":"alsdf"
+   },
+   "routes":[
+      {
+         "path":"/",
+         "indexRoute":{
+
+         },
+         "childRoutes":[
+            {
+               "path":"/search"
+            },
+            {
+               "path":"/details/:id"
+            }
+         ]
+      },
+      {
+         "path":"/details/:id"
+      }
+   ],
+   "children":null
+}
+```
+
+To make that pretty, we added a style to the container div:
+```js
+class Details extends React.Component {
+  render () {
+    return (
+      <div style={{textAlign: 'left'}} className='container'> // the textAlign style is in an OBJECT inside of the expression. Very important!
+        <pre><code>
+          {JSON.stringify(this.props, null, 4)}
+        </code></pre>
+      </div>
+    )
+  }
+}
+```
+
+Notice the `params` property:
+
+```json
+  "params":{
+    "id":"alsdf"
+  },
+```
+
+This allows you access to that id passed to `/details`. What ever is passed to that route, you have access to it with the name defined in the router, in this case: `:id`. The param is like a variable which is defined when something is passed in its place to the route.
+
+path: `/details/:id`
+passed param: `/details/alsdf`
+
+`params.id = 'alsdf'`
+
+the id is exposed via params.
+
+## Sharing Data Between Components & the Data Tunneling Problem
+
+We have a `data.json` the has all of our data. If we were getting this data from a server, we would have a problem since both the `Search` component, and the `Details` component need to access the same data.
+
+Two components that don't care about each other, care about the same pieces of data.
+
+Making both components make AJAX requests for the same data would be *bad*.
+
+One solution is to push the `shows` data up to the most common ancestor, `ClientApp` in this case, and then via `props`, pass the data down to both components so they don't have to AJAX for it themselves, seperately.
+
+This "data tunning" problem is everywhere in React.
+
+Let's solve it.
+
+`ClientApp.jsx`
+```js
+const React = require('react')
+const ReactDOM = require('react-dom')
+const Landing = require('./Landing.jsx')
+const Search = require('./Search.jsx')
+const Layout = require('./Layout.jsx')
+const Details = require('./Details.jsx')
+const { Router, Route, hashHistory, IndexRoute } = require('react-router')
+const { shows } = require('../public/data') // added our show data to the main app component. All we need here is 'shows' /
+
+const App = () => (
+  <Router history={hashHistory}>
+    <Route path='/' component={Layout}>
+      <IndexRoute component={Landing} />
+      <Route path='/search' component={Search} shows={shows} /> // added 'shows' as a prop, and passing the shows object into the shows prop for the Search components. (confused yet? shows (prop) and shows (object) have the same name for convenience) 
+      <Route path='/details/:id' component={Details} />
+    </Route>
+  </Router>
+)
+
+ReactDOM.render(<App />, document.getElementById('app'))
+
+```
+
+`<Route path='/search' component={Search} shows={shows} />`
+
+Now, the `shows` object of the data we need is being passed from parent (`ClientApp`) to child (`Search`). `shows` (object) can now be passed to any child component as a `prop`, and they all can share the same object. 
+
+Now that we're passing a `shows` prop with the `shows` object to the `Search` component, let's update it:
+
+We'll remove `const data = require('../public/data.json')`
+
+and we'll change:
+
+`Search.jsx`
+
+```js
+        <div className='shows'>
+          {data.shows            // from 'data.shows' ... 
+            .filter(show => `${show.title} ${show.description}`
+              .toUpperCase()
+              .indexOf(this.state.searchTerm.toUpperCase()) >= 0)
+            .map(show => (
+              <ShowCard {...show} key={show.imdbID} />
+          ))}
+        </div>
+```
+
+to:
+
+`Search.jsx`
+
+```js
+        <div className='shows'>
+          {this.props.shows       // to 'this.props.shows' ...
+            .filter(show => `${show.title} ${show.description}`
+              .toUpperCase()
+              .indexOf(this.state.searchTerm.toUpperCase()) >= 0)
+            .map(show => (
+              <ShowCard {...show} key={show.imdbID} />
+          ))}
+        </div>
+```
+
+> NOTE: this.props.shows DOESN'T WORK (see **this.props.route.shows** below)
+
+Now, instead of locally requiring the data in the `Search` component file, it's receiving the data from it's parent through `props`
+
+BUT, since we started referencing something in `props` within our component, our standard linter is going to yell at us.
+
+Time to add `propTypes`.
+
+## Adding `propTypes` Within a `createClass` Component
+
+Since this is a `createClass` style component, we can add `propTypes` to the component itself, under `getInitialState`.
+
+Let's see how this looks in context:
+
+```js
+const React = require('react')
+const ShowCard = require('./ShowCard.jsx')
+const { arrayOf, object } = React.PropTypes // destructured arrayOf and object from React.PropTypes /
+
+const Search = React.createClass({
+  getInitialState () {
+    return {
+      searchTerm: ''
+    }
+  },
+  propTypes: {                // propTypes INSIDE our component!
+    shows: arrayOf(object)
+  },
+  handleSearchTermEvent (event) {
+    this.setState({ searchTerm: event.target.value })
+  },
+  render () {
+    return (
+      <div className='container'>
+        <header className='header'>
+          <h1 className='brand'>svideo</h1>
+          <input
+            value={this.state.searchTerm}
+            className='search-input'
+            type='text'
+            placeholder='Search'
+            onChange={this.handleSearchTermEvent} />
+        </header>
+        <div className='shows'>
+          {this.props.shows
+            .filter(show => `${show.title} ${show.description}`
+              .toUpperCase()
+              .indexOf(this.state.searchTerm.toUpperCase()) >= 0)
+            .map(show => (
+              <ShowCard {...show} key={show.imdbID} />
+          ))}
+        </div>
+      </div>
+    )
+  }
+})
+
+module.exports = Search
+```
+
+We brought in what we need from `React.PropTypes`, which in our case here is `arrayOf` and `object` to verify we get an array of objects from the `shows` prop. 
+
+Notice that it isn't required right now. If the `shows` props doesn't deliver an array of object, it will throw a warning in the console--not an error.
+
+### this.props.route.shows
+
+EDIT:
+
+`this.props.shows` was undefined. 
+
+`this.props.route.shows` ended up working ¯\_(ツ)_/¯
+
+```js
+  <div className='shows'>
+    {this.props.route.shows
+      .filter(show => `${show.title} ${show.description}`
+        .toUpperCase()
+        .indexOf(this.state.searchTerm.toUpperCase()) >= 0)
+      .map(show => (
+        <ShowCard {...show} key={show.imdbID} /> 
+    ))}
+  </div>
+```
+
+May have to investigate this further. Maybe to keep the props passed throuth the Router separate from the props passed in to the component directly?
+
+Lastely, we need to update our `propTypes`:
+
+```js
+  propTypes: {
+    route: object
+  },
+```
+
+We can now get rid of `arrayOf` in the React.PropTypes destructuring since route is an object.
+
+`const { object } = React.PropTypes`
+
+Now, everything works!
+
+If you open the react dev tools on the `/search` page, you'll notice that there is no `shows` prop listed. If you open the `route` prop however, you'll find the `shows` prop within, and it will have the array of show objects we're looking for. 
+
+### Adding the `shows` object to `Details` 
+
+We have a dilema here. 
+
+```js
+const { shows } = require('../public/data')
+
+const App = () => (
+  <Router history={hashHistory}>
+    <Route path='/' component={Layout}>
+      <IndexRoute component={Landing} />
+      <Route path='/search' component={Search} shows={shows} />
+      <Route path='/details/:id' component={Details} />
+    </Route>
+  </Router>
+)
+```
+
+`Details` only cares about ONE show, based on the show id. There are multiple ways we can pass that show in which would work.
+
+#### Passing the whole object down
+
+We could pass all of the shows in the `shows` object into `Details`, and let `Details` worry about picking out the one show it needs based on the id. This could be acceptable for certain use cases, like if you wanted to pass in a bunch of other shows to for reccomendations based on the single show displayed. Totally valid.
+
+#### Using a method in the Parent to do the work
+
+Another way would be to create a method inside `App` to fetch the correct show based on an id presented by `Details`. After someone navigates to `/details/someID`, `Details` can tell the parent `App` "Hey, here's an `id` I just received, please give me the correct show!" and the parent can look up the correct show based on that `id` and and say to the child `Details` "OK, here's the show you're looking for", or "Sorry, that `id` doesn't represent anything I know about".
+
+That way, the child only needs to worry about calling a function, and it doesn't have to worry about matching an id to a show.
+
+Also a valid decision.
+
+## Creating a method in parent component `App` to share data with children
+
+App is going to have a method, so we'll need to refactor it to be a stateful component. We'll use the `createClass` style.
+
+```js
+const React = require('react')
+const ReactDOM = require('react-dom')
+const Landing = require('./Landing.jsx')
+const Search = require('./Search.jsx')
+const Layout = require('./Layout.jsx')
+const Details = require('./Details.jsx')
+const { Router, Route, hashHistory, IndexRoute } = require('react-router')
+const { shows } = require('../public/data')
+
+const App = React.createClass({
+  render () {
+    return (
+    <Router history={hashHistory}>
+      <Route path='/' component={Layout}>
+        <IndexRoute component={Landing} />
+        <Route path='/search' component={Search} shows={shows} />
+        <Route path='/details/:id' component={Details} />
+      </Route>
+    </Router>
+    )
+  }
+})
+
+ReactDOM.render(<App />, document.getElementById('app'))
+
+```
+
+Next, we'll add an `assignShow` method, and call it in an `onEnter` event in the `/details/:id` route.
+
+```js
+const App = React.createClass({
+  assignShow (nextState, replace) {
+    const showArray = shows.filter( (show) => show.imdbID === nextState.params.id )
+
+    if (showArray.length < 1) {
+      return replace('/')
+    }
+
+    Object.assign(nextState.params, showArray[0])
+    return nextState
+
+  },
+  render () {
+    return (
+    <Router history={hashHistory}>
+      <Route path='/' component={Layout}>
+        <IndexRoute component={Landing} />
+        <Route path='/search' component={Search} shows={shows} />
+        <Route path='/details/:id' component={Details} onEnter={this.assignShow} />
+      </Route>
+    </Router>
+    )
+  }
+})
+```
+
+This way, any time the details route is *entered*, `this.assignShow` will get run. 
+
+`nextState` can be manipulated before the route is entered, which is useful for performing logic before the new route loads. This will let us set a show to tag along into the route during the transition.
+
+In the `assignShow` method, we're filtering the `shows` object by comparing the current `show`'s imdbID value with `nextState.params.id`, which comes from the id passed to `/details/:id` in the router. The show's id that matches the `/details/:id` gets returned. Ideally, the returned `showArray` will be an array of 1.
+
+Then, we'll check to see if the passed `:id` matches any of our shows. If the length of `showArray` is less than 1, no show was found, so we'll simply redirect the route to the homepage using `replace(/)`, which we also passed into the `assignShow` method. `replace()` is a method from React Router that lets you redirect to a different route than what was requested. Normally, we'd redirect to a 404 show not found type page in this use case, but we'll redirect to the home page to keep things simple.
+
+If a show is found, then again, `showArray` should have the found show at `showArray[0]` 
+
+We'll use `Object.assign` to assign all of the properties of the second argument to the first, meaning that the show that was matched will have all of its properties added to `nextState.params`.
+
+So now, `nextState.params` will contain the first show that was matched.
+
+Object.assign is very useful.
+
+One caveat is that Object.assign is mutating `nextState` which isn't very functional, but works here since nothing else is touching it. If we wanted to return a new `nextState`, we'd need to essentially copy it and return the new mutated copy in a performant way.
+
+No need to worry about that right now, since there's no reason to think that mutating here right now will cause any bugs.
+
+### Organizing a stateful component
+
+Brian Holt organizes his stateful components in the following order:
+
+1. getInitialState
+2. all lifecycle methods (like componentDidMount, or componentWillMount, etc.)
+3. personal methods
+4. render
+
+## Recieving params in `Details`
+
+```js
+class Details extends React.Component {
+  getInitialState () {
+
+  }
+  render () {
+    return (
+      <div style={{textAlign: 'left'}} className='container'>
+        <pre><code>
+          {JSON.stringify(this.props.params, null, 4)}
+        </code></pre>
+      </div>
+    )
+  }
+}
+
+const { object } = React.PropTypes
+
+Details.propTypes = {
+  params: object.isRequired
+}
+
+
+```
+Now, when we navigate to `/details/tt1856010`, that matches House of Cards, so thats the object we can access through `this.props.params` in `Details`. The single show is the only param that was assigned and returned in `nextState` as `nextState.params`, so that's all we see. The Router gave this to us through the `params` prop. 
+
+```js
+{
+    "id": "tt1856010",
+    "title": "House of Cards",
+    "year": "2013–",
+    "description": "A Congressman works with his equally conniving wife to exact revenge on the people who betrayed him.",
+    "poster": "hoc.jpg",
+    "imdbID": "tt1856010",
+    "trailer": "NTzycsqxYJ0"
+}
+```
+
+Notice too that we added the propType for `params` so that standard won't yell at us.
+
+Since this is an ES6 class style component, we added propTypes underneath the component.
+
+We added `isRequired` to show other developers that without a param, this component will be essentially useless.
+
+## Finshing `Details`
+
+```js
+class Details extends React.Component {
+  getInitialState () {
+
+  }
+  render () {
+    const params = this.props.params || {}
+    const { title, description, year, poster, trailer } = params
+    return (
+      <div className='container'>
+        <header className='header'>
+          <h1 className='brand'>svideo</h1>
+        </header>
+        <div className='video-info'>
+          <h1 className='video-title'>{title}</h1>
+          <h2 className='video-year'>({year})</h2>
+          <img className='video-poster' src={`public/img/posters/${poster}`} />
+          <p className='video-description'>{description}</p>
+        </div>
+        <div className='video-container'>
+          <iframe src={`https://www.youtube-nocookie.com/embed/${trailer}?rel=0&amp;controls=0&amp;showinfo=0`}
+            frameBorder='0'
+            allowFullScreen>
+          </iframe>
+        </div>
+      </div>
+    )
+  }
+}
+```
+
+Note the const `params` declaration. This is so if `this.props.params` ends up undefined, an empty UI will be shown to our users instead of a blank page, since an undefined `this.props.params` would cause React to crash.
+
+Also note the deconstruction used for `params`. This lets us use {title} instead of {params.title}. It all comes down to personal taste. 
+
+an object spread like { ...params } will not work here since spreads in ES6 are only for arrays, though object spreads may land in ES2017.
+
+For the trailer, we'll make an iframe for youtube using that annoying URI.
+
+## Creating a Header component
+
+Looking at `Details` and `Search`, each component has the same `<header>` elements. That signals that we should create a new `Header` component that can be reused.
+
+That way, no matter how many pages we have, we can change the header in one place, instead of having to change it all over the app. This will also make `Header` more testable and extendable.
+
+We'll break this out into a separate component:
+
+```js
+  <header className='header'>
+    <h1 className='brand'>svideo</h1>
+  </header>
+```
+
+Here's what the new `Header` component looks like:
+
+```js
+const React = require('react')
+const { Link } = require('react-router')
+
+const Header = React.createClass({
+  render () {
+    return (
+      <header className='header'>
+        <h1 className='brand'>
+          <Link to='/' className='brand-link'>
+           svideo
+          </Link>
+        </h1>
+      </header>
+    )
+  }
+})
+
+module.exports = Header
+```
+
+We also make `svideo` into a link to the homepage, since that is an expected behavior in modern UI's.
+
+Now, we can replace the header element in `Details` to our new `Header`:
+
+```js
+const React = require('react')
+const Header = require('./Header.jsx')
+
+class Details extends React.Component {
+  getInitialState () {
+
+  }
+  render () {
+    const params = this.props.params || {}
+    const { title, description, year, poster, trailer } = params
+    return (
+      <div className='container'>
+        <Header />
+        <div className='video-info'>
+          <h1 className='video-title'>{title}</h1>
+          <h2 className='video-year'>({year})</h2>
+          <img className='video-poster' src={`public/img/posters/${poster}`} />
+          <p className='video-description'>{description}</p>
+        </div>
+        <div className='video-container'>
+          <iframe src={`https://www.youtube-nocookie.com/embed/${trailer}?rel=0&amp;controls=0&amp;showinfo=0`}
+            frameBorder='0'
+            allowFullScreen>
+          </iframe>
+        </div>
+      </div>
+    )
+  }
+}
+
+const { object } = React.PropTypes
+
+Details.propTypes = {
+  params: object.isRequired
+}
+
+module.exports = Details
+
+```
+
+Now, when we navigate to `http://localhost:3000/#/details/tt1856010`, it still works, and we can click on the `svideo` brand to take us home.
+
+You could have put the `Header` into the `Layout` component to put it on every page, but the landing page doesn't have a header, so we'll leave the `Header` out of the `Layout` component.
+
+## Adding a back button
+
+```js
+const Header = React.createClass({
+  render () {
+    return (
+      <header className='header'>
+        <h1 className='brand'>
+          <Link to='/' className='brand-link'>
+           svideo
+          </Link>
+        </h1>
+        <h2 className='header-back'>
+          <Link to='/search'>
+            Back
+          </Link>
+        </h2>
+      </header>
+    )
+  }
+})
+```
+
+The new `Link` inside the new h2 will allow the user to navigate back to the `/search` page after viewing a `Details` page.
+
+## Making a reusable component "flexible"
+
+`Search`'s header had some different code than in `header` (the element, not component) than `Details` 
+
+`Search.jsx`
+```js
+  <header className='header'>
+    <h1 className='brand'>svideo</h1>
+    <input
+      value={this.state.searchTerm}
+      className='search-input'
+      type='text'
+      placeholder='Search'
+      onChange={this.handleSearchTermEvent} />
+  </header>
+```
+
+`Search` has an input element that is not in `Details`.
+
+Both share some similar code which we'll reuse, but we'll need to add some props to make our `Header` component a bit more flexible.
+
+We want to either show the "back" button, or the "search" input depending on where `Header` is.
+
+`Search` and `Details` can each pass in some props to tell `Header` what to display.
+
+```js
+const Header = React.createClass({
+  render () {
+    let utilSpace
+    if (this.props.showSearch) {
+      utilSpace = <input
+        type='text'
+        className='search-input'
+        placeholder='search'
+        value={this.props.searchTerm} 
+        onChange={this.props.handleSearchTerm} />
+    } else {
+      utilSpace = (
+        <h2 className='header-back'>
+          <Link to='/search'>
+            Back
+          </Link>
+        </h2>
+      )
+    }
+    return (
+      <header className='header'>
+        <h1 className='brand'>
+          <Link to='/' className='brand-link'>
+           svideo
+          </Link>
+        </h1>
+        {utilSpace}
+      </header>
+    )
+  }
+})
+```
+
+Notice we referenced props (`this.props.searchTerm`, `this.props.showSearch`) that we don't have yet. 
+
+Just expect it to be there, and then figure out bring it in.
+
+This way, you can write the code now, and then fix it later.
+
+In React, it helps to assume that something is going to happen, and then making it happen.
+
+## Conditional JSX in React
+
+Notice how `utilSpace` will show different UI based on whether `this.props.showSearch` is true or not. It will eventually be passed a boolean.
+
+This will let `Header` display the search form if `this.props.showSearch` is true, or show the back button is `this.props.showSearch` is false. Pretty flexible.
+
+This is essentially how you manage conditionals in JSX.
+
+Ternary operators can get messy with componets, so only use for the simplest situations.
+
+### UI over time, vs UI as snapshots
+
+People tend to think of UI's over time, changing as state changes over time.
+
+Don't think of React that way.
+
+> React: Given this set of properties, this is how it will look.
+
+Think about how the different values of `this.props.showSearch` will affect what is displayed in this component. Its a very sychronous, declaritive way of thinking about UI.
+
+This is a very "functional" mentality. Just a series of transforamtions based on the given input.
+
+### Adding propTypes to `Header`
+
+Since `Header` was written with `createClass` syntax, we can add our propTypes within the component.
+
+```js
+const React = require('react')
+const { Link } = require('react-router')
+const { func, bool, string } = React.PropTypes // watch for the shortened vs non-shortened types /
+
+const Header = React.createClass({
+  propTypes: {
+    handleSearchTerm: func,
+    showSearch: bool,
+    searchTerm: string
+  },
+  render () {
+    let utilSpace
+    if (this.props.showSearch) {
+      utilSpace = <input
+        type='text'
+        className='search-input'
+        placeholder='search'
+        value={this.props.searchTerm} 
+        onChange={this.props.handleSearchTerm} />
+    } else {
+      utilSpace = (
+        <h2 className='header-back'>
+          <Link to='/search'>
+            Back
+          </Link>
+        </h2>
+      )
+    }
+    return (
+      <header className='header'>
+        <h1 className='brand'>
+          <Link to='/' className='brand-link'>
+           svideo
+          </Link>
+        </h1>
+        {utilSpace}
+      </header>
+    )
+  }
+})
+
+module.exports = Header
+
+```
+
+We're not making `showSearch` required, because be not passing anything to it, it will end up being `false`, which is one of the conditions we've planned for with our conditional JSX UI.
+
+Since `showSearch` is not a required prop, we don't have to change `Details` at all. We can leave `<Header />` in `Details` the way it is, without passing any props, since that will end up making `showSearch` "false" be default, so our "Back" button will display like we want.
+
+## Adding `Header` to `Search`
+
+We'll first require `Header.jsx` and remove the hardcoded header element from `Search`:
+
+```js
+/* DELETED */
+  <header className='header'>
+    <h1 className='brand'>svideo</h1>
+    <input
+      value={this.state.searchTerm}
+      className='search-input'
+      type='text'
+      placeholder='Search'
+      onChange={this.handleSearchTermEvent} />
+  </header>
+```
+
+Now we can add our `<Header />` comoponent in the place of the hardcoded stuff, this time passing props to it to show the search input.
+
+```js
+const React = require('react')
+const ShowCard = require('./ShowCard.jsx')
+const Header = require('./Header.jsx')
+const { object } = React.PropTypes
+
+const Search = React.createClass({
+  getInitialState () {
+    return {
+      searchTerm: ''
+    }
+  },
+  propTypes: {
+    route: object
+  },
+  handleSearchTermChange (searchTerm) {
+    this.setState({ searchTerm: searchTerm })
+  },
+  render () {
+    console.log('props: ', this.props)
+    return (
+      <div className='container'>
+        <Header 
+          handleSearchTermChange={this.handleSearchTermChange}
+          searchTerm={this.state.searchTerm}
+          showSearch />
+        <div className='shows'>
+          {this.props.route.shows
+            .filter(show => `${show.title} ${show.description}`
+              .toUpperCase()
+              .indexOf(this.state.searchTerm.toUpperCase()) >= 0)
+            .map(show => (
+              <ShowCard {...show} key={show.imdbID} />
+          ))}
+        </div>
+      </div>
+    )
+  }
+})
+
+module.exports = Search
+```
+
+## Passing data to a parent
+Take a look at the new `Header` we added:
+
+```js
+  <Header 
+    handleSearchTermChange={this.handleSearchTermChange}
+    searchTerm={this.state.searchTerm}
+    showSearch />
+```
+
+`showSearch` isn't passed anything, but just passing it alone will make it `true`. That means `Header` will display the search input, not the 'Back' button. Passing it alone is equivilent `showSearch={true}`. The just passing a props alone like `showSearch` is just a shorthand for making it true for conditional block waiting for it. Standard actually requires conditionals to be passed this way.
+
+`searchTerm` will be passed based on the state of `this.state.searchTerm` in the `Search` component.
+
+for `handleSearchTermChange`, we'll actually change the name of the `handleSearchTermEvent` method to `handleSearchTermChange`. Instead of taking in an event, we'll have it take in a `searchTerm`, and we'll set the staate of `searchTerm` in this component to match.
+
+We could get this to work with events, calling it from the child to the parent to deal with the given event, but that would make this function far less reusable since it would only work with events. We don't want to mess with synthetic events.
+
+Instead, we'll unwrap that event in the child, and pass up that raw string to the parent.
+
+Here's how that will look:
+
+```js
+const Header = React.createClass({
+  propTypes: {
+    handleSearchTermChange: func,
+    showSearch: bool,
+    searchTerm: string
+  },
+  handleSearchTermEvent (event) { // new method that triggers on input change
+    this.props.handleSearchTermChange(event.target.value)
+  },
+  render () {
+    let utilSpace
+    if (this.props.showSearch) {
+      utilSpace = <input
+        type='text'
+        className='search-input'
+        placeholder='search'
+        value={this.props.searchTerm}
+        onChange={this.handleSearchTermEvent} // no props since this method is right here in this component
+      />
+    } else {
+      utilSpace = (
+        <h2 className='header-back'>
+          <Link to='/search'>
+            Back
+          </Link>
+        </h2>
+      )
+    }
+    return (
+      <header className='header'>
+        <h1 className='brand'>
+          <Link to='/' className='brand-link'>
+           svideo
+          </Link>
+        </h1>
+        {utilSpace}
+      </header>
+    )
+  }
+})
+```
+
+Focus on the {utilSpace} condition if `this.props.showSearch` is true. 
+
+Now, anytime the input changes, our new method `this.handleSearchTermEvent` will be executed. It accepts an event, so we can call the `this.props.handleSearchTermChange` function, we got as a prop from the parent. 
+
+Inside Search:
+```js
+const Search = React.createClass({
+  getInitialState () {
+    return {
+      searchTerm: ''
+    }
+  },
+  propTypes: {
+    route: object
+  },
+  handleSearchTermChange (searchTerm) {
+    this.setState({ searchTerm: searchTerm })
+  }
+  //...
+})
+```
+
+Since `handleSearchTermChange` is executed within `Search`, and not `Header`, `Search`'s `searchTerm` state gets set to the new `searchTerm` passed up from the child by calling the `handleSearchTermChange` function from the props it was passed (confused yet?)
+
+This of it this way, `Search` passed down access to its `handleSearchTermChange` method to `Header`. Since `Header` is now able to call the `handleSearchTermChange` method, it can pass the value of any event it sees locally to `this.props.handleSearchTermChange(event.target.value)`. `event.target.value` is a string. This allows `handleSearchTermChange` within `Search` to execute using a string from a different component's event, which will then set the state of the `searchTerm` within `Search` 
+
+This goes back to the idea that child is saying "Hey, I've just had something happen. Take care of it for me parent!" The parent component (`Search` in this case) will actually run the function that the child is calling with it's event change. The child is just passing up the data it's received to the parent's function to handle the state changes within the parent. The child doesn't care about that parent's state. The parent's function is a black box to the child. The parent can do whatever it wants with the data it's receiving from the child. It can ignore it altogether if it wants, and the child won't know or care.
+
+In the parent, once it changes its state, the entire UI will re-render, and the diffing algorithm will determine what to actually change in the DOM itself.
+
+### A little ES6 magic
+
+Last thing is we'll change:
+
+```js
+  handleSearchTermChange (searchTerm) {
+    this.setState({ searchTerm: searchTerm })
+  }
+```
+
+to: 
+
+```js
+  handleSearchTermChange (searchTerm) {
+    this.setState({ searchTerm })
+  }
+```
+
+The two styles are equivilent.
+
+If an object property has a key and value with identical names, you only have to type that name once, ommiting the value. ES6 will infer that the value is the same as the key.
+
+## React Tools and Debugging
+
+So far, we've used console.logs and just displaying JSON to the page itself to debug, but now we'll use a Chrome extention called React Toos.
+
+React Dev Tools will let us inspect what is going on.
+
+You can select Elements like you'd expect, and select components the same way you select elements, only you'll get useful information about that component's props, and they will update in real time as your use the app.
+
+Using `$r` in the console lets you interact with React programmatically like `$r.props`
+
+Also, just a Chrome Dev Tools thing, you can use `$0` to print and interact with the selected element programmatically.
+
+## From Flux
+
+We're about to use a sledgehammer for a thumbtack here.
+
+Redux is a huge tool that isn't necessary for an app this small.
+
+Once your state starts to get messy and out of hand, Redux helps application state become much more managable.
+
+### On Flux
+
+First, there was Flux. 
+
+Elm took Flux and made it much easier to interact with.
+
+Then Dan Abramov ported the Elm solution and created Redux.
+
+The jist of Flux:
+
+React uses One-Way data flow. A parent has data that it passes down to a child as props which the children can pass down as well, deeper and deeper.
+
+Data flows down, but it never flows up.
+
+The child never hands any data up to the parents, only events through callback functions that the children can call saying "Hey, something happened. Deal with it." The parent then changes something, and re-hands that state to the child through props.
+
+The parent level is the one source of truth.
+
+With Flux, you have a data store.
+
+[helpful diagram](https://facebook.github.io/flux/docs/overview.html#structure-and-data-flow)
+
+You have a **store** where we keep all of our state. It sends all of the data needed to the **view**, which displays that data.
+
+Whenever the user changes something, the view fires off an **action**, that goes to a **dispatcher**, which is a fancy name for a function that dispatches to other functions, which eventually update the store.
+
+In our case, the user types a search term, which triggers an action, which is recieved by the dispatcher, which triggers the correct function to update the state in the store, which then sends that new state to the view. The view just waits for more input to set off actions.
+
+This is a tight loop that runs over and over again. 
+
+The nice thing about this set-up is that if there's ever a breakdown, it becomes clear very quickly where and how the application is breaking.
+
+That's not the case with MVC frameworks like Angular and Backbone. There are so many things that modify other things that when something breaks, its hard to tell where something broke.
+
+## To Redux
+
+One of the big differences between Flux and Redux, is that with Flux, you'll have many stores which get modified in different places.
+
+With Redux, it's simplified so you have just one store in a tree. React has a similar tree, but with components
+
+Instead of adding a new store, you just a new property, which can have its own tree of properties.
+
+With both Flux and Redux, you cannot modify the data directly. This is very much intentional.
+
+You can only read the data and fire off events that can do things to modify it.
+
+[Redux Diagram](https://camo.githubusercontent.com/af8803571294fe373a54d039be8f9709f15a2ad4/687474703a2f2f6d616b6569746f70656e2e636f6d2f7374617469632f696d616765732f72656475785f666c6f7763686172742e706e67)
+
+With Redux, you emit an action from the view, which gets called to the **root reducer**, which will dispatch to smaller **reducers**. It's just reducers all the way down.
+
+### Reducers
+
+Similar to the JavaScript function `.reduce()`. 
+
+A reducer takes one state, creates a new object and reduces it to a new state, without modifying the old state. This allows for some great debugging since every state change produces a brand new object, not just mutating the same object.
+
+## Redux Explored
+
+First, we'll create a new file, `Store.jsx`. There won't be any JSX in this file, but naming it .jsx will remind us that it needs to be transpiled. Others have called it `.es6` or similar. Point being, it needs to be transpiled, so it's technically not valid JavaScript from a browser's perspective (yet, though it will be soon).
+
+```
+
+```
+
+We'll bring in `redux`, and `react-redux`. 
+
+`react-redux` is just a collection of helper functions to allow it to integrate with React easily. Redux is not exclusive to React. People in the Angular community have been using it with great success.
+
+### Actions
+
+Make all of your actions contants, which should be all caps and use underscores instead of camelCase. 
+
+```js
+const SET_SEARCH_TERM = 'setSearchTerm'
+```
+
+### Our First Reducer
+
+```js
+const redux = require('redux')
+const reactRedux = require('react-redux')
+
+const SET_SEARCH_TERM = 'setSearchTerm'
+
+const reducer = (state, action) => {
+  switch (action.type) {
+    case SET_SEARCH_TERM: 
+      const newState = {}
+      Object.assign(newState, state, {searchTerm: action.value})
+      return newState
+    default:
+  }
+}
+
+```
+
+The reducer will be a function containing a `switch` statement that takes in the `state` and an `action` object.
+
+Depending on the type in `action.type`, that will determine which case gets triggered. 
+
+In our example, when our action `SET_SEARCH_TERM` is the action.type being fed to the reducer, it'll trigger the `SET_SEARCH_TERM` case in our reducer, which will first, create a new empty state object as `newState`, then use `Object.assign(newState, state, {searchTerm: action.value})` to assign the old state, plus the proper value from `action.value` to our `newState`, and finally, we'll return our `newState`.
+
+Looking at `Object.assign(newState, state, {searchTerm: action.value})`
+
+Notice that the first argument is the object everything else will merge into. The second, third, and Nth objects will all merge into that object specified as the first arguement. In our case, the old state (essential!!), and any new parameters or parameter updates will be passed in to the `newState` object. Doing this to the original state object directly would be bad. You don't want a bunch of actions mutating the state directly very quickly. That would make debugging a nightmare.
+
+By passing the old state into the new object, along with the new or changed properties, we keep our state immutable and pure.
+
+In this instance, whatever `searchTerm` was in the old state will be overwritten in the new state and the entire `newState` will be returned.
+
+Returning the `newState` is key in Redux.
+
+The `reducer` is a **pure function** that will take in the old state, apply a transformation to a new version of the state and return that. It won't touch anything global or in the scope surrounding it, it's simply input in, output out. Nothing else gets modified.
+
+It won't be modifying any variables in the parent scope or anything like that.
+
+We can even take it a step further by having the `SET_SEARCH_TERM` case in the root reducer return another reducer like `reduceSearchTerm()`, which would handle the logic we just defined.
+
+```js
+const redux = require('redux')
+const reactRedux = require('react-redux')
+
+const SET_SEARCH_TERM = 'setSearchTerm'
+
+const rootReducer = (state, action) => {
+  switch (action.type) {
+    case SET_SEARCH_TERM: 
+      return reduceSearchTerm(state, action)
+    default:
+      return state
+  }
+}
+
+const reduceSearchTerm = (state, action) => {
+  const newState = {}
+  Object.assign(newState, state, {searchTerm: action.value})
+  return newState  
+}
+
+
+```
+
+To clarify the root reducer, we renamed `reducer` to `rootReducer` to be more explicit.
+
+### default case
+
+The `default` case must return the old `state` in the event that none of the `action.type`s match any cases. This prevents the reducer from returning `undefined`, which would be tragic.
+
+## Initializing Redux State
+
+Where we stand right now, the `rootReducer` will be called once to initialize the state.
+
+We want to have an initial state if nothing else happens.
+
+```js
+const redux = require('redux')
+const reactRedux = require('react-redux')
+
+const SET_SEARCH_TERM = 'setSearchTerm'
+const initialState = { // setting up our initialState
+  searchTerm: ''
+}
+
+const rootReducer = (state=initialState, action) => {
+  switch (action.type) {
+    case SET_SEARCH_TERM: 
+      return reduceSearchTerm(state, action)
+    default:
+  }
+}
+
+const reduceSearchTerm = (state, action) => {
+  const newState = {}
+  Object.assign(newState, state, {searchTerm: action.value})
+  return newState  
+}
+
+const store = redux.createStore(rootReducer)
+
+```
+
+We just created an object containing our initial state and...
+
+### ES6 default parameters
+
+Let's look at this line:
+
+```js
+const rootReducer = (state=initialState, action) => { ... }
+```
+
+This is a new ES6/2015 feature that allows you to set a default parameter on an argument if no argument is given. That way, if there is no `state` fed to the `rootReducer`, the `initialState` object will be given.
+
+That's equivilent to declaring these conditionals within the `rootReducer` function
+
+```js
+const rootReducer (state, action) => {
+  if (!state) {
+    state = initialState
+  }
+  // OR
+
+  state = state || initialState
+
+  // ...
+}
+```
+
+One next step we added was to declare our store:
+
+```js
+const store = redux.createStore(rootReducer)
+```
+
+One thing to note is that defining the store variable was our ONLY call to redux, everthing else was just JavaScript.
+
+We still have more to do to get this to work, but that's essentially the heavy lifting with Redux.
+
+Redux in a nutshell.
+
+## Connecting Redux to React with `react-redux`
+
+### State to Props
+
+First, we'll create a function called `mapStateToProps` at the bottom.
+
+```js
+const redux = require('redux')
+const reactRedux = require('react-redux')
+
+const SET_SEARCH_TERM = 'setSearchTerm'
+const initialState = {
+  searchTerm: ''
+}
+
+const rootReducer = (state=initialState, action) => {
+  switch (action.type) {
+    case SET_SEARCH_TERM: 
+      return reduceSearchTerm(state, action)
+    default:
+  }
+}
+
+const reduceSearchTerm = (state, action) => {
+  const newState = {}
+  Object.assign(newState, state, {searchTerm: action.value})
+  return newState  
+}
+
+const store = redux.createStore(rootReducer)
+
+const mapStateToProps = (state) => ({ searchTerm: state.searchTerm })
+```
+
+> Rememeber that with arrow functions, we can "implicitly return" values as long as they are not in {}. In this case like earlier, everything in the () is being implicitly returned automatically. Right now, it's an object being returned.
+
+`react-redux` allows us to plug components into the React `store`, allowing us to pass Redux's state to React `props`
+
+So far, we have `searchTerm` in our Redux store as `state.searchTerm`. We'll pass that into React as `searchTerm` so we can access it anywhere in React as `this.props.searchTerm`.
+
+### Dispatch to Props
+
+Now, we want to dispatch the actions easily.
+```js
+// ... /
+const store = redux.createStore(rootReducer)
+
+const mapStateToProps = (state) => ({ searchTerm: state.searchTerm })
+
+const mapDispatchToProps = (dispatch) => {
+  return {
+    setSearchTerm (searchTerm) {
+      dispatch({type: SET_SEARCH_TERM, value: searchTerm})
+    }
+  }
+}
+
+// this.props.setSearchTerm('house') /
+
+```
+
+`mapDispatchToProps` will be a function that returns another object of functions.
+
+We'll pass these functions into React components.
+
+`dispatch()` will call our `rootReducer`. You can think of `dispatch()` as the root reducer.
+
+Like `rootReducer()`, `dispatch()` expects a `state` and an `action`.
+
+When a prop calls `setSearchTerm` using props, as a function, the value it passes (like 'house'), will dispatch the `SET_SEARCH_TERM` action in this case as well as the value ('house') to the `rootReducer`. The case `SET_SEARCH_TERM` will match, so the `reduceSearchTerm` reducer will be triggered, along with the current state and action (the action containing the 'house' value as a property). `reduceSearchTerm` will then update `searchTerm` with `action.value`, which is 'house' in this case, and assign that new value and the old state, into a new state object, which gets returned.
+
+## `reactRedux.connect()`
+
+Now, we'll connect our new functions like so:
+
+```js
+const connector = reactRedux.connect(mapStateToProps, mapDispatchToProps)
+```
+
+With a small app like this, we can get away with one connector, but larger apps will have many connectors.
+
+Not all components care about the entire state tree.
+
+Usually, we'll create different connectors for different components. You can then customize those connectors for whatever those components need.
+
+Here, we're only concerned with one action and one piece of state.
+
+You might do this sort of thing inside your components as well.
+
+lastly, we'll export `connector` and `store`:
+
+```js
+module.exports = { connector, store }
+```
+
+> Keep in mind that { connector, store } is equivilent to { connector: connector, store: store } 
+
+That it! We touched on almost every part of Redux except for middleware, which we don't need for now.
+
+## How we'll use Redux
+
+We want both the search bar on the landing page, and the search bar in the heading to both work, and modify the same state. To do this, we'll abstract away that state to Redux.
+
+Both search inputs will just emit actions saying "Hey! My searchTerm changed. Deal with it." Redux will handle all of the state changes after that.
+
