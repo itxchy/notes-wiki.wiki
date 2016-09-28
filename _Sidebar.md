@@ -7,13 +7,13 @@
 [CSS3](https://github.com/itxchy/notes-wiki/wiki/CSS3)  
 [SCSS](https://github.com/itxchy/notes-wiki/wiki/SCSS) 
 #### JavaScript  
-[JavaScript Fundamentals](https://github.com/itxchy/notes-wiki/wiki/Javascript-Fundamentals)  
 [FEM: Organizing JavaScript Functionally](https://github.com/itxchy/notes-wiki/wiki/FEM-Organizing-JavaScript-Functionally-Notes)  
+[JavaScript Fundamentals](https://github.com/itxchy/notes-wiki/wiki/Javascript-Fundamentals)  
 [Object-Oriented JavaScript](https://github.com/itxchy/notes-wiki/wiki/Object-Oriented-Programming-with-JavaScript)  
 [Higher-Order Functions](https://github.com/itxchy/notes-wiki/wiki/Functional-Programming-with-JavaScript) 
-#### JavaScript Libraries & Frameworks     
-[Fetch API](https://github.com/itxchy/notes-wiki/wiki/Fetch-API/)  
+#### JavaScript Libraries & Frameworks  
 [FEM: Complete Intro to React Notes](https://github.com/itxchy/notes-wiki/wiki/FEM-Complete-Intro-to-React)  
+[Fetch API](https://github.com/itxchy/notes-wiki/wiki/Fetch-API/)  
 [React JS](https://github.com/itxchy/notes-wiki/wiki/React-JS)  
 [AngularJS](https://github.com/itxchy/notes-wiki/wiki/AngularJS)  
 [jQuery](https://github.com/itxchy/notes-wiki/wiki/jQuery)  
