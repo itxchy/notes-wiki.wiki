@@ -1,22 +1,30 @@
 My notes from Kyle Simpson's Organizing JavaScript Functionally course on Front End Masters. Errors and omissions are my own. All insights are from Kyle Simpson.
 
-<!-- MarkdownTOC depth="4" -->
+<!-- MarkdownTOC depth="5" -->
 
 - [Organizing JavaScript Functionally](#organizing-javascript-functionally)
     - [Closure](#closure)
     - [Module Design](#module-design)
   - [Returning Objects FTW](#returning-objects-ftw)
+      - [Aside: Unit Testing](#aside-unit-testing)
   - [Public Vs. Private](#public-vs-private)
   - [Callbacks](#callbacks)
     - [Task 1](#task-1)
+      - [`rel`](#rel)
+      - [Let's attach the click handlers](#lets-attach-the-click-handlers)
+      - [AJAX](#ajax)
   - [Task 2](#task-2)
   - [Task 3](#task-3)
+      - [Q&A](#qa)
+      - [Step 3 of Task 3](#step-3-of-task-3)
+      - [Way more important than the syntax of this, is the concept.](#way-more-important-than-the-syntax-of-this-is-the-concept)
     - ["Does it make sense for this piece of code to go here?"](#does-it-make-sense-for-this-piece-of-code-to-go-here)
     - [app.js](#appjs)
 - [Task 4 -- Event Emmiters](#task-4----event-emmiters)
+      - [Now, these two modules are testable](#now-these-two-modules-are-testable)
   - [Initializing Modules](#initializing-modules)
     - [Another example with event emitters](#another-example-with-event-emitters)
-  - [Q&A](#qa)
+  - [Q&A](#qa-1)
 
 <!-- /MarkdownTOC -->
 
