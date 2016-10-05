@@ -313,7 +313,7 @@ Notice that when we use the color prop in the MyTitle component, it is changing 
 
 `npm install standard`
 
-An preconfigured way to lint with ESlint. Simple, estabalished rules to follow, similar to Golang.
+An preconfigured way to lint with ESlint. Simple, established rules to follow, similar to Golang.
 
 One point of controversy is that Standard does not allow semi-colons. It's fine, but if your really, really need semi-colons, `semistandard` exists.
 
@@ -334,7 +334,7 @@ To keep the build system simple, we'll use NPM scripts.
 
 Allows modular code on the client-side.
 
-You can import all sorts of different files seperately without polluting the global namespace.
+You can import all sorts of different files separately without polluting the global namespace.
 
 Up to this point in this course, we've been using React from an HTML script tag, which put React into the global namespace. This isn't good. React can be unwittingly overwritten, blowing up our whole app!
 
@@ -409,7 +409,7 @@ Now, everything works!
 
 ## Require Node Modules
 
-Now, let's locallize our use of React.
+Now, let's localize our use of React.
 
 In MyTitle.js:
 
@@ -619,7 +619,7 @@ module.exports = {
 
 `output` an object with a propterty, `path`, which will tell Webpack where to put our finished bundle(s). For this project, we'll use node's `path` module here: `path.join(__dirname, '/public`), which will make sure that the bundle always ends up in the "/public" directory of this project, wherever the project is.
 
-`resolve.extentions` An array of the extentions which you want Webpack to work on. 
+`resolve.extensions` An array of the extensions which you want Webpack to work on. 
 
 `stats.colors`: makes Webpack's CLI output easier to read.
 `stats.reasons`: enables verbose error messages so Webpack will tell you why something broke.
@@ -664,7 +664,7 @@ We can now change our NPM build script to just run "webpack"
 
 Just do it. It's great, and used very well in React.
 
-Since we configured Webpack to find and transform .jsx files, let's go ahead and use that extention. 
+Since we configured Webpack to find and transform .jsx files, let's go ahead and use that extension. 
 
 This ensures that any future developer that sees this file knows that it must be transformed with Babel, or else it will not work. It is NOT valid JavaScript.
 
@@ -927,7 +927,7 @@ const { Router, Route, hashHistory: hh} = ReactRouter
 
 In that line, we now have declared `Router`, `Route`, and `hh` to use in our project. We just renamed `hashHistory` to `hh` in this example, so we're still pulling out hashHistory, but calling it hh.
 
-Now, we'll take this a step furthur and take out all of the properties we need right in the require line:
+Now, we'll take this a step further and take out all of the properties we need right in the require line:
 
 ```js
 const { Router, Route, hashHistory } = require('react-router')
@@ -1055,7 +1055,7 @@ And you'll see some nice formatted JSON:
         {
             "title": "Daredevil",
             "year": "2015–",
-            "description": "A blind lawyer with his other senses superhumanly enhanced fights crime as a costumed superhero.",
+            "description": "A blind lawyer with his other senses super-humanly enhanced fights crime as a costumed superhero.",
             "poster": "dd.jpg",
             "imdbID": "tt3322312",
             "trailer": "m5_A0Wx0jU4"
@@ -1274,7 +1274,7 @@ Now that we've added the `key` prop, the keys warning in the console is now gone
 
 "Type-hinting" for React.
 
-`propTypes` help you debug issues with components not recieving the correct type of prop.
+`propTypes` help you debug issues with components not receiving the correct type of prop.
 
 If you try to pass a `bool` when the propType calls for an `object`, you'll get a warning in the console that prop that was passed was the wrong propType.
 
@@ -1302,7 +1302,7 @@ ShowCard.propTypes = {           // lowercase 'propTypes'
 module.exports = ShowCard
 ```
 
-Now, if `show` is not an object, you'll get a warning in the console. This is usefull for debugging and documentation as well. 
+Now, if `show` is not an object, you'll get a warning in the console. This is useful for debugging and documentation as well. 
 
 ### Watch the capitalization!
 
@@ -1342,7 +1342,7 @@ const Search = () => (
 )
 ```
 
-The `show` prop is revieving an object called `show` with properties like `poster` and `title`.
+The `show` prop is reviving an object called `show` with properties like `poster` and `title`.
 
 ```jsx
 const Search = () => (
