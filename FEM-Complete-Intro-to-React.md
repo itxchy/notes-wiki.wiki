@@ -111,6 +111,21 @@
     - [Dispatch to Props](#dispatch-to-props)
   - [`reactRedux.connect\(\)`](#reactreduxconnect)
   - [How we'll use Redux](#how-well-use-redux)
+    - [Bootstrapping our Store in ClientApp.jsx](#bootstrapping-our-store-in-clientappjsx)
+  - [Using our `store` in React](#using-our-store-in-react)
+  - [Hooking Up `Search` with Redux State](#hooking-up-search-with-redux-state)
+    - [PropTypes and Stateless Functional Components](#proptypes-and-stateless-functional-components)
+  - [Where to keep state](#where-to-keep-state)
+    - [Dan Abromov's view](#dan-abromovs-view)
+  - [Searching from the Landing Page](#searching-from-the-landing-page)
+    - [The Annoyance of ES6 class syntax for Components](#the-annoyance-of-es6-class-syntax-for-components)
+  - [Submitting a Search Query](#submitting-a-search-query)
+  - [Linking to the `Details` page from `Search`](#linking-to-the-details-page-from-search)
+    - [On Clearing `searchTerm` in Redux](#on-clearing-searchterm-in-redux)
+    - [Redux for Routing](#redux-for-routing)
+  - [Redux Dev Tools](#redux-dev-tools)
+    - [Time-Traveling Debugging](#time-traveling-debugging)
+  - [Testing Redux](#testing-redux)
 
 <!-- /MarkdownTOC -->
 
@@ -3172,8 +3187,14 @@ A reducer takes one state, creates a new object and reduces it to a new state, w
 
 First, we'll create a new file, `Store.jsx`. There won't be any JSX in this file, but naming it .jsx will remind us that it needs to be transpiled. Others have called it `.es6` or similar. Point being, it needs to be transpiled, so it's technically not valid JavaScript from a browser's perspective (yet, though it will be soon).
 
-```
+```js
+const redux = require('redux')
+const reactRedux = require('react-redux')
 
+const SET_SEARCH_TERM = 'setSearchTerm'
+const initialState = {
+  searchTerm: ''
+}
 ```
 
 We'll bring in `redux`, and `react-redux`. 
@@ -3280,6 +3301,7 @@ const rootReducer = (state=initialState, action) => {
     case SET_SEARCH_TERM: 
       return reduceSearchTerm(state, action)
     default:
+      return state
   }
 }
 
@@ -3300,7 +3322,7 @@ We just created an object containing our initial state and...
 Let's look at this line:
 
 ```js
-const rootReducer = (state=initialState, action) => { ... }
+const rootReducer = (state = initialState, action) => { ... }
 ```
 
 This is a new ES6/2015 feature that allows you to set a default parameter on an argument if no argument is given. That way, if there is no `state` fed to the `rootReducer`, the `initialState` object will be given.
@@ -3352,6 +3374,7 @@ const rootReducer = (state=initialState, action) => {
     case SET_SEARCH_TERM: 
       return reduceSearchTerm(state, action)
     default:
+      return state
   }
 }
 
@@ -3436,4 +3459,624 @@ That it! We touched on almost every part of Redux except for middleware, which w
 We want both the search bar on the landing page, and the search bar in the heading to both work, and modify the same state. To do this, we'll abstract away that state to Redux.
 
 Both search inputs will just emit actions saying "Hey! My searchTerm changed. Deal with it." Redux will handle all of the state changes after that.
+
+First, some bootstrapping in React to get the store to actually do something.
+
+### Bootstrapping our Store in ClientApp.jsx
+
+`ClientApp.jsx`
+```js
+const React = require('react')
+const ReactDOM = require('react-dom')
+const Landing = require('./Landing.jsx')
+const Search = require('./Search.jsx')
+const Layout = require('./Layout.jsx')
+const Details = require('./Details.jsx')
+const { Router, Route, hashHistory, IndexRoute } = require('react-router')
+const { shows } = require('../public/data')
+const { store } = require('./Store.jsx')
+const { Provider } = require('react-redux') // Adding our Provider /
+
+const App = React.createClass({
+  assignShow (nextState, replace) {
+    const showArray = shows.filter((show) => show.imdbID === nextState.params.id)
+
+    if (showArray.length < 1) {
+      return replace('/')
+    }
+
+    Object.assign(nextState.params, showArray[0])
+    return nextState
+  },
+  render () {
+    return (
+      <Provider store={store}>
+        <Router history={hashHistory}>
+          <Route path='/' component={Layout}>
+            <IndexRoute component={Landing} />
+            <Route path='/search' component={Search} shows={shows} />
+            <Route path='/details/:id' component={Details} onEnter={this.assignShow} />
+          </Route>
+        </Router>
+      </Provider>
+    )
+  }
+})
+
+ReactDOM.render(<App />, document.getElementById('app'))
+```
+
+To bootstap our new Redux store in React, first we need to require in two things: `store` from `Store.jsx`, and `Provider` from `react-redux`.
+
+`store`: the store we just created using `redux.createStore(rootReducer)` which initiallizes from our root reducer.
+
+`Provider`: Anytime you use the connector, it will automatically connect to our Redux store (which is this case is `store`) and pull in data for us. `Producer` must be at the **top level** of our main app so that it can manipulate whatever is happening.
+
+Notice that `Provider` takes in our redux `store` as a prop called store. This allows our store to be available anywhere we request it in our app.
+
+Any place we use `connector` in our app, Provider will find our redux store and plug it in.
+
+You can also plug in your store only where you need it so that anything outside of the `Provider` won't get to see it. That's a good thing because you won't get bugs where you don't expect them. This is explicit.
+
+Now that our store is available, let's go use it.
+
+## Using our `store` in React
+
+First, we'll bring in `connector` into `Header.jsx`
+
+We defined `connector` in `Store.jsx`:
+
+```js
+//... /
+
+const mapStateToProps = (state) => ({ searchTerm: state.searchTerm })
+
+const mapDispatchToProps = (dispatch) => {
+  return {
+    setSearchTerm (searchTerm) {
+      dispatch({type: SET_SEARCH_TERM, value: searchTerm})
+    }
+  }
+}
+
+const connector = reactRedux.connect(mapStateToProps, mapDispatchToProps) // connector initiallized /
+
+module.exports = { connector, store }
+```
+
+Inside `Header.jsx`, we'll bring in our connector the easy way:
+
+```js
+const React = require('react')
+const { Link } = require('react-router')
+const { func, bool, string } = React.PropTypes
+const { connector } = require('./Store.jsx') // first require in `connector` from `Store.jsx` /
+
+const Header = React.createClass({
+  propTypes: {
+    handleSearchTermChange: func,
+    showSearch: bool,
+    searchTerm: string
+  },
+  handleSearchTermEvent (event) {
+    this.props.handleSearchTermChange(event.target.value)
+  },
+  render () {
+    let utilSpace
+    if (this.props.showSearch) {
+      utilSpace = <input
+        type='text'
+        className='search-input'
+        placeholder='search'
+        value={this.props.searchTerm}
+        onChange={this.handleSearchTermEvent}
+      />
+    } else {
+      utilSpace = (
+        <h2 className='header-back'>
+          <Link to='/search'>
+            Back
+          </Link>
+        </h2>
+      )
+    }
+    return (
+      <header className='header'>
+        <h1 className='brand'>
+          <Link to='/' className='brand-link'>
+           svideo
+          </Link>
+        </h1>
+        {utilSpace}
+      </header>
+    )
+  }
+})
+
+module.exports = connector(Header) // This is how we'll use `connector` /
+```
+
+First, we required in our connector from `Store.jsx` and then used it in the `module.exports` line. Look what it's doing. Instead of just exporting the `Header` component, we're wrapping that whole component in the `connector()` function. This allows us to communicate with our store from within `Header`.
+
+This is also how our `mapStateToProps` and `mapDispatchToProps` come into play.
+
+So now, if we make the following `console.log` within the render function of `Header`, it will work:
+
+```js
+console.log(this.props.searchTerm)
+```
+
+This gets `searchTerm` from our Redux store.
+
+A lot of magic, but it works.
+
+Now, we can use our `setSearchTerm` function that we declared in our Redux `store` instead of `this.props.handleSearchTermChange(event.target.value)` within `Header`'s `handleSearchTermEvent` method.
+
+This:
+```js
+  handleSearchTermEvent (event) {
+    this.props.handleSearchTermChange(event.target.value)
+  },
+```
+
+Becomes this:
+```js
+  handleSearchTermEvent (event) {
+    this.props.setSearchTerm(event.target.value)
+  },
+```
+
+Which communicates with Redux here:
+`Store.jsx`
+```js
+const mapDispatchToProps = (dispatch) => {
+  return {
+    setSearchTerm (searchTerm) {
+      dispatch({type: SET_SEARCH_TERM, value: searchTerm})
+    }
+  }
+}
+```
+
+Since we're using `connector()` in this `Header` component, these Redux methods and state are injected using `properties` or `props`.
+
+Now, we just need to rename our proptype from `handleSearchTermChange` to `setSearchTerm`.
+
+## Hooking Up `Search` with Redux State
+
+In `Search`, we're going to delete some things. 
+
+Here's how it looked before for reference:
+
+```js
+const React = require('react')
+const ShowCard = require('./ShowCard.jsx')
+const Header = require('./Header.jsx')
+const { object } = React.PropTypes
+
+const Search = React.createClass({
+  getInitialState () {
+    return {
+      searchTerm: ''
+    }
+  },
+  propTypes: {
+    route: object
+  },
+  handleSearchTermChange (searchTerm) {
+    this.setState({ searchTerm })
+  },
+  render () {
+    console.log('props: ', this.props)
+    return (
+      <div className='container'>
+        <Header
+          handleSearchTermChange={this.handleSearchTermChange}
+          searchTerm={this.state.searchTerm}
+          showSearch />
+        <div className='shows'>
+          {this.props.route.shows
+            .filter(show => `${show.title} ${show.description}`
+              .toUpperCase()
+              .indexOf(this.state.searchTerm.toUpperCase()) >= 0)
+            .map(show => (
+              <ShowCard {...show} key={show.imdbID} />
+          ))}
+        </div>
+      </div>
+    )
+  }
+})
+
+module.exports = Search
+```
+
+And after:
+
+```js
+const React = require('react')
+const ShowCard = require('./ShowCard.jsx')
+const Header = require('./Header.jsx')
+const { object, string } = React.PropTypes
+const { connector } = require('./Store.jsx')
+
+const Search = React.createClass({
+  propTypes: {
+    route: object,
+    searchTerm: string
+  },
+  render () {
+    console.log('props: ', this.props)
+    return (
+      <div className='container'>
+        <Header showSearch />
+        <div className='shows'>
+          {this.props.route.shows
+            .filter(show => `${show.title} ${show.description}`
+              .toUpperCase()
+              .indexOf(this.props.searchTerm.toUpperCase()) >= 0)
+            .map(show => (
+              <ShowCard {...show} key={show.imdbID} />
+          ))}
+        </div>
+      </div>
+    )
+  }
+})
+
+module.exports = connector(Search)
+
+```
+
+First, we'll add `connector` from `Store.jsx`,
+
+Then, we'll delete `getInitialState`, since Redux will handle our state now,
+
+Then, we'll delete the `handleSearchTermChange` method, since this component won't be modifying its own state, and we'll get rid of that prop in the nested `<Header>` component,
+
+Then, we'll also get rid of the `searchTerm` prop in the `<header>` component, and keep `showSearch`.
+
+Then we'll change `filter` to only look for `searchTerm` in Redux.
+
+we'll change `this.state.searchTerm` in the `.indexOf` method to `this.props.searchTerm` to connect to Redux. We'll now need to add `searchTerm` to our `propTypes`, and deconstruct `string` from `React.PropTypes` so we can use it:
+
+```js
+const { object, string } = React.PropTypes
+const { connector } = require('./Store.jsx')
+
+const Search = React.createClass({
+  propTypes: {
+    route: object,
+    searchTerm: string
+  }
+
+  ...
+
+  })
+```
+
+Then, we'll wrap `Search` in `module.exports` with `connector(Search)`.
+
+Now, you can even refactor this component to be a stateless functional component since it doesn't have its own state anymore. We won't do this at the moment, but you should. Using stateless functional components wherever possible reduces your surface area for bugs.
+
+Now that've externallized the concerns of marshelling data, which is why were able to delete so much code and turn this into a stateless functional component.
+
+If you're willing to keep ALL of your view state in redux, you can turn all of your components into stateless functional components. One exception is when you need lifecycle methods.
+
+### PropTypes and Stateless Functional Components
+
+If you changed this into a stateless component, you'd have to define your propTypes OUTSIDE of the component.
+
+```js
+Search.propTypes = {
+  route: object,
+  searchTerm: string
+}
+```
+
+## Where to keep state
+
+Brian likes to keep his view state inside React.
+
+App state, like data, should be managed by Redux.
+
+Some put ALL state inside Redux, but it's a personal decision.
+
+### Dan Abromov's view
+
+[from GitHub: Question: How to choose between Redux's store and React's state? #1287](https://github.com/reactjs/redux/issues/1287)
+
+Dan Abramov's answer:
+
+> Use React for ephemeral state that doesn't matter to the app globally and doesn't mutate in complex ways. For example, a toggle in some UI element, a form input state. Use Redux for state that matters globally or is mutated in complex ways. For example, cached users, or a post draft.
+
+> Sometimes you'll want to move from Redux state to React state (when storing something in Redux gets awkward) or the other way around (when more components need to have access to some state that used to be local).
+
+> The rule of thumb is: do whatever is less awkward.
+
+## Searching from the Landing Page
+
+First, `Landing` can't be a stateless component anymore since we need to make some methods.
+
+We'll make an ES6 class to see what the binding looks like. Normally, you wouldn't want to mix and match class syntax with `createClass` syntax.
+
+We're going to see one of the annoying parts of the ES6 class style, and why most people elect not to use it.
+
+`Landing.jsx` as an ES6 class:
+
+```js
+const React = require('react')
+const { Link } = require('react-router')
+
+class Landing extends React.Component {
+  render () {
+    return (
+      <div className='home-info'>
+        <h1 className='title'>svideo</h1>
+        <input className='search' type='text' placeholder='Search' />
+        <Link to='/search' className='browse-all'> or Browse All </Link>
+      </div>
+    )
+  }
+}
+
+module.exports = Landing
+
+```
+
+Now, we need the input to accept events.
+
+First, we'll add `connector` for Redux.
+
+Then, we'll add to the input a `value` which will be `this.props.searchTerm` from Redux, and `onChange`, which will be `this.handleSearchTermEvent`, a method. This method will call `this.props.setSearchTerm` from Redux, and the event's value, `event.target.value`, will be passed in. It will be a string.
+
+```js
+const React = require('react')
+const { Link } = require('react-router')
+const { connector } = require('./Store.jsx')
+
+class Landing extends React.Component {
+  handleSearchTermEvent (event) {
+    this.props.setSearchTerm(event.target.value)
+  }
+  render () {
+    return (
+      <div className='home-info'>
+        <h1 className='title'>svideo</h1>
+        <input value={this.props.searchTerm} className='search' type='text' placeholder='Search' />
+        <Link to='/search' className='browse-all'> or Browse All </Link>
+      </div>
+    )
+  }
+}
+
+module.exports = connector(Landing)
+
+```
+
+In a `createClass`, this alone would be enough to work with our `handleSearchTermEvent`, but ES6 doesn't do auto-binding for us, so the `this` keyword inside our method, `handleSearchTermEvent`, as `this.props.setSearchTermEvent` would be incorrect. `this` would refer to `window` in this case, not our component as we would like. This is a problem since we're calling our `setSearchTerm` off of properties, and the incorrect `this` would cause an error right now.
+
+### The Annoyance of ES6 class syntax for Components
+
+In `React.createClass`, this is fixed for you. Not so in ES6 classe components.
+
+The messy workaround for this requires a `constructor` which takes in `props`, followed by `super(props)`, which is necessary since `super` explicitly passes `props` up to `React.Component`. Again, `React.createClass` takes care of that for you.
+
+This is boilerplate is required, otherwise React will error saying that you need to pass in props.
+
+And, we'll also need to pass in any method we create to the `constructor`, and bind it to `this` like so:
+
+```js
+class Landing extends React.Component {
+  constructor (props) {
+    super(props)
+
+    this.handleSearchTermEvent = this.handleSearchTermEvent.bind(this)
+  }
+  handleSearchTermEvent (event) {
+    this.props.setSearchTerm(event.target.value)
+  }
+  ...
+}
+```
+
+That's why most people elect not to build components this way.
+
+## Submitting a Search Query
+
+`onChange` is now updating our state in Redux with our `handleSearchTermEvent` method, but we don't have a way to actually submit this to take us to the search page showing the results we want.
+
+We don't want to instantly go to the search page with an `onChange` event. You can if you want, and have the search bar just flip to the header, and show the current results below as you continue to type, but we won't do that.
+
+We want to go to the search page when you hit the "Enter" key.
+
+The easiest way, and most WWW friendly way is to use a form. 
+
+```js
+  render () {
+    return (
+      <div className='home-info'>
+        <h1 className='title'>svideo</h1>
+        <form onSubmit={this.gotoSearch}>
+          <input
+            value={this.props.searchTerm}
+            onChange={this.handleSearchTermEvent}
+            className='search'
+            type='text'
+            placeholder='Search'
+          />
+        </form>
+        <Link to='/search' className='browse-all'> or Browse All </Link>
+      </div>
+    )
+  }
+```
+
+Just using an old-school html form. Any action you take like hitting the enter button or clicking a `submit` button works as we would expect, just like the actual HTML element.
+
+That's why, in this case, Brian recommends "drawing within the lines".
+
+Notice that we used `this.gotoSearch` for our `onSubmit` event. Let's make it.
+
+```js
+class Landing extends React.Component {
+  constructor (props) {
+    super(props)
+
+    this.handleSearchTermEvent = this.handleSearchTermEvent.bind(this)
+    this.gotoSearch = this.gotoSearch.bind(this)
+  }
+  handleSearchTermEvent (event) {
+    this.props.setSearchTerm(event.target.value)
+  }
+  gotoSearch (event) {
+    hashHistory.push('search')
+    event.preventDefault()
+  }
+
+...
+
+}
+```
+
+Again, we need to add this method to the constructor as well, and bind it to `this`. Not fun.
+
+We'll also need to add `hashHistory`, which will let us manipulate our history here. `.push` comes fromt the HTML history API which means it "pushes" you to a new place, and that gets added to the history in `hashHistory` within `react-router` so your browser's history will behave the way you expect it to. You can use the back and forward buttons. 
+
+You can think of `hashHistory.push('search)` as "redirect me to the search page."
+
+Also, since this is an actual HTML form submit, we need to `preventDefault` otherwise it will try to submit a form to itself. Preventing this will keep the submit event from trying to move you to another page. Forms want to do that by default.
+
+So now, when you hit submit, you'll be whisked away to the search page, where your search results will be displayed, since `Search` will be loading the state of `searchTerm` from Redux through `props`. Reduxs is handling the state for both components here. For both pages.
+
+Let's add our `propTypes` for `Landing` as well.
+
+```js
+const { func, string } = React.PropTypes
+
+Landing.propTypes = {
+  searchTerm: string,
+  setSearchTerm: func
+}
+```
+
+Since this is an ES6 class component, propTypes need to go below the component itself. 
+
+We'll deconstruct `func` for function and `string` for string from `React.PropTypes`. Don't forget that `PropTypes` is CAPITALIZED here.
+
+For setting the proptypes, we'll define an object to `Landing.propTypes`. Don't forget that `propTypes` is camelCased here when we actually set the propTypes.
+
+`SearchTerm` is a string, and `setSearchTerm` is a function. Both are from Redux.
+
+Now, we don't get any errors from Standard.
+
+And, our search bar on the landing page works!
+
+Typing in a search phrase and hitting enter takes us to the search page already showing the search results we expect, and the search bar has the text of our search phrase, reflecting the `searchTerm` state in Redux.
+
+## Linking to the `Details` page from `Search`
+
+Let's look at `Showcard` to allow us to navigate to the `Details` page of the result we want to see.
+
+```js
+const React = require('react')
+const { Link } = require('react-router')
+
+const ShowCard = (props) => (
+  <Link to={`/details/${props.imdbID}`}>
+    <div className='show-card'>
+      <img src={`public/img/posters/${props.poster}`} className='show-card-img' />
+      <div className='show-card-text'>
+        <h3 className='show-card-title'>{props.title}</h3>
+        <h4 className='show-card-year'>({props.year})</h4>
+        <p className='show-card-description'>{props.description}</p>
+      </div>
+    </div>
+  </Link>
+)
+
+const { string } = React.PropTypes
+
+ShowCard.propTypes = {
+  title: string.isRequired,
+  description: string.isRequired,
+  year: string.isRequired,
+  poster: string.isRequired,
+  imdbID: string.isRequired
+}
+
+module.exports = ShowCard
+
+```
+
+First, we'll pull in `Link` from `react-router`.
+
+Then, we'll wrap our component's main div with `Link` and link it `to` '/details/${props.imdbID}'. Notice the leading slash. Without it, this wouldn't work.
+
+We'll also add that to `propTypes` as a required string.
+
+### On Clearing `searchTerm` in Redux
+
+If you wanted to clear the `searchTerm` in Redux's state when navigating away from the page, you could use `componentWillUnmount`, a lifecycle method, which can update Redux's `searchTerm` to be an empty string when the component "unmounts", or you can set up a new action to clear the searchTerm. Either way is viable.
+
+`componentWillUnmount` basically means "I'm about to leave the page, fire this (or these) events."'
+
+With React Router, we used `onEnter`. `onExit` is okay to use for this feature as well.
+
+In this case, Brian would opt for React Router's `onExit`, since this action has more to do with routing than the component un-mounting, though he believes it's a judgement call. There isn't really a "right" answer for that.
+
+### Redux for Routing
+
+You can use Redux to handle your routing, which Brian thinks makes sense when using Redux.
+
+It's called something like Redux-React Router, maintained by the same team that maintains both libraries. The difference is that you fire Redux actions to change routes, though this is a thin layer on top of React Router, which still handles all of the routing. Theres just a pass-through using Redux. It might make more sense. Either way is fine.
+
+## Redux Dev Tools
+
+In order to use Redux Dev Tools, we'll need to add some middleware to allow Redux Dev Tools to hook into our store. You don't want to do this for production.
+
+`Store.jsx`
+```js
+const store = redux.createStore(rootReducer)
+```
+
+will get changed to:
+
+```js
+const store = redux.createStore(rootReducer, initialState, redux.compose(
+  typeof window === 'object' && typeof window.devToolsExtention !== 'undefined'
+    ? window.devToolsExtention() 
+    : (f) => f
+))
+```
+
+> NOTE: the above code is deprecated!
+
+Use this instead:
+
+```js
+const store = redux.createStore(rootReducer, window.__REDUX_DEVTOOLS_EXTENSION__ && window.__REDUX_DEVTOOLS_EXTENSION__())
+```
+
+This just comes from the docs.
+
+Now, when you open the inspector, refresh your app. 
+
+You can now type in the search input, and see each `setSearchTerm` event fire in real time!
+
+### Time-Traveling Debugging
+
+One cool feature here is that you can skip certain events and the state will change to reflect that. This is powerful for debugging.
+
+You can go backwards and forwards in time to see what happened as state changes.
+
+You can see the **action** which is the event and value, the **diff** between the current state and the previous state, and the current state. A new feature is **test**, which came out after this workshop.
+
+The **Slider** feature lets you move backwards and fowards THROUGH TIME using a slider!
+
+You can move backwards and forwards though the state changes! Clicking the play-button will move the state changes forward in slow motion.
+
+There's a lot more to Redux Dev Tools than that, but we'll move on.
+
+## Testing Redux
 
