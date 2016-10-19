@@ -96,6 +96,7 @@
   - [Passing data to a parent](#passing-data-to-a-parent)
     - [A little ES6 magic](#a-little-es6-magic)
   - [React Tools and Debugging](#react-tools-and-debugging)
+- [Redux](#redux)
   - [From Flux](#from-flux)
     - [On Flux](#on-flux)
   - [To Redux](#to-redux)
@@ -126,6 +127,41 @@
   - [Redux Dev Tools](#redux-dev-tools)
     - [Time-Traveling Debugging](#time-traveling-debugging)
   - [Testing Redux](#testing-redux)
+    - [On Testing React VS Testing Redux](#on-testing-react-vs-testing-redux)
+    - [](#)
+    - [Testing Our `setSearchTerm` Event](#testing-our-setsearchterm-event)
+- [Universal Rendering](#universal-rendering)
+    - [On terminology](#on-terminology)
+  - [A Simple Example of Server Side Rendering](#a-simple-example-of-server-side-rendering)
+  - [Refactoring our App; Externalizing State](#refactoring-our-app-externalizing-state)
+    - [Refactoring Details for new Redux `shows` State](#refactoring-details-for-new-redux-shows-state)
+    - [`using this.props.params.id`](#using-thispropsparamsid)
+    - [ES6 classes & binding `this`](#es6-classes--binding-this)
+  - [Refactoring Search](#refactoring-search)
+  - [Refactoring `ClientApp`](#refactoring-clientapp)
+  - [Browser Rendering vs. Server Rendering](#browser-rendering-vs-server-rendering)
+    - [Rendering to the DOM](#rendering-to-the-dom)
+  - [Switching from `hashHistory`,to `browserHistory`](#switching-from-hashhistoryto-browserhistory)
+    - [Externalizing our Routes](#externalizing-our-routes)
+  - [Underscore Templating in `index.html`](#underscore-templating-in-indexhtml)
+  - [Express](#express)
+    - [Require ALL the things](#require-all-the-things)
+  - [The Meat of the Server](#the-meat-of-the-server)
+    - [Using `match`](#using-match)
+    - [Finishing the server](#finishing-the-server)
+  - [Server Side Rendering Advantages](#server-side-rendering-advantages)
+    - [Make sure you're render the same things on the server and client](#make-sure-youre-render-the-same-things-on-the-server-and-client)
+  - [Passing things from Express to React](#passing-things-from-express-to-react)
+- [Lifecycle Methods & Chunking](#lifecycle-methods--chunking)
+  - [Using `componentDidMount` with AJAX in `Details`](#using-componentdidmount-with-ajax-in-details)
+    - [Displaying the rating](#displaying-the-rating)
+  - [Lifecycle Methods Explored](#lifecycle-methods-explored)
+  - [Webpack Chunking](#webpack-chunking)
+  - [Asynchronous Routes](#asynchronous-routes)
+    - [Webpack `require` vs. Node `require`](#webpack-require-vs-node-require)
+    - [Building `rootRoute`](#building-rootroute)
+    - [Fixing `BrowserEntry.jsx`](#fixing-browserentryjsx)
+  - [Closing Notes](#closing-notes)
 
 <!-- /MarkdownTOC -->
 
@@ -313,7 +349,7 @@ Notice that when we use the color prop in the MyTitle component, it is changing 
 
 `npm install standard`
 
-An preconfigured way to lint with ESlint. Simple, established rules to follow, similar to Golang.
+An preconfigured way to lint with ESlint. Simple, estabalished rules to follow, similar to Golang.
 
 One point of controversy is that Standard does not allow semi-colons. It's fine, but if your really, really need semi-colons, `semistandard` exists.
 
@@ -334,7 +370,7 @@ To keep the build system simple, we'll use NPM scripts.
 
 Allows modular code on the client-side.
 
-You can import all sorts of different files separately without polluting the global namespace.
+You can import all sorts of different files seperately without polluting the global namespace.
 
 Up to this point in this course, we've been using React from an HTML script tag, which put React into the global namespace. This isn't good. React can be unwittingly overwritten, blowing up our whole app!
 
@@ -409,7 +445,7 @@ Now, everything works!
 
 ## Require Node Modules
 
-Now, let's localize our use of React.
+Now, let's locallize our use of React.
 
 In MyTitle.js:
 
@@ -619,7 +655,7 @@ module.exports = {
 
 `output` an object with a propterty, `path`, which will tell Webpack where to put our finished bundle(s). For this project, we'll use node's `path` module here: `path.join(__dirname, '/public`), which will make sure that the bundle always ends up in the "/public" directory of this project, wherever the project is.
 
-`resolve.extensions` An array of the extensions which you want Webpack to work on. 
+`resolve.extentions` An array of the extentions which you want Webpack to work on. 
 
 `stats.colors`: makes Webpack's CLI output easier to read.
 `stats.reasons`: enables verbose error messages so Webpack will tell you why something broke.
@@ -664,7 +700,7 @@ We can now change our NPM build script to just run "webpack"
 
 Just do it. It's great, and used very well in React.
 
-Since we configured Webpack to find and transform .jsx files, let's go ahead and use that extension. 
+Since we configured Webpack to find and transform .jsx files, let's go ahead and use that extention. 
 
 This ensures that any future developer that sees this file knows that it must be transformed with Babel, or else it will not work. It is NOT valid JavaScript.
 
@@ -927,7 +963,7 @@ const { Router, Route, hashHistory: hh} = ReactRouter
 
 In that line, we now have declared `Router`, `Route`, and `hh` to use in our project. We just renamed `hashHistory` to `hh` in this example, so we're still pulling out hashHistory, but calling it hh.
 
-Now, we'll take this a step further and take out all of the properties we need right in the require line:
+Now, we'll take this a step furthur and take out all of the properties we need right in the require line:
 
 ```js
 const { Router, Route, hashHistory } = require('react-router')
@@ -1055,7 +1091,7 @@ And you'll see some nice formatted JSON:
         {
             "title": "Daredevil",
             "year": "2015–",
-            "description": "A blind lawyer with his other senses super-humanly enhanced fights crime as a costumed superhero.",
+            "description": "A blind lawyer with his other senses superhumanly enhanced fights crime as a costumed superhero.",
             "poster": "dd.jpg",
             "imdbID": "tt3322312",
             "trailer": "m5_A0Wx0jU4"
@@ -1274,7 +1310,7 @@ Now that we've added the `key` prop, the keys warning in the console is now gone
 
 "Type-hinting" for React.
 
-`propTypes` help you debug issues with components not receiving the correct type of prop.
+`propTypes` help you debug issues with components not recieving the correct type of prop.
 
 If you try to pass a `bool` when the propType calls for an `object`, you'll get a warning in the console that prop that was passed was the wrong propType.
 
@@ -1302,7 +1338,7 @@ ShowCard.propTypes = {           // lowercase 'propTypes'
 module.exports = ShowCard
 ```
 
-Now, if `show` is not an object, you'll get a warning in the console. This is useful for debugging and documentation as well. 
+Now, if `show` is not an object, you'll get a warning in the console. This is usefull for debugging and documentation as well. 
 
 ### Watch the capitalization!
 
@@ -1342,7 +1378,7 @@ const Search = () => (
 )
 ```
 
-The `show` prop is reviving an object called `show` with properties like `poster` and `title`.
+The `show` prop is revieving an object called `show` with properties like `poster` and `title`.
 
 ```jsx
 const Search = () => (
@@ -3119,6 +3155,8 @@ Using `$r` in the console lets you interact with React programmatically like `$r
 
 Also, just a Chrome Dev Tools thing, you can use `$0` to print and interact with the selected element programmatically.
 
+# Redux
+
 ## From Flux
 
 We're about to use a sledgehammer for a thumbtack here.
@@ -4080,3 +4118,1365 @@ There's a lot more to Redux Dev Tools than that, but we'll move on.
 
 ## Testing Redux
 
+We just changed a lot of code, so our tests our broken. We're going to skip fixing the React tests we made earlier, and focus on testing Redux.
+
+On of the great things about Redux is it's very easy to test. It's functional, so it's simply input in, output out. 
+
+We'll test `Store`:
+`App.spec.js`
+```js
+const { store, rootReducer } = require('./Store')
+
+describe('Store', () => {
+  it('should bootstrap', () => {
+    const state = rootReducer(undefined, { type: '@@redux/INIT'})
+  })
+})
+```
+
+We'll ignore the other tests in `App.spec.js` for now.
+
+After including `store` and `rootReducer` from `Store`, we'll need to first add `rootReducer` to our `module.exports` object in `Store`.
+
+`module.exports = { connector, store, rootReducer }`
+
+The crux of what we want to test in Redux are the Reducers. We want to take "State A" and turn it into "State B" which is the trasformation most prone to breaking.
+
+```js
+describe('Store', () => {
+  it('should bootstrap', () => {
+    const state = rootReducer(undefined, { type: '@@redux/INIT'})
+    expect(state).to.deep.equal({ searchTerm: '' })
+  })
+})
+```
+
+Our first test will make sure our `rootReducer` bootstraps correctly. 
+
+Its first argument is `state`, which in this case we'll pass `undefined` to ensure it takes in `initialState` when not given a state
+
+Its second arguement is an `action`, which in this case will be a special action `type: '@@redux/INIT'` which Redux uses to bootstrap. It's named that way to avoid naming collisions.
+
+Now, our new const `state` will receive the return value our our `rootReducer`, which will be the new `state`.
+
+We're expecting `rootReducer` to return our `initialState` that we defined:
+
+`Store`:
+```js
+const initialState = {
+  searchTerm: ''
+}
+
+const rootReducer = (state = initialState, action) => {
+  switch (action.type) {
+    case SET_SEARCH_TERM:
+      return reduceSearchTerm(state, action)
+    default:
+      return state
+  }
+}
+```
+
+When given no state, `rootReducer` defaults that `state` argument to `initialState` instead of just `undefined`. At least an initial state will always be returned this way. That's what we just tested for indirectly.
+
+We made sure that our Redux Store not only bootstrapped correctly, but also returned our `initialState` when no other state was passed to `rootReducer`.
+
+Now, when we run our tests, the `should bootstrap` test will pass. The others are currently failing as expected, since we haven't updated them to reflect our changes.
+
+### On Testing React VS Testing Redux
+
+Brian's view is that you don't need to test React that much since components change frequently, but **test the hell out of redux**.
+
+Redux is where all of the application business logic, and state transformations are happening.
+
+Also, Redux is very easy to test.
+
+This is the part of your app you NEED to test since Redux may stay the same from UI to UI, but the logic has to work as expected, and new logic is add much less frequently than UI changes.
+
+### 
+
+For now, will change our React test suite's `describe` to `xdescribe`, so we can ignore those less essential tests for now. We only need our Redux Store test suite for the moment
+
+```js
+/* eslint-env mocha */
+
+const { expect } = require('chai')
+const React = require('react')
+const Search = require('../js/Search')
+const ShowCard = require('../js/ShowCard')
+const { shallow, mount } = require('enzyme')
+const { shows } = require('../public/data.json')
+const { store, rootReducer } = require('../js/Store')
+
+xdescribe('<Search />', () => {
+  it('should render the brand', () => {
+    const wrapper = shallow(<Search />)
+    expect(wrapper.contains(<h1 className='brand'>svideo</h1>)).to.be.true
+  })
+
+  it('should render as many shows as there are data for', () => {
+    const wrapper = shallow(<Search />)
+    expect(wrapper.find(ShowCard).length).to.equal(shows.length)
+  })
+
+  it('should filter correctly given new state', () => {
+    const wrapper = mount(<Search />)
+    const input = wrapper.find('.search-input')
+    input.node.value = 'house'
+    input.simulate('change')
+    expect(wrapper.state('searchTerm')).to.equal('house')
+    expect(wrapper.find('.show-card').length).to.equal(2)
+  })
+})
+
+describe('Store', () => {
+  it('should bootstrap', () => {
+    const state = rootReducer(undefined, { type: '@@redux/INIT'})
+    expect(state).to.deep.equal({ searchTerm: '' })
+  })
+})
+
+```
+
+### Testing Our `setSearchTerm` Event
+
+For our final Redux test, we'll make sure that `setSearchTerm` correctly updates our state.
+
+He're's our test case:
+```js
+describe('Store', () => {
+  ...
+  it('should handle setSearchTerm actions', () => {
+    const state = rootReducer({ searchTerm: 'some random string' }, 
+      { type: 'setSearchTerm', value: 'correct string' })
+    expect(state).to.deep.equal({ searchTerm: 'correct string' })
+  })
+})
+
+```
+
+Again, we create a const called `state`, which will take in the returned new state of rootReducer. 
+
+rootReducer will get an old state, which is our `searchTerm` with a random value that will be blown away by the new state. 
+
+The reducer's second argument will be an object with an action type, `setSearchTerm` in this case, and a value for that action, `correct string` in this case.
+
+We expect the new value `correct string` to become the value of our state's `searchTerm` in the new returned state.
+
+Now, our tests pass!
+
+# Universal Rendering
+
+The holy grail. 
+
+One of the most compelling reasons to use Node and React together.
+
+If you look at the source HTML we set up earlier, it's very sparce:
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>svideo</title>
+  <link rel="stylesheet" href="/public/normalize.css">
+  <link rel="stylesheet" href="/public/style.css">
+</head>
+<body>
+  <div id="app"></div>
+  <script src="public/bundle.js"></script>
+</body>
+</html>
+
+```
+
+That's it. Our entire application gets injected into that one `div` inside the `body` only after the entire application in our single bundle.js file is completely downloaded from the server, and loaded on the browser clientside.
+
+This becomes a big problem for slow connections.
+
+Try loading this application in Chrome with network throttling turned on. 
+
+At 2G, this application doesn't show anything for THIRTY SECONDS. Holy cow.
+
+That is terrible.
+
+With server-side rendering, we'll be sending down our pre-rendered app in the initial payload, and then sending down the javascript after that to make the page interactive.
+
+Setting up universal rendering is fairly simple, but since we're using React Router and Redux, that will add a few extra steps to allow everything to work together nicely on our server.
+
+### On terminology
+
+"Server-Side Rendering" is literally what we're doing. We're rendering our app on the server. 
+
+"Universal Rendering" is another term meaning that this app can render on either the client or the server thanks to Node.js and React's server support.
+
+"Isomorphic Rendering" is a click-baity term that's falling out of favor since the word "isomorphic" doesn't mean anything relating to what its supposed to describe in this concept, though it sounds futuristic and clever. 
+
+Let's just stick with "Universal Rendering" and "Server-Side Rendering" for clarity and accuracy.
+
+## A Simple Example of Server Side Rendering
+
+Here's an example of server-side rendering without React Router from Brian Holt's ES6 React workshop:
+
+[app.js on GitHub](https://github.com/btholt/es6-react-pres/blob/master/completed/app.js)
+
+```js
+
+import koa from 'koa';
+import route from 'koa-route';
+import serve from 'koa-static';
+import mount from 'koa-mount';
+import React from 'react';
+import ReactDOMServer from 'react-dom/server';
+import _ from 'lodash';
+import fs from 'fs';
+import ClientApp from './jsx/index.jsx';
+
+const baseTemplate = fs.readFileSync('./baseTemplate.html');
+const templateFn = _.template(baseTemplate);
+const PORT = 3000;
+
+const app = koa();
+
+app.use(mount('/fa', serve('../node_modules/font-awesome')));
+app.use(mount('/public', serve('./public')));
+app.use(mount('/statics', serve('../statics')));
+
+app.use(route.get('/', function *() {
+  const rendered = ReactDOMServer.renderToString(React.createElement(ClientApp));
+  this.body = templateFn({body:rendered});
+}));
+
+console.log('listening on port', PORT)
+app.listen(PORT);
+```
+
+Essentially, the bulk of server side rendering with React is just that one line in the `.get('/', function*() {...})` callback. 
+
+You can use `ReactDOMServer.rederToString()` to render your entire react application, and send down the HTML in the payload.
+
+This is very simple, until you want to share Routing between the client and server. Then, it gets a bit hairy...
+
+In order to get this to work properly, we'll need to refactor a number of places in our current app.
+
+## Refactoring our App; Externalizing State
+
+First thing, we'll move all of our shows data to Redux. We don't have to do that, but putting them all in Redux will make them much easier to work with as state that is available to whole app without have to pass the data around. through props.
+
+```js
+const redux = require('redux')
+const reactRedux = require('react-redux')
+
+const { shows } = require('../public/data') // requiring the shows data /
+const SET_SEARCH_TERM = 'setSearchTerm'
+const initialState = {
+  searchTerm: '', 
+  shows // adding shows to our initial state
+}
+
+const rootReducer = (state = initialState, action) => {
+  switch (action.type) {
+    case SET_SEARCH_TERM:
+      return reduceSearchTerm(state, action)
+    default:
+      return state
+  }
+}
+
+const reduceSearchTerm = (state, action) => {
+  const newState = {}
+  Object.assign(newState, state, {searchTerm: action.value})
+  return newState
+}
+
+const store = redux.createStore(rootReducer, window.__REDUX_DEVTOOLS_EXTENSION__ && window.__REDUX_DEVTOOLS_EXTENSION__())
+
+const mapStateToProps = (state) => {
+  return { 
+    searchTerm: state.searchTerm,
+    shows: state.shows // making the shows available in props
+  }
+}
+
+const mapDispatchToProps = (dispatch) => {
+  return {
+    setSearchTerm (searchTerm) {
+      dispatch({type: SET_SEARCH_TERM, value: searchTerm})
+    }
+  }
+}
+
+const connector = reactRedux.connect(mapStateToProps, mapDispatchToProps)
+
+module.exports = { connector, store, rootReducer }
+
+```
+
+First, we'll require our `shows` data.
+
+Then we'll add the `shows` data to our app's `initialState`. 
+
+To use this data in our connected props, we'll need to update `mapStateToProps`, adding `state.shows` as a value to `shows`. This way, in any component in this app, you can use `this.props.shows`, and it will work.
+
+This means, we can get rid off all of the boilerplate around the app that handles the `shows` data.
+
+Let's start with `Details`.
+
+### Refactoring Details for new Redux `shows` State
+
+```js
+class Details extends React.Component {
+  assignShow(id) {
+    const showArray = this.props.shows.filter((show) => show.imdbID === id)
+    return showArray[0]
+  }
+  render () {
+    const { title, description, year, poster, trailer } = this.assignShow(this.props.params.id)
+    return (
+      <div className='container'>
+        <Header />
+        <div className='video-info'>
+          <h1 className='video-title'>{title}</h1>
+          <h2 className='video-year'>({year})</h2>
+          <img className='video-poster' src={`public/img/posters/${poster}`} />
+          <p className='video-description'>{description}</p>
+        </div>
+        <div className='video-container'>
+          <iframe src={`https://www.youtube-nocookie.com/embed/${trailer}?rel=0&amp;controls=0&amp;showinfo=0`}
+            frameBorder='0'
+            allowFullScreen>
+          </iframe>
+        </div>
+      </div>
+    )
+  }
+}
+```
+
+We'll need our `connector` to connect this component with Redux.
+
+Then, we'll do away with the `params` variable.
+
+before, we were using the Router's `onEnter` event, but now we'll just use Redux.
+
+Let's also change the `PropTypes` from `params` to `shows`. In the deconstruction of `React.PropTypes`, we'll add `arrayOf`.
+
+The propType of `shows` will be `arrayOf(object).isRequired`
+
+###  `using this.props.params.id`
+
+The meat of this refactor is that we added the `assignShow` method, which was in `ClientApp` with different logic.
+
+Now, the method receives an id, from `this.props.params.id` which comes from React Router. Remember that this page's route is `/details/:id`. That param can be accessed with `this.props.params.id` like we're doing here.
+
+With the id, `assignShow` filters through all the show objects, comparing `show.imdbID` with `id` which was passed into the method. If a match is found, it gets returned as the the first index of `showArray[0]`. We only care about the first index because there should only be one match, unless there's a bug.
+
+Now in our render function, we can use destructuring to extract the relevent properties as they're own names from `showArray`, which we're expecting to be the object of our matched show.
+
+Then, we just need to add a propType for `params`. We're expecting an object.
+ 
+```js
+const { object } = React.PropTypes
+
+Details.propTypes = {
+  params: object,
+  shows: arrayOf(object).isRequired
+}
+```
+
+Don't forget to add the `connector` to `module.exports`!
+
+```js
+module.exports = connector(Details)
+```
+
+That's it, those steps should fix all of `Details` to use Redux, instead of depending on `shows` from `onEnter`
+
+### ES6 classes & binding `this`
+
+Since we're just referencing a sibling method, `assignShow`, we don't need to bind this for `this.assignShow` as it's being used in the render function.
+
+Higher level methods like `onChange` and `onSubmit` do need to be bound to this, so that they'll reference React.
+
+## Refactoring Search
+
+old:
+```js
+const Search = React.createClass({
+  propTypes: {
+    route: object,
+    searchTerm: string
+  },
+  render () {
+    console.log('props: ', this.props)
+    return (
+      <div className='container'>
+        <Header showSearch />
+        <div className='shows'>
+          {this.props.route.shows
+            .filter(show => `${show.title} ${show.description}`
+              .toUpperCase()
+              .indexOf(this.props.searchTerm.toUpperCase()) >= 0)
+            .map(show => (
+              <ShowCard {...show} key={show.imdbID} />
+          ))}
+        </div>
+      </div>
+    )
+  }
+})
+```
+
+new:
+
+```js
+const React = require('react')
+const ShowCard = require('./ShowCard')
+const Header = require('./Header')
+const { object, string, arrayOf } = React.PropTypes // added `arrayOf` /
+const { connector } = require('./Store')
+
+const Search = React.createClass({
+  propTypes: {
+    shows: arrayOf(object), // changed `route` to `shows` from Redux
+    searchTerm: string
+  },
+  render () {
+    console.log('props: ', this.props)
+    return (
+      <div className='container'>
+        <Header showSearch />
+        <div className='shows'>
+          {this.props.shows {/* removed route */}
+            .filter(show => `${show.title} ${show.description}`
+              .toUpperCase()
+              .indexOf(this.props.searchTerm.toUpperCase()) >= 0)
+            .map(show => (
+              <ShowCard {...show} key={show.imdbID} />
+          ))}
+        </div>
+      </div>
+    )
+  }
+})
+
+module.exports = connector(Search)
+```
+
+That's all for `Search`. It was already connected to Redux, so we don't need to worry about that.
+
+## Refactoring `ClientApp`
+
+This will be easy. We'll just delete stuff.
+
+```js
+const React = require('react')
+const ReactDOM = require('react-dom')
+const Landing = require('./Landing')
+const Search = require('./Search')
+const Layout = require('./Layout')
+const Details = require('./Details')
+const { Router, Route, hashHistory, IndexRoute } = require('react-router')
+//const { shows } = require('../public/data') deleted /
+const { store } = require('./Store')
+const { Provider } = require('react-redux')
+
+const App = React.createClass({
+  /* assignShow (nextState, replace) {
+    const showArray = shows.filter((show) => show.imdbID === nextState.params.id)
+
+    if (showArray.length < 1) {
+      return replace('/')
+    }
+
+    Object.assign(nextState.params, showArray[0])
+    return nextState
+  }, assignShow is no longer needed */
+  render () {
+    return (
+      <Provider store={store}>
+        <Router history={hashHistory}>
+          <Route path='/' component={Layout}>
+            <IndexRoute component={Landing} />
+            <Route path='/search' component={Search} /*shows={shows} */ deleted shows />
+            <Route path='/details/:id' component={Details} /* onEnter={this.assignShow} */ deleted the onEnter event />
+          </Route>
+        </Router>
+      </Provider>
+    )
+  }
+})
+
+ReactDOM.render(<App />, document.getElementById('app'))
+
+```
+
+Thanks to Redux, our `ClientApp` just got 10x more simple. We don't need to worry about passing `shows` data between components anymore, since Redux is handling that state, and passing it around for us. Our components can just use it, as long as they're connected.
+
+By externalizing our state, **our React components get to be more dumb**. 
+
+That is always a good thing.
+
+You want your UI to usually be pretty dumb.
+
+## Browser Rendering vs. Server Rendering
+
+One last change we need to address is `document` in `ClientApp`.
+
+```js
+ReactDOM.render(<App />, document.getElementById('app'))
+```
+
+`document` doesn't exist on the server so it would error out if we tried to use it server side.
+
+To fix this, we'll have to separate our actual app from what renders the app. Right now, those two concerns are meshed together.
+
+For the app, we'll need the app itself, the router, and the provider.
+
+Then, we'll need something else to render it all to the DOM. The renderer for the DOM will only be for the browser.
+
+### Rendering to the DOM
+
+We'll first need a new file called `BrowserEntry.jsx`.
+
+```js
+const React = require('react')
+const ReactDOM = require('react-dom')
+const App = require('./ClientApp')
+
+ReactDOM.render(<app/>, document.getElementById('app'))
+
+```
+
+That's all we need to do to separate that concern.
+
+Let's get that out of `ClientApp`.
+
+```js
+const React = require('react')
+const Landing = require('./Landing')
+const Search = require('./Search')
+const Layout = require('./Layout')
+const Details = require('./Details')
+const { Router, Route, hashHistory, IndexRoute } = require('react-router')
+const { store } = require('./Store')
+const { Provider } = require('react-redux')
+
+const App = React.createClass({
+
+  render () {
+    return (
+      <Provider store={store}>
+        <Router history={hashHistory}>
+          <Route path='/' component={Layout}>
+            <IndexRoute component={Landing} />
+            <Route path='/search' component={Search} />
+            <Route path='/details/:id' component={Details} />
+          </Route>
+        </Router>
+      </Provider>
+    )
+  }
+})
+
+module.exports = App
+```
+
+Now, `ClientApp` is no longer the entry point for our app. It is just another export.
+
+Because of that, we'll need to change our Webpack config.
+
+```js
+module.exports = {
+  context: __dirname,
+  entry: './js/BrowserEntry.jsx',
+  output: {
+    path: path.join(__dirname, '/public'),
+    filename: 'bundle.js'
+  }
+...
+}
+```
+
+After changing our Webpack config, be sure to restart `webpack --watch`, to reload Webpack so it can bootstrap its new config.
+
+## Switching from `hashHistory`,to `browserHistory`
+
+Now that we'll be using React for our Router, it's time to switch to `browserHistory`. Otherwise, the routing won't work as expected.
+
+```js
+const React = require('react')
+const Landing = require('./Landing')
+const Search = require('./Search')
+const Layout = require('./Layout')
+const Details = require('./Details')
+const { Router, Route, browserHistory, IndexRoute } = require('react-router') /* changed `hashHistory` to `browserHistory` */
+const { store } = require('./Store')
+const { Provider } = require('react-redux')
+
+const App = React.createClass({
+
+  render () {
+    return (
+      <Provider store={store}>
+        <Router history={browserHistory}> // changed from `hashHistory` to `browserHistory`
+          <Route path='/' component={Layout}>
+            <IndexRoute component={Landing} />
+            <Route path='/search' component={Search} />
+            <Route path='/details/:id' component={Details} />
+          </Route>
+        </Router>
+      </Provider>
+    )
+  }
+})
+
+module.exports = App
+
+```
+
+Now after we reload the app, the urls look much cleaner without that hash grossness. 
+
+But if you navigate around and reload the page, things will break.
+
+This broke because the `http` server hosting this development preview of this app at localhost doesn't know how to handle the routing.
+
+We'll need to write our own Node server that can take care of the routing.
+
+### Externalizing our Routes
+
+We need to move our routes out of `ClientApp` and into their own file so that we can pass the routes individually to the Router, so that it can do routing on the server.
+
+`ClientApp.js` before:
+
+```js
+const React = require('react')
+const Landing = require('./Landing')
+const Search = require('./Search')
+const Layout = require('./Layout')
+const Details = require('./Details')
+const { Router, Route, browserHistory, IndexRoute } = require('react-router')
+const { store } = require('./Store')
+const { Provider } = require('react-redux')
+
+const App = React.createClass({
+
+  render () {
+    return (
+      <Provider store={store}>
+        <Router history={browserHistory}>
+          <Route path='/' component={Layout}>
+            <IndexRoute component={Landing} />
+            <Route path='/search' component={Search} />
+            <Route path='/details/:id' component={Details} />
+          </Route>
+        </Router>
+      </Provider>
+    )
+  }
+})
+
+module.exports = App
+
+```
+
+after: 
+```js
+const React = require('react')
+const Landing = require('./Landing')
+const Search = require('./Search')
+const Layout = require('./Layout')
+const Details = require('./Details')
+const { Router, Route, browserHistory, IndexRoute } = require('react-router')
+const { store } = require('./Store')
+const { Provider } = require('react-redux')
+
+const myRoutes = () => (
+  <Route path='/' component={Layout}>
+    <IndexRoute component={Landing} />
+    <Route path='/search' component={Search} />
+    <Route path='/details/:id' component={Details} />
+  </Route>
+)
+
+const App = React.createClass({
+
+  render () {
+    return (
+      <Provider store={store}>
+        <Router history={browserHistory}>
+          {myRoutes()}
+        </Router>
+      </Provider>
+    )
+  }
+})
+
+App.routes = myRoutes
+
+module.exports = App
+
+```
+
+We made a new stateless functional "component" called `myRoutes`, which contains our routes. This isn't a "real" React component, it's just a function which returns our routes. We're not using any props here, so we didn't need to pass `props` into the component function. The Router remains in the `App` component as a child of `Provider`.
+
+Inside our `Router` instance, we'll load up `myRoutes` as a function, using a React expression. By instansiating `myRoutes()` in an expression, the JSX will get returned.
+
+Now, we just need to export our routes. This will allow us to import our routes into Node.
+
+`App.routes = myRoutes`
+
+## Underscore Templating in `index.html`
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>svideo</title>
+  <link rel="stylesheet" href="/public/normalize.css">
+  <link rel="stylesheet" href="/public/style.css">
+</head>
+<body>
+  <div id="app"><%= body %></div>
+  <script src="public/bundle.js"></script>
+</body>
+</html>
+
+```
+
+
+We'll use Underscore templating since it is fast and easy.
+
+Eventually, we're going to render a string of our app and dumbly template it into the `div#app`. We've essentially turned index.html into a template.
+
+## Express
+
+We'll make a new file called `app.js` in the root directory. This is our server.
+
+The first thing we'll do is require `babel-register`.
+
+This will ensure that every file that gets required will get transpiled.
+
+The `app.js` server in Node itself will NOT get transpiled. In `app.js` we can't use ES6, we can't use JSX.
+
+We can only use what Node will understand.
+
+Anything that we require, however, will get transpiled.
+
+Babel-node is another option, but you cannot use it in production because it is too slow.
+
+Let's build our server.
+
+### Require ALL the things
+
+First, the requires--we'll need quite a few. 
+
+```js
+require('babel-register')
+
+const express = require('express')
+const React = require('react')
+const ReactDOMServer = react('react-dom/server')
+const ReactRouter = require('react-router')
+const match = ReactRouter.match
+const RouterContext = ReactRouter.router
+const ReactRedux = require('react-redux')
+const Provider = ReactRedux.Provider
+const Store = require('./js/Store.jsx')
+const store = Store.store
+const _ = require('lodash')
+const fs = require('fs')
+const port = 5050
+const baseTemplate = fs.readFileSync('./index.html')
+const template = _.template(baseTemplate)
+const ClientApp = require('./js/ClientApp.jsx')
+const routes = ClientApp.routes
+
+```
+
+We'll be using Express, a lightweight server for Node. You could also use Koa or Hapi, or others.
+
+Then, React and `ReactDOMServer`.
+
+`ReactDOMServer` is specifically for rendering React to a string.
+
+Then, `match` and `routerContext` from React Router.
+
+> NOTE: We can't use destructuring here, since we're tied to the features that node comes with out of the box. Not all ES6 features, like destructuring, are included with earlier versions of node. Node 6 DOES support destructuring, but we'll stick to the workshop's instruction. 
+> [http://node.green/](http://node.green/)
+
+Then, `Provider` from React Redux.
+
+Then, our own `store` from `./js/Store.jsx`. Note that we can't use Webpack's "resolve" feature here, so we need to include the extension ".jsx" for this to work.
+
+Also, since we can't use destructuring for now, we need to require the `Store.jsx` module in it's entirety, and THEN require the property `store` from `Store`. `store` is a variable inside `Store.jsx` which we attached to `module.exports` as property so we can use it elsewhere:
+```js
+/*Store.jsx*/
+...
+
+const store = redux.createStore(rootReducer, window.__REDUX_DEVTOOLS_EXTENSION__ && window.__REDUX_DEVTOOLS_EXTENSION__())
+// the store is created from our rootReducer, and the widow.barf is meant for Redux Dev Tools for development. That extra cruft should not be used in production. /
+...
+
+module.exports = { connector, store, rootReducer }
+```
+
+`lodash` will be use for our templating.
+
+`fs` stands for "file system", which is a node feature. this will let us write the `index.html` file to memory.
+
+Our `port` will be 5050. You can make it whatever you'd like.
+
+`baseTemplate` will be our `index.html` file. We can't "require" html, so we'll use `fs`.
+
+`fs.readFileSync('./index.html)` will read whatever is in `index.html` and put it into memory.
+
+`template` will be a lodash template, which will create a new string based on the template passed to it. `.template()` is a function which returns a function.
+
+Then, we'll pull `routes` out of `ClientApp.jsx`:
+
+
+If we'd used destructuring, we could have done this:
+```js
+const { routes } = require('./js/ClientApp.jsx')
+```
+
+Remember, we declared `routes` as a property of `ClientApp`:
+
+```js
+/* ClientApp.jsx */
+
+const myRoutes = (props) => (
+  <Route path='/' component={Layout}>
+    <IndexRoute component={Landing} />
+    <Route path='/search' component={Search} />
+    <Route path='/details/:id' component={Details} />
+  </Route>
+)
+
+...
+
+App.routes = myRoutes
+
+```
+
+## The Meat of the Server
+
+```js
+app.use('/public', express.static('./public'))
+
+```
+
+Whenever someone requests `/public` on our app, we want to just serve them whatever is in the `/public` directory in our app. That's essentially a static file server, so if a client requests `style.css` from that `/public` request, express will serve it up.
+
+`.static` also sets up the proper headers for us and does some work behind the scenes for us.
+
+Everything else not going through public will be going through React Router.
+
+Since we're not including a route as the first argument, any request that doesn't match `/public` for the above `.use` function, will fall into this `.use` function. This is what we want.
+
+Inside the React Router `.use` function, we'll use `match`, which uses the same matching algorithm that React Router uses. It will run on the server for us.
+
+### Using `match`
+
+```js
+const app = express()
+
+app.use('/public', express.static('./public'))
+
+app.use((req, res) => {
+  match({ routes: Routes(), location: req.url }, (error, redirectLocation, renderProps) => {
+    
+  })
+})
+```
+
+`match`'s first argumet is an object containing the properties `routes`, and `location`.
+
+`routes` gets our routes that we want to match with the incoming requests. In our case, this is our `Routes()` function from `ClientApp.jsx` that returns all of our routes.
+
+`location` gets `req.url`, which is the url as a string, brought to us by Express's request object. We're calling it `req` for brevity and convention.
+
+
+The second argument for `match` is a callback function that gets called anytime matches gets a request, and finds (or doesn't find) what its looking for. This callback has a few arguments:
+
+`error` handles error events like a 500 status.
+
+`redirectLocation` means React Router is instructing to redirect somewhere, so this offers where to redirect.
+
+`renderProps` - If `error` and `redirectLocation` are undefined, and `renderProps` is not, that means a correct route was found. All the correct properties, `props` that should be given to the route will be available in `renderProps`.
+
+If EVERYTHING was undefined in this callback (`error`, `redirectLocation`, and `renderProps`), that means no route was found and a 404 status should be returned.
+
+```js
+app.use((req, res) => {
+  match({ routes: Routes(), location: req.url }, (error, redirectLocation, renderProps) => {
+    if (error) {
+      res.status(500).send(error.message)
+    } else if (redirectLocation) {
+      res.redirect(302, redirectLocation.pathname + redirectLocation.search)
+    } else if (renderProps) {
+      const body = ReactDOMServer.renderToString(
+          React.createElement(Provider, {store}, 
+            React.createElement(RouterContext, renderProps)
+          )
+        )
+      res.status(200).send(template(body))
+    } else {
+      res.status(404).send('Not found')
+    }
+
+  })
+})
+```
+
+Inside our callback, we'll use an `if else if` statement to handle the requests.
+
+#### error
+
+If the request turns up an `error`, we'll set the response to be `500` and send the error's message in the response.
+
+#### redirectLocation
+
+If `redirectLocation` is defined, that means the request has a redirect. We'll set the response to be `302`, which means temporary redirect, and use Express's `req.redirect` to redirect the response to `redirectLocation.pathname`, which is the path of the redirect, and add to that `redirectLocation.search` which will keep all of the parameters on the URL.
+
+#### renderProps
+
+If `error` and `redirectLocation` are both undefined, and `renderProps` is defined, that means we have a route that matches! We'll create a const called `body` which we'll receive our server-side rendered React app as a string.
+
+Notice that we're putting in `RouterContext` along with our `renderProps` instead of just `Router`. This is necessary because while React Router works very well for the client out of the box, we need to manipulate Router Context directly to allow it to work well with the server. `Router` is just a wrapper for `RouterContext`.
+
+Finally, we can send a response of `200` for "OK". We'll send our `body`, that was just created, by including it in our lodash template as an object literal. It could be `{ body: body }`, but Node has the ES6 feature that lets us just use `{ body }` to save some typing. If the variable containing the rendered HTML string had a different name from the template element name, we'd have to be more explicit like: `{ customTemplateExp: body }`.
+
+This `{ body }` will dump all of the react elements, which all were just rendered as a string, into the `<%= body =>` expression in the index.html page.
+
+Remember that we initiallized `template` with `_.template(baseTemplate)`, which contains our head and meta tags. By calling `template()` and passing in `{ body }`, the string of elements in our `body` variable on the server will get passed into the `<%= body %>` template element on index.html, without affecting the baseTemplate.
+
+#### if all fails, 404
+
+Lastly, if everything returns undefined, we'll sent a `404` status, and send a message like "Not found", or a `404` page.
+
+### Finishing the server
+
+Finally, we just add a console.log to display the port the server is listening to, and then the `app.listen` function. All done!
+
+Here's what the completed server looks like:
+
+```js
+require('babel-register')
+
+const express = require('express')
+const React = require('react')
+const ReactDOMServer = react('react-dom/server')
+const ReactRouter = require('react-router')
+const match = ReactRouter.match
+const RouterContext = ReactRouter.router
+const ReactRedux = require('react-redux')
+const Provider = ReactRedux.Provider
+const Store = require('./js/Store.jsx')
+const store = Store.store
+const _ = require('lodash')
+const fs = require('fs')
+const port = 5050
+const baseTemplate = fs.readFileSync('./index.html')
+const template = _.template(baseTemplate)
+const ClientApp = require('./js/ClientApp.jsx')
+const Routes = ClientApp.Routes
+
+const app = express()
+
+app.use('/public', express.static('./public'))
+
+app.use((req, res) => {
+  match({ routes: Routes(), location: req.url }, (error, redirectLocation, renderProps) => {
+    if (error) {
+      res.status(500).send(error.message)
+    } else if (redirectLocation) {
+      res.redirect(302, redirectLocation.pathname + redirectLocation.search)
+    } else if (renderProps) {
+      const body = ReactDOMServer.renderToString(
+          React.createElement(Provider, {store}, 
+            React.createElement(RouterContext, renderProps)
+          )
+        )
+      res.status(200).send(template({ body }))
+    } else {
+      res.status(404).send('Not found')
+    }
+  })
+})
+
+console.log('listening on port ' + port)
+app.listen(port)
+
+```
+
+#### Fixing Images in Details
+
+We need to add a `/` to the `img` tag in the `Details` component, otherwise the browser will look for `details/public` instead of the `public` folder on our server.
+
+```html
+<img className='video-poster' src={`/public/img/posters/${poster}`} />
+```
+
+#### Fixing relative paths
+
+In `index.html`, we need to change the asset paths from relative paths to more explicit paths for this to work. Just add a `/` preceding each asset in `public` like we did for the images in `Details`. Earlier, this worked with relative paths immediately since the assets were still cached, but with server rendering, we need to change them.
+
+
+
+## Server Side Rendering Advantages
+
+Before, we had to download the entire JavaScript bundle, almost 1MB, before anything could be displayed in the browser since the browser needs to render the React app. That makes the experience for users with slow connections pretty terrible as they'd need to wait over 30 seconds before seeing anything on screen.
+
+Rendering the app on the server, and sending a document is MUCH faster for the user. The server-rendered document itself is only 20kb, which is all the user needs to download to see the basic elements of the app. The images, and interactivity from the JS bundle, will take the same amount of time to download, but at least the user perceives a faster experience from seeing the app itself much sooner. The user can still navigate around, even if the JS hasn't loaded yet.
+
+This is a psychology game.
+
+### Make sure you're render the same things on the server and client
+
+If we changed our app's title in `Landing` from "svideo" to `{Math.random()}`, React would get very pissed at us, since what we rendered on the server is differnent from what React renders clientside. The random function returns a different float each time its called.
+
+This eliminates a lot of optimizations if the checksums from client vs. server don't match. If the checksums don't match, React has to blow away the whole DOM and re-render everything, instead of using just quietly taking over client-side and using what was already rendered.
+
+One example of this coming into play is data. Think about our shows data file we've been passing around. We've been using `require`s instead of AJAX for this. 
+
+## Passing things from Express to React
+
+You can add properties to `renderProps` inside the `match` function if you want to pass anything from Express to React.
+
+That will allow the server-rendered React app to match the client-side React app.
+
+# Lifecycle Methods & Chunking
+
+## Using `componentDidMount` with AJAX in `Details`
+
+Let's add an IMDB rating to `Details`.
+
+We're going to make an API request to OMDB's API, which is a reflection of IMDB's API. That's how we'll retrieve the ratings we need.
+
+First, we'll bring in a library called `axios`.
+
+`axios` is an AJAX library that uses promises. It's lightweight and simple.
+
+Now that we'll need `Details` to maintain some state, we'll add a constructor to our component.
+
+```js
+  constructor (props) {
+    super(props)
+
+    this.state = {
+      omdbData: {}
+    }
+  }
+```
+
+We'll initialize `omdbData` as an empty object. This is our state.
+
+Then, we'll add a `componentDidMount()` method:
+
+```js
+  componentDidMount () {
+    axios.get(`http://www.omdbapi.com/?i=${this.assignShow(this.props.params.id).imdbID}`)
+      .then((response) => {
+        this.setState({omdbData: response.data})
+      })
+      .catch((error) => {
+        console.error('axios error', error)
+      })
+  }
+  assignShow (id) {
+    const showArray = this.props.shows.filter((show) => show.imdbID === id)
+    return showArray[0]
+  }
+```
+
+This is a specific lifecycle method for React.
+
+We'll use axios to make a get request. We'll get the `imdbID` for the requested show from our `assignShow` method, which will return the correct show from Redux, based on the id that was passed in. We're passing in an id from `params` here. With the correct show, we'll just grab the `imdbID` property from it, and the entire expression will simply return the imdbID we want to pass to the URI.
+
+This `.get` request returns a promise, so you can use `.then` without any fluff.
+
+We'll set the state of `omdbData` to be `response.data`. `response` is just the name we decided to use to represent the `data` object returned from axios. 
+
+Then, it's good practice to use `.catch` to catch any errors. In the event of an error, we'll use `console.error` to report the error.
+
+Overall, we'll just be requesting data for whatever show we want, and the response will update our component state.
+
+Notice that when you load the page, it takes a moment for the rating to pop in. The rating is not available the first time the page renders, but React slips it in once the state updates. This is done without throwing out the DOM. 
+
+### Displaying the rating
+
+One note, `omdbData` will be empty on the server, and on the initial render, so we need to plan for that.
+
+Let's update our `render` funtion in `Details` to diplay our rating if it's available.
+
+```js
+render () {
+    const { title, description, year, poster, trailer } = this.assignShow(this.props.params.id)
+    let rating
+    if (this.state.omdbData.imdbRating) {
+      rating = <h3 className='video-rating'>{this.state.omdbData.imdbRating}</h3>
+    }
+    return (
+      <div className='container'>
+        <Header />
+        <div className='video-info'>
+          <h1 className='video-title'>{title}</h1>
+          <h2 className='video-year'>({year})</h2>
+          {rating}
+          <img className='video-poster' src={`/public/img/posters/${poster}`} />
+          <p className='video-description'>{description}</p>
+        </div>
+        <div className='video-container'>
+          <iframe src={`https://www.youtube-nocookie.com/embed/${trailer}?rel=0&amp;controls=0&amp;showinfo=0`}
+            frameBorder='0'
+            allowFullScreen>
+          </iframe>
+        </div>
+      </div>
+    )
+  }
+```
+
+First, we created a mutable variable called `rating` using `let`, then we added an `if` statement saying if `this.state.omdbData.imdbRating` is available, make it an `h3` element. Then we added `rating` as an expression between the video year and poster. If `rating` is defined, the `h3` will appear there. If it is undefined, nothing will show.
+
+## Lifecycle Methods Explored
+
+As components go through certain parts of their lives, they call these methods.
+
+1. One lifecycle method we've been using all along is `getInitialState` (or `constructor` in classes). That always gets called when a React component gets created.
+2. `componentWillMount` gets called right before the component gets put into the DOM. You won't use this too much, but it **will run the the browser as well as Node**. So if there's anything that needs to happen in Node as well as in the browser, call it here.
+3. `componentDidMount` gets called after the component has been put into the DOM. This does NOT get called in Node. This is the perfect place to do **AJAX** calls. This is great because you don't want your server making calls to other servers. You want AJAX calls to happen from the browser in most cases. `componentDidMount` will get used quite a bit since AJAX is pretty common.
+4. `componentWillUnmount` runs right before a component exits the DOM. This doesn't get called in Node either, since that wouldn't make any sense. `componentWillUnmount` is for any sort of **cleanup**. This is mainly used to ensure you don't leak any memory. 
+
+## Webpack Chunking
+
+Right now, we have a problem. Our bundle is HUGE. Almost 1MB.
+
+We're forcing our users to download all of the JavaScript at once for all of our pages just from loading the `landing` page.
+
+If our app had 50 pages, you guessed it, our users would need to download the JavaScript for ALL 50 pages at the `landing` page, even though they only need the JavaScript for that one page. There must be a better way!
+
+It would be nice to only download the correct modules for each each page based on what they actually use.
+
+Webpack natively builds a dependency graph of all of the different dependencies being used.
+
+If you tell Webpack "Hey we're loading this page!", Webpack is smart enough to figure out what specific dependencies this page actually needs, and only shares the relevant modules.
+
+For example, we only use `axios` in `Details` so Webpack will know to load `axios` in `Details`, but it won't load axios anywhere else in the app.
+
+It's magical.
+
+First, let's tell Webpack that we want to use chunking.
+
+We'll tell Webpack where to put all the chunks, for starters:
+
+```js
+  output: {
+    path: path.join(__dirname, '/public'),
+    filename: 'bundle.js'
+    publicPath: '/public/'
+  }
+```
+
+We added `publicPath`, which tells Webpack where we are serving our static files from on our server.
+
+Webpack needs to know `publicPath` because it needs to know where to ask for its bundles.
+
+Then, under `stats`, we'll change `chunks` from false to true.
+
+```js
+  stats: {
+    colors: true,
+    reasons: true,
+    chunks: true
+  },
+```
+
+That's it!
+
+After that, Webpack is smart enough to know what to do.
+
+## Asynchronous Routes
+
+Right now, in `myRoutes` in `ClientApp`, our routes are synchronous.
+
+If we use chunking, the route we're specifying (like `component={Landing}`) won't be available unless we ask for it.
+
+We need our Router to be asynchronous.
+
+We'll use `node-ensure` to say "whenever I ask for this route, run this function that requests my route, and then wait for it."
+
+### Webpack `require` vs. Node `require`
+
+So, we have `require` that Webpack uses, and `require` that Node uses. While we can mostly use them the same way, they aren't actually the same.
+
+In `ClientApp.jsx` we'll add this below the requires:
+
+```js
+if (typeof module !== 'undefined' && module.require) {
+  if (typeof require.ensure === 'undefined') {
+    require.ensure = require('node-ensure') // shim for node.js
+  }
+}
+```
+
+This is a shim for node.js
+
+Webpack has the idea of `require.ensure`, but Node doesn't, since asynchronous require makes no sense for Node since all the modules it needs are available right there on the same server. The client does need asynchronous require.
+
+node-ensure makes the ensure calls synchronous for Node.
+
+Now, we need to swap out our `myRoutes` things with some crazy stuff.
+
+### Building `rootRoute`
+
+We can configure React Router two different ways. One way uses components, which is what we did before.
+
+You can also use a config object. 
+
+The only way you can do asynchronous routing is with the config object approach.
+
+We'll emulate what we had before using a config object.
+
+before:
+```js
+const myRoutes = () => (
+  <Route path='/' component={Layout}>
+    <IndexRoute component={Landing} />
+    <Route path='/search' component={Search} />
+    <Route path='/details/:id' component={Details} />
+  </Route>
+)
+```
+
+after:
+```js
+const rootRoute = {
+  component: Layout,
+  path: '/',
+  indexRoute: {
+    getComponent (location, cb) {
+      require.ensure([], (error) => {
+        cd(null, require('./Landing'))
+      })
+    }
+  },
+  childRoutes:
+}
+```
+
+This is similar to what we did before, except we're expressing our routes through code instead of components, and we're using `getComponent` to bring in `Landing` asynchronously.
+
+`require.ensure` says "don't grab this now, but give me the ability to grab this later"
+
+That's not all that `require.ensure` does, but we don't need to dive deep into that.
+
+We're getting a callback (`cb`) from `getComponent` which gets called with `null`, and `require('./Landing')`.
+
+This signals Webpack that it's time to grab our `Landing` component's bundle.
+
+That bundle won't get grabbed until you call that `require('./Landing')`.
+
+Now, we can get rid of `Landing` in the requires at the top, otherwise it will get pulled in right away, defeating the purpose of what we're doing.
+
+We'll also get rid of `Search` and `Details` so they can load asynchronously as needed.
+
+We'll leave `Layout`. 
+
+Now, we'll finish out children routes.
+
+```js
+const rootRoute = {
+  component: Layout,
+  path: '/',
+  indexRoute: {
+    getComponent (location, cb) {
+      require.ensure([], (error) => {
+        cd(null, require('./Landing'))
+      })
+    }
+  },
+  childRoutes: [
+    {
+      path: 'search',
+      getComponent (location, cb) {
+        require.ensure([], (error) => {
+          cb(null, require('./Search'))
+        })
+      }
+    },
+    {
+      path: 'details/:id',
+      getComponent (location, cb) {
+        require.ensure([], (error) => {
+          cb(null, require('./Details'))
+        })
+      }
+    }
+  ]
+}
+```
+
+Now, we've made all of our routes asynchronous, and set the routes up so we're not just giving them a component, but the ability to call for the component as needed. That way, we can just download the bundles we need at the given moment.
+
+Down in the Router, instead of putting in `{myRoutes()}` as a child to `<Router>` we'll make `<Router>` a self closing component, and pass `rootRoutes` to the `routes` attribute/prop. 
+
+```js
+const App = React.createClass({
+
+  render () {
+    return (
+      <Provider store={store}>
+        <Router history={browserHistory} routes={rootRoute} />
+      </Provider>
+    )
+  }
+})
+
+App.Routes = rootRoute
+App.History = browserHistory
+```
+
+Notice we changed `App.Routes` from `myRoutes` to `rootRoute`.
+
+We also need to share history with `BrowserEntry`. We'll add `App.History = browserHistory`
+
+We'll fix `BrowserEntry.jsx` as well.
+
+### Fixing `BrowserEntry.jsx`
+
+`BrowserEntry.jsx` needs to become a bit more complicated, because it needs to be able to wait.
+
+Otherwise, it will try things synchronously which will mess up our server-side rendering. The code on the client and server needs to be the same to pass React's checksums, otherwise we'll lose all of the optimizations.
+
+Now, we'll bring in React Router.
+
+```js
+const React = require('react')
+const ReactDOM = require('react-dom')
+const App = require('./ClientApp')
+const { match } = require('react-router')
+
+match({ history: App.History, routes: App.Routes }, (error, redirectLocation, renderProps) => {
+  if (error) {
+    return console.error('BrowserEntry error', error)
+  }
+  ReactDOM.render(<App {...renderProps} />, document.getElementById('app'))
+})
+
+```
+
+We'll use the same `match` API that we used on the server.
+
+We'll also bring our `ReactDOM.render` function inside of `match`, and pass all of `renderProps` into `App` using the spread operator.
+
+Lastly, in `app.js`, we'll change the `routes` key's value inside the `match` function from a function to an object (from `Routes()` to `Routes`. Easy.
+
+We'll also fix our linting errors in `ClientApp`, and get rid of the things we're not using anymore.
+
+Now, we're chunking!
+
+Right now, we're only shaving off about 100kb from our main bundle, but you can imagine how important this would be for a large app.
