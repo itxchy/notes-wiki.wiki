@@ -631,7 +631,7 @@ module.exports = {
     filename: 'bundle.js'
   },
   resolve: {
-    extentions: ['', '.js', '.jsx', '.json']
+    extensions: ['', '.js', '.jsx', '.json']
   },
   stats: {
     colors: true,
@@ -653,9 +653,9 @@ module.exports = {
 
 `entry` tells Webpack which file is the entry point.
 
-`output` an object with a propterty, `path`, which will tell Webpack where to put our finished bundle(s). For this project, we'll use node's `path` module here: `path.join(__dirname, '/public`), which will make sure that the bundle always ends up in the "/public" directory of this project, wherever the project is.
+`output` an object with a property, `path`, which will tell Webpack where to put our finished bundle(s). For this project, we'll use node's `path` module here: `path.join(__dirname, '/public`), which will make sure that the bundle always ends up in the "/public" directory of this project, wherever the project is.
 
-`resolve.extentions` An array of the extentions which you want Webpack to work on. 
+`resolve.extensions` An array of the extensions which you want Webpack to work on. 
 
 `stats.colors`: makes Webpack's CLI output easier to read.
 `stats.reasons`: enables verbose error messages so Webpack will tell you why something broke.
@@ -3191,7 +3191,7 @@ You have a **store** where we keep all of our state. It sends all of the data ne
 
 Whenever the user changes something, the view fires off an **action**, that goes to a **dispatcher**, which is a fancy name for a function that dispatches to other functions, which eventually update the store.
 
-In our case, the user types a search term, which triggers an action, which is recieved by the dispatcher, which triggers the correct function to update the state in the store, which then sends that new state to the view. The view just waits for more input to set off actions.
+In our case, the user types a search term, which triggers an action, which is received by the dispatcher, which triggers the correct function to update the state in the store, which then sends that new state to the view. The view just waits for more input to set off actions.
 
 This is a tight loop that runs over and over again. 
 
@@ -3241,7 +3241,7 @@ We'll bring in `redux`, and `react-redux`.
 
 ### Actions
 
-Make all of your actions contants, which should be all caps and use underscores instead of camelCase. 
+Make all of your actions constants, which should be all caps and use underscores instead of camelCase. 
 
 ```js
 const SET_SEARCH_TERM = 'setSearchTerm'
@@ -3275,7 +3275,7 @@ In our example, when our action `SET_SEARCH_TERM` is the action.type being fed t
 
 Looking at `Object.assign(newState, state, {searchTerm: action.value})`
 
-Notice that the first argument is the object everything else will merge into. The second, third, and Nth objects will all merge into that object specified as the first arguement. In our case, the old state (essential!!), and any new parameters or parameter updates will be passed in to the `newState` object. Doing this to the original state object directly would be bad. You don't want a bunch of actions mutating the state directly very quickly. That would make debugging a nightmare.
+Notice that the first argument is the object everything else will merge into. The second, third, and Nth objects will all merge into that object specified as the first argument. In our case, the old state (essential!!), and any new parameters or parameter updates will be passed in to the `newState` object. Doing this to the original state object directly would be bad. You don't want a bunch of actions mutating the state directly very quickly. That would make debugging a nightmare.
 
 By passing the old state into the new object, along with the new or changed properties, we keep our state immutable and pure.
 
